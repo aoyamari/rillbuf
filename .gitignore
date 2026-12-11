@@ -13,3 +13,4 @@ bridge/node_modules/
 *.env
 *.pem
 *.key
+tools/library-gen/node_modules/
