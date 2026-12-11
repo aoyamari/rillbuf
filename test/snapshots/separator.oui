@@ -1,0 +1,4 @@
+// width: 50
+root = Stack([TextContent("Above"), Separator(), TextContent("Below"), row, card])
+row = Stack([TextContent("left"), Separator("vertical"), TextContent("right")], "row")
+card = Card([TextContent("In a card"), Separator("horizontal", true), TextContent("after the rule")])

@@ -1,0 +1,10 @@
+• A list item on its own
+• With a subtitle
+  dimmed under it
+• With an action                              [Go]
+  the label sits on the right
+• Action without a label
+  the title is the button
+• A title long enough that it has to     [Details]
+  wrap onto a second line
+  and a subtitle

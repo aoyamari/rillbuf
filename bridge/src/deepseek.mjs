@@ -150,6 +150,7 @@ export async function streamChat({
       const body = await res.text().catch(() => "");
       throw safeError(`DeepSeek answered ${res.status}: ${apiErrorMessage(body).slice(0, 300)}`, config);
     }
+    if (!res.body) throw safeError(`DeepSeek answered ${res.status} with an empty body`, config);
 
     let text = "";
     let model = config.model;

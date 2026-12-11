@@ -1,0 +1,9 @@
+ sm   tags 
+ large   tags 
+ emacs   lisp   openui   streaming 
+ terminal   buffers   markers   faces 
+ buttons 
+╭▾─────────────────────────────────────╮
+│ Tagged                               │
+│  inside   a   card                   │
+╰──────────────────────────────────────╯

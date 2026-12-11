@@ -1,0 +1,22 @@
+1. Plain item
+2. With a subtitle
+   the subtitle is dimmed
+3. With an action                                     [Open]
+   RET opens it
+• Image variant
+  bullets, no numbers
+• Second
+1. Small one
+2. Small two
+ 1. 1
+ 2. 2
+ 3. 3
+ 4. 4
+ 5. 5
+ 6. 6
+ 7. 7
+ 8. 8
+ 9. 9
+10. Ten items widen the numbers so they stay aligned on the
+    right edge of the column
+    and the subtitle follows the text

@@ -1,0 +1,9 @@
+// width: 60
+root = Stack([numbered, images, small, long])
+numbered = ListBlock([a, b, c])
+a = ListItem("Plain item")
+b = ListItem("With a subtitle", "the subtitle is dimmed")
+c = ListItem("With an action", "RET opens it", null, "Open", @OpenUrl("https://example.com/c"))
+images = ListBlock([ListItem("Image variant", "bullets, no numbers", {src: "https://example.com/i.png", alt: "i"}), ListItem("Second", null, {src: "https://example.com/j.png", alt: "j"})], "image")
+small = ListBlock([ListItem("Small one"), ListItem("Small two")], "number", "small")
+long = ListBlock([ListItem("1"), ListItem("2"), ListItem("3"), ListItem("4"), ListItem("5"), ListItem("6"), ListItem("7"), ListItem("8"), ListItem("9"), ListItem("Ten items widen the numbers so they stay aligned on the right edge of the column", "and the subtitle follows the text")])

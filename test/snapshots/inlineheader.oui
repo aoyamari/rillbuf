@@ -1,0 +1,6 @@
+// width: 50
+root = Stack([only, both, long, card])
+only = InlineHeader("Heading only")
+both = InlineHeader("Heading", "with a one-line description")
+long = InlineHeader("A heading that is long enough to wrap in fifty columns", "and a description that wraps as well, under it")
+card = Card([InlineHeader("Inside a card", "lighter than a CardHeader"), TextContent("Body.")])

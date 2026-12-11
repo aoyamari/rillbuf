@@ -1,0 +1,23 @@
+▎ • Neutral
+▎ No icon color.
+
+▎ ℹ Info
+▎ Something worth knowing.
+
+▎ ⚠ Warning
+▎ Something to watch.
+
+▎ ✔ Success
+▎ Something that worked.
+
+▎ ✖ Danger
+▎ Something that cannot be undone, with a description long
+▎ enough to wrap.
+
+▎ ℹ A title and nothing else
+
+▎ ⚠ A description without a title: the icon leads it.
+╭▾─────────────────────────────────────────────────────────╮
+│ ▎ ✔ In a card                                            │
+│ ▎ Inside the border.                                     │
+╰──────────────────────────────────────────────────────────╯

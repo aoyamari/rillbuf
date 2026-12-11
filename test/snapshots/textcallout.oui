@@ -1,0 +1,11 @@
+// width: 60
+root = Stack([neutral, info, warning, success, danger, titleOnly, descOnly, none, card])
+neutral = TextCallout("neutral", "Neutral", "No icon color.")
+info = TextCallout("info", "Info", "Something worth knowing.")
+warning = TextCallout("warning", "Warning", "Something to watch.")
+success = TextCallout("success", "Success", "Something that worked.")
+danger = TextCallout("danger", "Danger", "Something that cannot be undone, with a description long enough to wrap.")
+titleOnly = TextCallout("info", "A title and nothing else")
+descOnly = TextCallout("warning", null, "A description without a title: the icon leads it.")
+none = TextCallout()
+card = Card([TextCallout("success", "In a card", "Inside the border.")])

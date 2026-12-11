@@ -1,0 +1,7 @@
+// width: 50
+root = Stack([plain, sub, act, nolabel, long])
+plain = ListItem("A list item on its own")
+sub = ListItem("With a subtitle", "dimmed under it")
+act = ListItem("With an action", "the label sits on the right", null, "Go", @OpenUrl("https://example.com"))
+nolabel = ListItem("Action without a label", "the title is the button", null, null, @ToAssistant("Tell me more"))
+long = ListItem("A title long enough that it has to wrap onto a second line", "and a subtitle", null, "Details", @ToAssistant("details"))

@@ -158,6 +158,7 @@ export class Session {
   cancel() {
     if (!this.streaming) return;
     this.stopProducer();
+    this.clearThinking();
     this.finish({ cancelled: true });
   }
 
@@ -216,6 +217,7 @@ export class Session {
   close() {
     this.stopProducer();
     this.clearTimer();
+    this.clearThinking();
     this.unsubscribe?.();
     this.runtime?.unmount();
     this.runtime = null;
@@ -243,8 +245,7 @@ export class Session {
     this.lastBody = null;
     this.sentText = 0;
     this.thinkingChars = 0;
-    if (this.thinkingTimer) clearTimeout(this.thinkingTimer);
-    this.thinkingTimer = null;
+    this.clearThinking();
     this.runtime = createRendererRuntime({
       library: this.lib.library,
       toolProvider: () => this.toolProvider,
@@ -308,6 +309,11 @@ export class Session {
   clearTimer() {
     if (this.timer) clearTimeout(this.timer);
     this.timer = null;
+  }
+
+  clearThinking() {
+    if (this.thinkingTimer) clearTimeout(this.thinkingTimer);
+    this.thinkingTimer = null;
   }
 
   // ─── Frames ───

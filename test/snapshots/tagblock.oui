@@ -1,0 +1,6 @@
+// width: 40
+root = Stack([small, large, many, card])
+small = TagBlock(["sm", "tags"], "sm")
+large = TagBlock(["large", "tags"], "lg")
+many = TagBlock(["emacs", "lisp", "openui", "streaming", "terminal", "buffers", "markers", "faces", "buttons"])
+card = Card([CardHeader("Tagged"), TagBlock(["inside", "a", "card"])])

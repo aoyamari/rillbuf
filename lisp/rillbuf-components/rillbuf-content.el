@@ -63,18 +63,20 @@ are taller in graphical frames."
          (bar (propertize "▎ " 'face face))
          (width (- (rillbuf-ctx-width ctx) 2))
          (icon (propertize (car style) 'face (list 'bold face))))
-    (list (rillbuf-block
-           (rillbuf-node-key node)
-           (mapcar (lambda (line) (concat bar line))
-                   (if (string-empty-p title)
-                       ;; No title: the icon leads the description.
-                       (rillbuf-wrap (concat icon " " description) width)
-                     (append (rillbuf-wrap (concat icon " "
-                                                   (propertize title 'face (list 'bold face)))
-                                           width)
-                             (unless (string-empty-p description)
-                               (rillbuf-wrap description width)))))
-           ctx))))
+    ;; Nothing to say: no empty bar.
+    (unless (and (string-empty-p title) (string-empty-p description))
+      (list (rillbuf-block
+             (rillbuf-node-key node)
+             (mapcar (lambda (line) (concat bar line))
+                     (if (string-empty-p title)
+                         ;; No title: the icon leads the description.
+                         (rillbuf-wrap (concat icon " " description) width)
+                       (append (rillbuf-wrap (concat icon " "
+                                                     (propertize title 'face (list 'bold face)))
+                                             width)
+                               (unless (string-empty-p description)
+                                 (rillbuf-wrap description width)))))
+             ctx)))))
 
 (rillbuf-define-component "Callout" (node ctx)
   "A banner: a colored bar, an icon by variant, a bold title, a description.

@@ -8,7 +8,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { loadConfig, parseEnvFile, redact } from "../bridge/src/deepseek.mjs";
+import { loadConfig, parseEnvFile, redact, streamChat } from "../bridge/src/deepseek.mjs";
+import { loadLibrary } from "../bridge/src/library.mjs";
+import { Session } from "../bridge/src/session.mjs";
 import { userMessage } from "../bridge/src/assistant.mjs";
 import { MOCK_KEY as KEY, MOCK_PROGRAM, mockDeepSeek } from "./mock-deepseek.mjs";
 import { startSidecar } from "./sidecar.mjs";
@@ -59,6 +61,29 @@ test("settings: env file parsing and redaction", () => {
     'Send\n\nContext: {"id":4}\n\nForm state: {"f":{"email":"a@b.co"}}',
   );
   assert.equal(userMessage({ prompt: "Hi", context: {}, formState: null }), "Hi");
+});
+
+test("a response without a body fails with a safe message", async () => {
+  const config = { apiKey: KEY, model: "m", baseUrl: "http://127.0.0.1:9", file: "x" };
+  await assert.rejects(
+    streamChat({ config, messages: [], fetchImpl: async () => ({ ok: true, status: 200, body: null }) }),
+    (e) => e.message === "DeepSeek answered 200 with an empty body",
+  );
+});
+
+test("cancel clears the thinking timer", async () => {
+  const lib = loadLibrary(path.join(import.meta.dirname, "../bridge/library/rillbuf.json"));
+  const sent = [];
+  const session = new Session({ lib, send: (m) => sent.push(m), coalesceMs: 0 });
+  session.startProducer("ask");
+  session.think(10);
+  session.think(5);
+  assert.ok(session.thinkingTimer, "a second count waits for the throttle");
+  session.cancel();
+  assert.equal(session.thinkingTimer, null);
+  await new Promise((r) => setTimeout(r, 250));
+  assert.equal(sent.filter((m) => m.type === "thinking").length, 1, "nothing is sent after the cancel");
+  session.close();
 });
 
 test("ask streams the model's answer into frames", async () => {

@@ -1,0 +1,11 @@
+Heading only
+Heading
+with a one-line description
+A heading that is long enough to wrap in fifty
+columns
+and a description that wraps as well, under it
+╭▾───────────────────────────────────────────────╮
+│ Inside a card                                  │
+│ lighter than a CardHeader                      │
+│ Body.                                          │
+╰────────────────────────────────────────────────╯

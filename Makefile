@@ -35,8 +35,8 @@ clean: ## remove compiled Elisp
 test-elisp: ## ERT: snapshots of the rendered buffer, streaming, folding, actions
 	$(BATCH) -L test -l test/rillbuf-test.el -f ert-run-tests-batch-and-exit
 
-test-bridge: ## protocol v1 tests, and ask against a mock DeepSeek: spawn the sidecar, talk JSON lines
-	$(NODE) --test test/bridge.test.mjs test/assistant.test.mjs
+test-bridge: ## protocol v1, ask against a mock DeepSeek, rillbuf-view smoke test (real emacs in a pty)
+	$(NODE) --test test/bridge.test.mjs test/assistant.test.mjs test/view.test.mjs
 
 system-prompt: ## examples/system-prompt.txt from the LibrarySpec, narrowed to the components Emacs draws
 	$(NODE) bridge/src/system-prompt.mjs --components "$(RENDERED)" $(addprefix --example ,$(PROMPT_EXAMPLES)) --out examples/system-prompt.txt
