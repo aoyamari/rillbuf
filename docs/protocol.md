@@ -24,12 +24,14 @@ and mutations call.
 | `ready` | once, first: protocol version, lang-core version, library name, root and components |
 | `frame` | the evaluated tree. While streaming, at most one every `--coalesce-ms` (40 ms by default), then one final frame with `streaming: false`. Also sent after a state, query or tool change. A frame equal to the previous one is not sent. |
 | `stream` | `status`: `start` (with `source`), `end` (with `program`, the whole answer as received, and `cancelled: true` after a cancel), or `error` (with `message`) |
+| `text` | the answer's new text since the last `text` (for a live source view). It comes before the frame it belongs to. |
 | `event` | a host event from an action: `open_url`, `continue_conversation`, or a custom action's name |
 | `tool_call` | a query or mutation calls a tool that Emacs implements. Answer with `tool_result`. |
 
 ```json
 {"type":"ready","protocol":1,"langCore":"1.3.0","library":"rillbuf","root":"Stack","components":["Stack","Card","CardHeader","Button"]}
 {"type":"stream","stream":3,"status":"start","source":"replay"}
+{"type":"text","stream":3,"text":"root = Stack([search, go])\nsearch = Inp"}
 {"type":"frame","seq":12,"stream":3,"streaming":true,"root":{"$component":"Stack","key":"root","id":"root","partial":true,"props":{"children":[{"$component":"Input","key":"root/search","id":"search","partial":false,"props":{"name":"search","placeholder":"Search","value":{"$binding":"$q","value":"hi"}},"field":{"name":"search","form":null,"binding":"$q","value":"hi"}},{"$component":"Button","key":"root/go","id":"go","partial":false,"props":{"label":"Docs","action":{"$action":[{"action":"OpenUrl","args":["https://www.openui.com"]}]}}}]}},"meta":{"incomplete":true,"unresolved":["closed"],"orphans":[]},"queryLoading":false,"errors":[]}
 {"type":"stream","stream":3,"status":"end","program":"root = Stack([search, go])\n..."}
 {"type":"event","event":{"type":"continue_conversation","humanFriendlyMessage":"Send","params":{},"formName":"contact","formState":{"contact":{"email":{"value":"a@b.co","componentType":"input"}}}}}

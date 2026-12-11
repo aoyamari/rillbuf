@@ -1,0 +1,21 @@
+▎ ℹ Heads up
+▎ The API moves to v2 on Monday.
+
+▎ ⚠ Quota
+▎ You have used 92% of this month's requests.
+
+▎ ✖ Build failed
+▎ Step 3 of 5 exited with code 1.
+
+▎ ✔ Deployed
+▎ Version 0.4 is live.
+
+▎ • Note
+▎ Nothing to do.
+
+▎ ✖ Danger zone
+▎ Deleting a project cannot be undone.
+
+▎ ℹ Only a title
+
+▎ • Only a description, no variant.

@@ -1,0 +1,16 @@
+╭▾─────────────────────────────╮
+│ A header too long to share   │
+│ with its subtitle            │
+│ Narrow windows wrap          │
+│ everything.                  │
+╰──────────────────────────────╯
+╭─────────────╮  ╭─────────────╮
+│ Open        │  │ Closed      │
+╰─────────────╯  ╰─────────────╯
+
+╭─────────────╮
+│ Urgent      │
+╰─────────────╯
+1. Item with an action      [Go]
+   sub
+[First]  [Second]  [Third]

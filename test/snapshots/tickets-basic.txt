@@ -1,0 +1,23 @@
+╭▾───────────────────────────────────────────────────────────────────────────╮
+│ Support tickets                                                      Today │
+│ Three tickets need an answer before noon. The login bug blocks two         │
+│ customers, so it goes first.                                               │
+╰────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────╮  ╭──────────────────────╮  ╭──────────────────────╮
+│ Open                 │  │ Closed               │  │ Urgent               │
+│ 12                   │  │ 8                    │  │ 3                    │
+╰──────────────────────╯  ╰──────────────────────╯  ╰──────────────────────╯
+▎ ⚠ SLA at risk
+▎ Two tickets are past the 4-hour first-reply target.
+╭▾───────────────────────────────────────────────────────────────────────────╮
+│ Needs a reply                                                    3 tickets │
+│ 1. Login fails with SSO                                             [Open] │
+│    Acme Corp · opened 2h ago                                               │
+│ 2. Invoice shows the wrong VAT rate                                 [Open] │
+│    Globex · opened 5h ago                                                  │
+│ 3. Export to CSV times out                                                 │
+│    Initech · opened 1d ago                                                 │
+│ ────────────────────────────────────────────────────────────────────────── │
+│  open   urgent   billing   sso                                             │
+╰────────────────────────────────────────────────────────────────────────────╯
+[Draft replies]  [OpenUI docs]

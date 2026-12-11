@@ -3,12 +3,24 @@
 **rillbuf: an OpenUI Lang renderer for Emacs.**
 
 rillbuf turns streamed [OpenUI Lang](https://www.openui.com/docs/openui-lang) answers into live
-Emacs buffers: cards, tables, forms and charts drawn with text properties, overlays and widget.el,
-updated in place while the answer arrives. It is an Emacs package (`rillbuf-mode`, `M-x rillbuf-ask`,
+Emacs buffers: cards, lists, buttons, tags and callouts drawn with text properties, markers and
+button.el, updated in place while the answer arrives. It is an Emacs package (`rillbuf-mode`, `M-x rillbuf-ask`,
 `M-x rillbuf-replay-file`), not a terminal UI.
 
-Status: work in progress. M1 done: the bridge speaks [protocol v1](docs/protocol.md) and passes
-the spec's conformance fixtures; the Emacs renderer arrives in M2.
+Status: work in progress. M2 done: Tier 1 components render natively and stream in place
+(only changed blocks are rewritten; point and window-start stay). Live answers from a model
+(`M-x rillbuf-ask`) arrive in M3, forms, tabs and tables in M4.
+
+## Try it
+
+```sh
+make install
+emacs -nw -Q -L lisp -l rillbuf --eval '(rillbuf-replay-file "examples/tickets-basic.oui")'
+```
+
+In the answer buffer: TAB folds the card at point (S-TAB all of them), `n`/`p` move between
+buttons, RET presses one, `s` shows the raw OpenUI Lang (C-x b comes back), `e` lists the
+problems the runtime reported, and `C-h m` shows every key.
 
 ## Conformance
 
@@ -19,14 +31,17 @@ canonical result from the frames it sends:
 ```
 Parse: 59/59
 Bridge interactions: 12/12
-Rendered: 0/43 components, 0/12 interactions   (Emacs snapshot tests start in M2)
+Rendered: 14/43 components, 0/12 interactions
 ```
 
 - **Parse:** every program case, streamed chunk by chunk and as one batch. It also checks that
   no frame shows an error before the stream ends.
 - **Bridge interactions:** every `interactions.json`, replayed through the bridge's `action`,
   `input` and `tool_call` paths.
-- **Rendered:** what the Emacs buffer actually shows, from snapshot tests.
+- **Rendered:** what the Emacs buffer actually shows. A component counts when it appears in a
+  snapshot (`test/snapshots/*.oui`, drawn through the real sidecar) whose buffer text matches
+  its golden `.txt`, drawn by its own renderer rather than as `[unsupported: X]`. Interactions
+  count once Emacs replays them itself (M4).
 
 ## Layout
 
@@ -45,7 +60,9 @@ tools/     dev-only: library-gen derives rillbuf.json from @openuidev/react-ui
 
 ```sh
 make install       # npm ci in bridge/ (lang-core pinned to 1.3.0, telemetry off)
-make test          # protocol tests + conformance
+make test          # protocol tests + ERT (snapshots, streaming) + conformance
+make compile       # byte-compile the Elisp, warnings are errors
+make test-elisp    # ERT only; RILLBUF_UPDATE_SNAPSHOTS=1 rewrites the golden files
 make conformance   # spec/fixtures/1.0 through the bridge (clones the spec repo to /tmp/openui-ref)
 make spike         # M0: streams spec Appendix A through the parser, prints the tree per chunk
 make library       # dev-only: regenerate bridge/library/rillbuf.json

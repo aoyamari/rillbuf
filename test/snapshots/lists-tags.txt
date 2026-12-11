@@ -1,0 +1,12 @@
+1. First step
+   Install the package
+2. Second step                                                          [Docs]
+   Run make test
+3. Third step with a title long enough to need wrapping at this narrow width
+   of the list
+• Avatar row
+  with an image
+• A list item on its own
+  subtitle
+ emacs   openui   terminal   streaming   lisp   buffers   markers   overlays 
+ neutral   info   ok   careful   bad

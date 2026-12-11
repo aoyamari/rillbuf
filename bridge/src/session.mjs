@@ -52,6 +52,7 @@ export class Session {
     this.index = new Map();
     this.errors = [];
     this.lastBody = null;
+    this.sentText = 0;
     this.lastEmitAt = 0;
     this.timer = null;
     this.rerenderQueued = false;
@@ -229,6 +230,7 @@ export class Session {
     this.index = new Map();
     this.errors = [];
     this.lastBody = null;
+    this.sentText = 0;
     this.runtime = createRendererRuntime({
       library: this.lib.library,
       toolProvider: () => this.toolProvider,
@@ -341,6 +343,11 @@ export class Session {
       // Errors wait for the end of the stream, as in react-lang: no error flashes mid-stream.
       errors: this.streaming ? [] : this.errors.map(slimError),
     };
+    // The answer's new text, for Emacs's live source buffer; sent even when the tree is the same.
+    if (this.text.length > this.sentText) {
+      this.send({ type: "text", stream: this.streamId, text: this.text.slice(this.sentText) });
+      this.sentText = this.text.length;
+    }
     const json = JSON.stringify(body);
     if (!force && json === this.lastBody) return;
     this.lastBody = json;

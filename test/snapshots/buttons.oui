@@ -1,0 +1,4 @@
+root = Stack([row, col, wrap])
+row = Buttons([Button("Save", @ToAssistant("save"), "primary"), Button("Cancel", @ToAssistant("cancel"), "secondary"), Button("Learn more", @OpenUrl("https://example.com"), "tertiary"), Button("Delete", @ToAssistant("delete"), "secondary", "destructive")])
+col = Buttons([Button("One"), Button("Two"), Button("Three")], "column")
+wrap = Buttons([Button("Alpha"), Button("Bravo"), Button("Charlie"), Button("Delta"), Button("Echo"), Button("Foxtrot"), Button("Golf"), Button("Hotel"), Button("India")])

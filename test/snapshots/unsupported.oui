@@ -1,0 +1,1 @@
+root = Stack([TextContent("Before"), PieChart(["a", "b"], [1, 2]), TextContent("After")])

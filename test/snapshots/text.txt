@@ -1,0 +1,10 @@
+Release notes
+What changed in 0.4
+Plain text wraps at the width of its container, keeping words whole, so a long
+sentence like this one takes two lines.
+Small print is dimmed.
+Small heavy is bold.
+Large
+Large heavy
+──────────────────────────────────────────────────────────────────────────────
+Numbers: 3 and 2.5

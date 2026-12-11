@@ -1,0 +1,6 @@
+// width: 32
+root = Stack([title, kpis, list, buttons])
+title = Card([CardHeader("A header too long to share", "with its subtitle"), TextContent("Narrow windows wrap everything.")])
+kpis = Stack([Card([TextContent("Open")]), Card([TextContent("Closed")]), Card([TextContent("Urgent")])], "row")
+list = ListBlock([ListItem("Item with an action", "sub", null, "Go", @OpenUrl("https://example.com"))])
+buttons = Buttons([Button("First"), Button("Second"), Button("Third")])

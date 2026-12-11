@@ -1,0 +1,7 @@
+// width: 60
+root = Stack([plain, sunk, clear, nested, row])
+plain = Card([CardHeader("Plain card", "subtitle"), TextContent("Body text.")])
+sunk = Card([CardHeader("Sunk card"), TextContent("Square corners.")], "sunk")
+clear = Card([CardHeader("Clear card"), TextContent("No box at all.")], "clear")
+nested = Card([CardHeader("Outer"), Card([CardHeader("Inner", "nested"), TextContent("Boxes nest inside boxes.")])])
+row = Stack([Card([TextContent("Left")]), Card([TextContent("Right column with more text that wraps")])], "row")
