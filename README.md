@@ -1,19 +1,22 @@
-# openui-emacs
+# rillbuf
 
-OpenUI for Emacs: a native Emacs renderer for [OpenUI Lang](https://www.openui.com/docs/openui-lang).
-Streamed model answers become Emacs buffers with cards, tables, forms and charts, drawn with
-text properties, overlays and widget.el, and updated in place while the answer arrives.
+**rillbuf: an OpenUI Lang renderer for Emacs.**
+
+rillbuf turns streamed [OpenUI Lang](https://www.openui.com/docs/openui-lang) answers into live
+Emacs buffers: cards, tables, forms and charts drawn with text properties, overlays and widget.el,
+updated in place while the answer arrives. It is an Emacs package (`rillbuf-mode`, `M-x rillbuf-ask`,
+`M-x rillbuf-replay-file`), not a terminal UI.
 
 Status: work in progress (M0: scaffold and parser spike).
 
 ## Layout
 
 ```
-lisp/      the Emacs package (major mode, renderer, components, input)
+lisp/      the Emacs package: rillbuf-mode, renderer, components, input
 bridge/    a small Node sidecar running the official @openuidev/lang-core runtime
 examples/  system prompt, sample programs, recorded streams
 test/      ert tests and the conformance adapter
-scripts/   demo and recording scripts
+scripts/   rillbuf-view, demo and recording scripts
 ```
 
 ## Spike

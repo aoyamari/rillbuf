@@ -1,8 +1,8 @@
 {
-  "name": "openui-emacs-bridge",
+  "name": "rillbuf-bridge",
   "version": "0.1.0",
   "private": true,
-  "description": "Node sidecar for openui-emacs: runs the official OpenUI Lang runtime and streams evaluated trees to Emacs as JSON lines.",
+  "description": "Node sidecar for rillbuf (an OpenUI Lang renderer for Emacs): runs the official OpenUI Lang runtime and streams evaluated trees to Emacs as JSON lines.",
   "license": "MIT",
   "type": "module",
   "engines": {

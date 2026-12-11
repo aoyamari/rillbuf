@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// rillbuf: an OpenUI Lang renderer for Emacs.
+//
 // M0 spike: feed an OpenUI Lang program to the official streaming parser one chunk
 // at a time and print the parsed tree after every chunk.
 //

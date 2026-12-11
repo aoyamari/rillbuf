@@ -1,4 +1,4 @@
-# openui-emacs: OpenUI Lang rendered natively in Emacs.
+# rillbuf: an OpenUI Lang renderer for Emacs.
 EMACS ?= emacs
 NODE  ?= node
 # Reference checkout of github.com/thesysdev/openui (fixtures, spec). Not vendored.
