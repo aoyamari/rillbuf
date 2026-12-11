@@ -1,0 +1,1040 @@
+{"rillbuf":"stream","prompt":"Plan a 3-day trip to Kyoto in autumn","model":"deepseek-flash","recorded":"2026-12-11T05:54:01.401Z","finishReason":"stop","usage":null,"servedBy":"deepseek-v4.1-flash"}
+{"delay":1103,"thinking":3}
+{"delay":61,"thinking":19}
+{"delay":2,"thinking":5}
+{"delay":1,"thinking":5}
+{"delay":43,"thinking":20}
+{"delay":2,"thinking":17}
+{"delay":30,"thinking":12}
+{"delay":27,"thinking":21}
+{"delay":1,"thinking":7}
+{"delay":0,"thinking":10}
+{"delay":1,"thinking":11}
+{"delay":43,"thinking":10}
+{"delay":1,"thinking":6}
+{"delay":29,"thinking":7}
+{"delay":30,"thinking":26}
+{"delay":1,"thinking":11}
+{"delay":28,"thinking":12}
+{"delay":1,"thinking":1}
+{"delay":0,"thinking":13}
+{"delay":0,"thinking":14}
+{"delay":29,"thinking":9}
+{"delay":1,"thinking":8}
+{"delay":43,"thinking":16}
+{"delay":1,"thinking":7}
+{"delay":18,"thinking":12}
+{"delay":26,"thinking":21}
+{"delay":1,"thinking":15}
+{"delay":0,"thinking":7}
+{"delay":57,"thinking":17}
+{"delay":45,"thinking":11}
+{"delay":0,"thinking":9}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":8}
+{"delay":0,"thinking":8}
+{"delay":1,"thinking":6}
+{"delay":42,"thinking":5}
+{"delay":0,"thinking":5}
+{"delay":1,"thinking":12}
+{"delay":72,"thinking":18}
+{"delay":2,"thinking":9}
+{"delay":0,"thinking":17}
+{"delay":0,"thinking":1}
+{"delay":1,"thinking":13}
+{"delay":72,"thinking":12}
+{"delay":0,"thinking":2}
+{"delay":0,"thinking":16}
+{"delay":1,"thinking":7}
+{"delay":0,"thinking":4}
+{"delay":72,"thinking":19}
+{"delay":2,"thinking":4}
+{"delay":0,"thinking":8}
+{"delay":0,"thinking":1}
+{"delay":0,"thinking":7}
+{"delay":43,"thinking":7}
+{"delay":1,"thinking":3}
+{"delay":0,"thinking":8}
+{"delay":57,"thinking":14}
+{"delay":2,"thinking":13}
+{"delay":0,"thinking":6}
+{"delay":50,"thinking":14}
+{"delay":0,"thinking":6}
+{"delay":1,"thinking":19}
+{"delay":0,"thinking":13}
+{"delay":45,"thinking":10}
+{"delay":78,"thinking":15}
+{"delay":0,"thinking":15}
+{"delay":1,"thinking":4}
+{"delay":0,"thinking":2}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":4}
+{"delay":1,"thinking":3}
+{"delay":27,"thinking":7}
+{"delay":0,"thinking":8}
+{"delay":47,"thinking":16}
+{"delay":0,"thinking":3}
+{"delay":0,"thinking":4}
+{"delay":46,"thinking":5}
+{"delay":2,"thinking":5}
+{"delay":0,"thinking":6}
+{"delay":29,"thinking":9}
+{"delay":1,"thinking":10}
+{"delay":77,"thinking":16}
+{"delay":1,"thinking":12}
+{"delay":0,"thinking":5}
+{"delay":0,"thinking":2}
+{"delay":0,"thinking":13}
+{"delay":44,"thinking":6}
+{"delay":0,"thinking":2}
+{"delay":1,"thinking":4}
+{"delay":51,"thinking":10}
+{"delay":0,"thinking":9}
+{"delay":1,"thinking":5}
+{"delay":36,"thinking":15}
+{"delay":1,"thinking":5}
+{"delay":5,"thinking":4}
+{"delay":53,"thinking":11}
+{"delay":1,"thinking":10}
+{"delay":0,"thinking":15}
+{"delay":30,"thinking":20}
+{"delay":1,"thinking":9}
+{"delay":0,"thinking":5}
+{"delay":43,"thinking":14}
+{"delay":0,"thinking":7}
+{"delay":0,"thinking":8}
+{"delay":44,"thinking":15}
+{"delay":29,"thinking":8}
+{"delay":0,"thinking":18}
+{"delay":2,"thinking":12}
+{"delay":0,"thinking":2}
+{"delay":56,"thinking":10}
+{"delay":1,"thinking":2}
+{"delay":1,"thinking":10}
+{"delay":0,"thinking":3}
+{"delay":58,"thinking":12}
+{"delay":0,"thinking":15}
+{"delay":1,"thinking":2}
+{"delay":0,"thinking":8}
+{"delay":72,"thinking":7}
+{"delay":0,"thinking":14}
+{"delay":44,"thinking":8}
+{"delay":2,"thinking":15}
+{"delay":0,"thinking":6}
+{"delay":0,"thinking":21}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":1}
+{"delay":56,"thinking":17}
+{"delay":0,"thinking":5}
+{"delay":30,"thinking":12}
+{"delay":1,"thinking":7}
+{"delay":29,"thinking":10}
+{"delay":0,"thinking":6}
+{"delay":14,"thinking":22}
+{"delay":0,"thinking":5}
+{"delay":30,"thinking":11}
+{"delay":45,"thinking":15}
+{"delay":0,"thinking":13}
+{"delay":2,"thinking":6}
+{"delay":0,"thinking":8}
+{"delay":0,"thinking":4}
+{"delay":102,"thinking":10}
+{"delay":2,"thinking":9}
+{"delay":0,"thinking":17}
+{"delay":0,"thinking":3}
+{"delay":0,"thinking":2}
+{"delay":0,"thinking":2}
+{"delay":0,"thinking":3}
+{"delay":44,"thinking":5}
+{"delay":1,"thinking":8}
+{"delay":0,"thinking":7}
+{"delay":47,"thinking":5}
+{"delay":0,"thinking":9}
+{"delay":0,"thinking":5}
+{"delay":48,"thinking":5}
+{"delay":1,"thinking":6}
+{"delay":0,"thinking":9}
+{"delay":77,"thinking":4}
+{"delay":0,"thinking":7}
+{"delay":31,"thinking":17}
+{"delay":0,"thinking":18}
+{"delay":1,"thinking":8}
+{"delay":0,"thinking":25}
+{"delay":61,"thinking":4}
+{"delay":1,"thinking":8}
+{"delay":0,"thinking":8}
+{"delay":1,"thinking":15}
+{"delay":1,"thinking":6}
+{"delay":29,"thinking":8}
+{"delay":0,"thinking":13}
+{"delay":78,"thinking":6}
+{"delay":1,"thinking":7}
+{"delay":0,"thinking":14}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":7}
+{"delay":44,"thinking":4}
+{"delay":1,"thinking":4}
+{"delay":1,"thinking":14}
+{"delay":30,"thinking":13}
+{"delay":0,"thinking":6}
+{"delay":45,"thinking":2}
+{"delay":0,"thinking":7}
+{"delay":1,"thinking":11}
+{"delay":59,"thinking":11}
+{"delay":0,"thinking":22}
+{"delay":1,"thinking":13}
+{"delay":1,"thinking":5}
+{"delay":57,"thinking":11}
+{"delay":0,"thinking":14}
+{"delay":30,"thinking":14}
+{"delay":0,"thinking":7}
+{"delay":0,"thinking":10}
+{"delay":1,"thinking":12}
+{"delay":46,"thinking":8}
+{"delay":0,"thinking":9}
+{"delay":70,"thinking":10}
+{"delay":1,"thinking":17}
+{"delay":2,"thinking":6}
+{"delay":0,"thinking":3}
+{"delay":0,"thinking":5}
+{"delay":0,"thinking":4}
+{"delay":62,"thinking":14}
+{"delay":6,"thinking":7}
+{"delay":0,"thinking":5}
+{"delay":0,"thinking":4}
+{"delay":34,"thinking":20}
+{"delay":30,"thinking":12}
+{"delay":0,"thinking":17}
+{"delay":1,"thinking":17}
+{"delay":0,"thinking":2}
+{"delay":44,"thinking":3}
+{"delay":1,"thinking":12}
+{"delay":26,"thinking":18}
+{"delay":30,"thinking":15}
+{"delay":0,"thinking":3}
+{"delay":1,"thinking":12}
+{"delay":0,"thinking":11}
+{"delay":44,"thinking":11}
+{"delay":1,"thinking":9}
+{"delay":0,"thinking":8}
+{"delay":94,"thinking":14}
+{"delay":0,"thinking":7}
+{"delay":1,"thinking":11}
+{"delay":0,"thinking":15}
+{"delay":1,"thinking":13}
+{"delay":34,"thinking":11}
+{"delay":0,"thinking":19}
+{"delay":14,"thinking":15}
+{"delay":1,"thinking":15}
+{"delay":14,"thinking":18}
+{"delay":44,"thinking":21}
+{"delay":29,"thinking":12}
+{"delay":1,"thinking":12}
+{"delay":1,"thinking":7}
+{"delay":28,"thinking":11}
+{"delay":3,"thinking":11}
+{"delay":1,"thinking":15}
+{"delay":0,"thinking":12}
+{"delay":40,"thinking":16}
+{"delay":1,"thinking":4}
+{"delay":13,"thinking":10}
+{"delay":14,"thinking":14}
+{"delay":31,"thinking":18}
+{"delay":0,"thinking":29}
+{"delay":0,"thinking":8}
+{"delay":58,"thinking":18}
+{"delay":0,"thinking":6}
+{"delay":1,"thinking":9}
+{"delay":0,"thinking":9}
+{"delay":59,"thinking":2}
+{"delay":0,"thinking":3}
+{"delay":1,"thinking":6}
+{"delay":0,"thinking":5}
+{"delay":57,"thinking":10}
+{"delay":3,"thinking":3}
+{"delay":0,"thinking":8}
+{"delay":0,"thinking":3}
+{"delay":57,"thinking":6}
+{"delay":1,"thinking":6}
+{"delay":1,"thinking":3}
+{"delay":0,"thinking":2}
+{"delay":48,"thinking":8}
+{"delay":0,"thinking":6}
+{"delay":1,"thinking":5}
+{"delay":37,"thinking":5}
+{"delay":0,"thinking":5}
+{"delay":1,"thinking":6}
+{"delay":33,"thinking":10}
+{"delay":1,"thinking":8}
+{"delay":85,"thinking":13}
+{"delay":1,"thinking":3}
+{"delay":0,"thinking":5}
+{"delay":1,"thinking":4}
+{"delay":0,"thinking":1}
+{"delay":93,"thinking":12}
+{"delay":1,"thinking":8}
+{"delay":0,"thinking":2}
+{"delay":0,"thinking":10}
+{"delay":1,"thinking":6}
+{"delay":0,"thinking":6}
+{"delay":45,"thinking":8}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":6}
+{"delay":60,"thinking":5}
+{"delay":12,"thinking":3}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":8}
+{"delay":96,"thinking":5}
+{"delay":0,"thinking":12}
+{"delay":1,"thinking":9}
+{"delay":0,"thinking":4}
+{"delay":1,"thinking":2}
+{"delay":0,"thinking":3}
+{"delay":0,"thinking":5}
+{"delay":44,"thinking":3}
+{"delay":1,"thinking":3}
+{"delay":0,"thinking":4}
+{"delay":74,"thinking":13}
+{"delay":0,"thinking":18}
+{"delay":2,"thinking":3}
+{"delay":0,"thinking":4}
+{"delay":0,"thinking":8}
+{"delay":73,"thinking":15}
+{"delay":0,"thinking":13}
+{"delay":1,"thinking":9}
+{"delay":1,"thinking":2}
+{"delay":0,"thinking":2}
+{"delay":42,"thinking":7}
+{"delay":1,"thinking":2}
+{"delay":0,"thinking":12}
+{"delay":71,"thinking":6}
+{"delay":2,"thinking":3}
+{"delay":1,"thinking":6}
+{"delay":1,"thinking":2}
+{"delay":0,"thinking":2}
+{"delay":58,"thinking":4}
+{"delay":1,"thinking":4}
+{"delay":0,"thinking":4}
+{"delay":0,"thinking":7}
+{"delay":56,"thinking":6}
+{"delay":1,"thinking":4}
+{"delay":2,"thinking":4}
+{"delay":0,"thinking":7}
+{"delay":55,"thinking":12}
+{"delay":3,"thinking":3}
+{"delay":0,"thinking":4}
+{"delay":0,"thinking":3}
+{"delay":86,"thinking":3}
+{"delay":0,"thinking":19}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":5}
+{"delay":0,"thinking":4}
+{"delay":1,"thinking":3}
+{"delay":43,"thinking":10}
+{"delay":0,"thinking":10}
+{"delay":57,"thinking":12}
+{"delay":0,"thinking":11}
+{"delay":0,"thinking":7}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":4}
+{"delay":90,"thinking":17}
+{"delay":0,"thinking":9}
+{"delay":1,"thinking":6}
+{"delay":0,"thinking":2}
+{"delay":0,"thinking":1}
+{"delay":0,"thinking":3}
+{"delay":56,"thinking":14}
+{"delay":1,"thinking":12}
+{"delay":0,"thinking":3}
+{"delay":0,"thinking":10}
+{"delay":43,"thinking":9}
+{"delay":2,"thinking":4}
+{"delay":0,"thinking":7}
+{"delay":42,"thinking":13}
+{"delay":1,"thinking":4}
+{"delay":0,"thinking":8}
+{"delay":59,"thinking":3}
+{"delay":1,"thinking":12}
+{"delay":1,"thinking":1}
+{"delay":0,"thinking":5}
+{"delay":41,"thinking":13}
+{"delay":2,"thinking":6}
+{"delay":0,"thinking":1}
+{"delay":43,"thinking":2}
+{"delay":1,"thinking":6}
+{"delay":0,"thinking":12}
+{"delay":60,"thinking":5}
+{"delay":0,"thinking":1}
+{"delay":1,"thinking":10}
+{"delay":27,"thinking":9}
+{"delay":0,"thinking":8}
+{"delay":1,"thinking":4}
+{"delay":96,"thinking":7}
+{"delay":1,"thinking":7}
+{"delay":0,"thinking":11}
+{"delay":0,"thinking":6}
+{"delay":1,"thinking":5}
+{"delay":1,"thinking":5}
+{"delay":45,"thinking":6}
+{"delay":1,"thinking":10}
+{"delay":0,"thinking":5}
+{"delay":59,"thinking":10}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":4}
+{"delay":44,"thinking":11}
+{"delay":3,"thinking":5}
+{"delay":0,"thinking":6}
+{"delay":29,"thinking":8}
+{"delay":0,"thinking":6}
+{"delay":27,"thinking":10}
+{"delay":30,"thinking":20}
+{"delay":0,"thinking":22}
+{"delay":1,"thinking":5}
+{"delay":43,"thinking":10}
+{"delay":0,"thinking":5}
+{"delay":1,"thinking":9}
+{"delay":105,"thinking":8}
+{"delay":1,"thinking":15}
+{"delay":0,"thinking":4}
+{"delay":0,"thinking":10}
+{"delay":0,"thinking":16}
+{"delay":1,"thinking":6}
+{"delay":0,"thinking":1}
+{"delay":26,"thinking":18}
+{"delay":2,"thinking":5}
+{"delay":43,"thinking":17}
+{"delay":0,"thinking":12}
+{"delay":1,"thinking":4}
+{"delay":44,"thinking":13}
+{"delay":1,"thinking":12}
+{"delay":0,"thinking":4}
+{"delay":58,"thinking":3}
+{"delay":1,"thinking":7}
+{"delay":1,"thinking":7}
+{"delay":75,"thinking":9}
+{"delay":0,"thinking":15}
+{"delay":0,"thinking":3}
+{"delay":0,"thinking":6}
+{"delay":0,"thinking":5}
+{"delay":0,"thinking":4}
+{"delay":43,"thinking":9}
+{"delay":2,"thinking":5}
+{"delay":0,"thinking":7}
+{"delay":43,"thinking":9}
+{"delay":0,"thinking":7}
+{"delay":2,"thinking":3}
+{"delay":42,"thinking":6}
+{"delay":1,"thinking":5}
+{"delay":1,"thinking":4}
+{"delay":28,"thinking":7}
+{"delay":0,"thinking":14}
+{"delay":61,"thinking":10}
+{"delay":4,"thinking":8}
+{"delay":0,"thinking":2}
+{"delay":40,"thinking":13}
+{"delay":1,"thinking":8}
+{"delay":29,"thinking":7}
+{"delay":16,"thinking":18}
+{"delay":1,"thinking":14}
+{"delay":86,"thinking":12}
+{"delay":0,"thinking":14}
+{"delay":1,"thinking":3}
+{"delay":0,"thinking":2}
+{"delay":0,"thinking":14}
+{"delay":1,"thinking":23}
+{"delay":17,"thinking":15}
+{"delay":43,"thinking":11}
+{"delay":1,"thinking":12}
+{"delay":1,"thinking":12}
+{"delay":27,"thinking":23}
+{"delay":30,"thinking":7}
+{"delay":1,"thinking":5}
+{"delay":15,"thinking":19}
+{"delay":0,"thinking":8}
+{"delay":14,"thinking":24}
+{"delay":197,"thinking":17}
+{"delay":0,"thinking":8}
+{"delay":1,"thinking":18}
+{"delay":1,"thinking":20}
+{"delay":1,"thinking":3}
+{"delay":15,"thinking":3}
+{"delay":0,"thinking":11}
+{"delay":1,"thinking":5}
+{"delay":1,"thinking":4}
+{"delay":0,"thinking":15}
+{"delay":0,"thinking":11}
+{"delay":0,"thinking":21}
+{"delay":9,"thinking":17}
+{"delay":1,"thinking":12}
+{"delay":1,"thinking":18}
+{"delay":60,"thinking":9}
+{"delay":119,"thinking":18}
+{"delay":0,"thinking":4}
+{"delay":1,"thinking":8}
+{"delay":0,"thinking":11}
+{"delay":0,"thinking":2}
+{"delay":0,"thinking":15}
+{"delay":0,"thinking":4}
+{"delay":1,"thinking":6}
+{"delay":0,"thinking":4}
+{"delay":1,"thinking":1}
+{"delay":0,"thinking":4}
+{"delay":33,"thinking":22}
+{"delay":2,"thinking":1}
+{"delay":64,"thinking":12}
+{"delay":6,"thinking":18}
+{"delay":1,"thinking":9}
+{"delay":2,"thinking":4}
+{"delay":63,"thinking":17}
+{"delay":1,"thinking":14}
+{"delay":0,"thinking":27}
+{"delay":0,"thinking":22}
+{"delay":1,"thinking":6}
+{"delay":47,"thinking":18}
+{"delay":49,"thinking":8}
+{"delay":0,"thinking":13}
+{"delay":0,"thinking":1}
+{"delay":0,"thinking":3}
+{"delay":0,"thinking":12}
+{"delay":44,"thinking":6}
+{"delay":0,"thinking":12}
+{"delay":2,"thinking":4}
+{"delay":78,"thinking":15}
+{"delay":0,"thinking":4}
+{"delay":0,"thinking":8}
+{"delay":0,"thinking":10}
+{"delay":1,"thinking":5}
+{"delay":30,"thinking":11}
+{"delay":0,"thinking":8}
+{"delay":30,"thinking":8}
+{"delay":0,"thinking":5}
+{"delay":44,"thinking":10}
+{"delay":0,"thinking":13}
+{"delay":1,"thinking":6}
+{"delay":91,"thinking":5}
+{"delay":1,"thinking":7}
+{"delay":0,"thinking":12}
+{"delay":0,"thinking":2}
+{"delay":0,"thinking":7}
+{"delay":0,"thinking":4}
+{"delay":46,"thinking":7}
+{"delay":0,"thinking":9}
+{"delay":120,"thinking":4}
+{"delay":0,"thinking":6}
+{"delay":0,"thinking":9}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":6}
+{"delay":1,"thinking":4}
+{"delay":0,"thinking":6}
+{"delay":0,"thinking":3}
+{"delay":70,"thinking":6}
+{"delay":1,"thinking":7}
+{"delay":0,"thinking":8}
+{"delay":60,"thinking":10}
+{"delay":1,"thinking":6}
+{"delay":0,"thinking":19}
+{"delay":1,"thinking":3}
+{"delay":90,"thinking":12}
+{"delay":2,"thinking":2}
+{"delay":0,"thinking":5}
+{"delay":0,"thinking":3}
+{"delay":42,"thinking":10}
+{"delay":0,"thinking":8}
+{"delay":65,"thinking":10}
+{"delay":1,"thinking":7}
+{"delay":0,"thinking":5}
+{"delay":0,"thinking":7}
+{"delay":1,"thinking":2}
+{"delay":0,"thinking":2}
+{"delay":0,"thinking":5}
+{"delay":42,"thinking":14}
+{"delay":1,"thinking":9}
+{"delay":1,"thinking":2}
+{"delay":35,"thinking":6}
+{"delay":0,"thinking":16}
+{"delay":39,"thinking":17}
+{"delay":1,"thinking":10}
+{"delay":0,"thinking":10}
+{"delay":45,"thinking":8}
+{"delay":0,"thinking":9}
+{"delay":62,"thinking":16}
+{"delay":1,"thinking":11}
+{"delay":1,"thinking":7}
+{"delay":0,"thinking":1}
+{"delay":0,"thinking":3}
+{"delay":43,"thinking":11}
+{"delay":1,"thinking":8}
+{"delay":0,"thinking":9}
+{"delay":75,"thinking":4}
+{"delay":0,"thinking":12}
+{"delay":0,"thinking":7}
+{"delay":1,"thinking":6}
+{"delay":0,"thinking":4}
+{"delay":46,"thinking":14}
+{"delay":0,"thinking":17}
+{"delay":0,"thinking":13}
+{"delay":47,"thinking":5}
+{"delay":0,"thinking":15}
+{"delay":63,"thinking":22}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":7}
+{"delay":0,"thinking":1}
+{"delay":1,"thinking":5}
+{"delay":55,"thinking":9}
+{"delay":1,"thinking":2}
+{"delay":1,"thinking":4}
+{"delay":53,"thinking":13}
+{"delay":1,"thinking":1}
+{"delay":0,"thinking":5}
+{"delay":1,"thinking":8}
+{"delay":27,"thinking":4}
+{"delay":1,"thinking":15}
+{"delay":47,"thinking":3}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":8}
+{"delay":130,"thinking":11}
+{"delay":0,"thinking":5}
+{"delay":0,"thinking":8}
+{"delay":64,"thinking":16}
+{"delay":1,"thinking":9}
+{"delay":0,"thinking":9}
+{"delay":1,"thinking":10}
+{"delay":0,"thinking":6}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":11}
+{"delay":1,"thinking":3}
+{"delay":0,"thinking":9}
+{"delay":48,"thinking":11}
+{"delay":1,"thinking":4}
+{"delay":0,"thinking":5}
+{"delay":52,"thinking":7}
+{"delay":2,"thinking":12}
+{"delay":0,"thinking":10}
+{"delay":1,"thinking":7}
+{"delay":40,"thinking":13}
+{"delay":2,"thinking":10}
+{"delay":0,"thinking":1}
+{"delay":28,"thinking":9}
+{"delay":1,"thinking":9}
+{"delay":54,"thinking":12}
+{"delay":4,"thinking":10}
+{"delay":46,"thinking":8}
+{"delay":1,"thinking":17}
+{"delay":0,"thinking":6}
+{"delay":1,"thinking":2}
+{"delay":0,"thinking":7}
+{"delay":58,"thinking":8}
+{"delay":1,"thinking":6}
+{"delay":0,"thinking":7}
+{"delay":0,"thinking":3}
+{"delay":42,"thinking":9}
+{"delay":1,"thinking":4}
+{"delay":1,"thinking":7}
+{"delay":43,"thinking":9}
+{"delay":0,"thinking":4}
+{"delay":1,"thinking":6}
+{"delay":89,"thinking":10}
+{"delay":0,"thinking":6}
+{"delay":0,"thinking":10}
+{"delay":0,"thinking":2}
+{"delay":1,"thinking":2}
+{"delay":0,"thinking":10}
+{"delay":42,"thinking":6}
+{"delay":7,"thinking":8}
+{"delay":0,"thinking":4}
+{"delay":58,"thinking":4}
+{"delay":0,"thinking":7}
+{"delay":0,"thinking":4}
+{"delay":0,"thinking":6}
+{"delay":43,"thinking":6}
+{"delay":1,"thinking":11}
+{"delay":0,"thinking":3}
+{"delay":47,"thinking":14}
+{"delay":0,"thinking":2}
+{"delay":2,"thinking":4}
+{"delay":47,"thinking":4}
+{"delay":0,"thinking":11}
+{"delay":0,"thinking":6}
+{"delay":44,"thinking":10}
+{"delay":1,"thinking":11}
+{"delay":31,"thinking":19}
+{"delay":0,"thinking":7}
+{"delay":1,"thinking":5}
+{"delay":51,"thinking":13}
+{"delay":1,"thinking":13}
+{"delay":0,"thinking":3}
+{"delay":42,"thinking":9}
+{"delay":9,"thinking":8}
+{"delay":51,"thinking":9}
+{"delay":2,"thinking":17}
+{"delay":2,"thinking":3}
+{"delay":0,"thinking":5}
+{"delay":0,"thinking":8}
+{"delay":45,"thinking":7}
+{"delay":0,"thinking":11}
+{"delay":1,"thinking":2}
+{"delay":40,"thinking":5}
+{"delay":0,"thinking":16}
+{"delay":31,"thinking":3}
+{"delay":29,"thinking":29}
+{"delay":0,"thinking":7}
+{"delay":0,"thinking":8}
+{"delay":0,"thinking":3}
+{"delay":206,"thinking":16}
+{"delay":0,"thinking":8}
+{"delay":1,"thinking":4}
+{"delay":31,"thinking":7}
+{"delay":2,"thinking":2}
+{"delay":0,"thinking":11}
+{"delay":0,"thinking":1}
+{"delay":21,"thinking":13}
+{"delay":1,"thinking":9}
+{"delay":1,"thinking":11}
+{"delay":0,"thinking":6}
+{"delay":0,"thinking":17}
+{"delay":3,"thinking":13}
+{"delay":1,"thinking":2}
+{"delay":1,"thinking":7}
+{"delay":0,"thinking":2}
+{"delay":27,"thinking":14}
+{"delay":3,"thinking":15}
+{"delay":0,"thinking":16}
+{"delay":0,"thinking":16}
+{"delay":57,"thinking":13}
+{"delay":1,"thinking":7}
+{"delay":17,"thinking":10}
+{"delay":0,"thinking":6}
+{"delay":13,"thinking":21}
+{"delay":56,"thinking":23}
+{"delay":2,"thinking":9}
+{"delay":2,"thinking":16}
+{"delay":15,"thinking":17}
+{"delay":1,"thinking":10}
+{"delay":41,"thinking":22}
+{"delay":2,"thinking":9}
+{"delay":1,"thinking":12}
+{"delay":1,"thinking":4}
+{"delay":61,"thinking":5}
+{"delay":0,"thinking":4}
+{"delay":0,"thinking":3}
+{"delay":0,"thinking":6}
+{"delay":426,"thinking":13}
+{"delay":4,"thinking":6}
+{"delay":126,"thinking":9}
+{"delay":0,"thinking":16}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":1}
+{"delay":33,"thinking":14}
+{"delay":0,"thinking":9}
+{"delay":80,"thinking":20}
+{"delay":1,"thinking":8}
+{"delay":1,"thinking":7}
+{"delay":0,"thinking":11}
+{"delay":0,"thinking":16}
+{"delay":1,"thinking":14}
+{"delay":0,"thinking":20}
+{"delay":2,"thinking":11}
+{"delay":31,"thinking":7}
+{"delay":0,"thinking":2}
+{"delay":1,"thinking":3}
+{"delay":0,"thinking":5}
+{"delay":1,"thinking":4}
+{"delay":1,"thinking":4}
+{"delay":1,"thinking":15}
+{"delay":0,"thinking":12}
+{"delay":17,"thinking":21}
+{"delay":1,"thinking":1}
+{"delay":0,"text":"root"}
+{"delay":1,"text":" = Stack(["}
+{"delay":9,"text":"header, day"}
+{"delay":3,"text":"Nav, kpis, itinerary"}
+{"delay":2,"text":", tips"}
+{"delay":13,"text":", booking, actions"}
+{"delay":1,"text":"], \"column"}
+{"delay":6,"text":"\", \"m\")\n$day"}
+{"delay":37,"text":" = \"all\"\nheader ="}
+{"delay":1,"text":" Card([Card"}
+{"delay":0,"text":"Header(\"Kyoto in"}
+{"delay":0,"text":" Autumn\","}
+{"delay":1,"text":" \"3 days · mom"}
+{"delay":0,"text":"iji season · late November"}
+{"delay":1,"text":"\"), TextContent"}
+{"delay":65,"text":"(\"T"}
+{"delay":8,"text":"emples glow red and gold"}
+{"delay":1,"text":", but"}
+{"delay":0,"text":" so"}
+{"delay":2,"text":" do the crowds."}
+{"delay":3,"text":" Start at dawn"}
+{"delay":0,"text":", take"}
+{"delay":0,"text":" one district"}
+{"delay":0,"text":" per day, and book"}
+{"delay":42,"text":" lodging"}
+{"delay":0,"text":" early"}
+{"delay":1,"text":".\")])\nday"}
+{"delay":0,"text":"Nav = But"}
+{"delay":1,"text":"tons([Button(\"All"}
+{"delay":1,"text":" days\", @"}
+{"delay":105,"text":"Set($day, \"all"}
+{"delay":1,"text":"\"), $day == \""}
+{"delay":3,"text":"all\" ? \"primary\""}
+{"delay":4,"text":" : \"secondary\"), Button(\""}
+{"delay":0,"text":"Day 1\", @Set"}
+{"delay":1,"text":"($day, \"1\"),"}
+{"delay":27,"text":" $day == \"1\""}
+{"delay":1,"text":" ? \"primary\" : \""}
+{"delay":7,"text":"secondary\"), Button(\"Day "}
+{"delay":2,"text":"2\", @Set($day"}
+{"delay":0,"text":", \"2\"), $day"}
+{"delay":0,"text":" == \"2\" ? \""}
+{"delay":0,"text":"primary\" : \"secondary\"),"}
+{"delay":37,"text":" Button(\"Day 3\","}
+{"delay":30,"text":" @Set($day, \""}
+{"delay":0,"text":"3\"), $day == \""}
+{"delay":1,"text":"3\" ? \"primary\""}
+{"delay":0,"text":" : \"secondary\")])\nk"}
+{"delay":1,"text":"pis = Stack([k"}
+{"delay":0,"text":"1, k2, k"}
+{"delay":13,"text":"3], \"row\", \""}
+{"delay":2,"text":"m\", \"st"}
+{"delay":28,"text":"retch\")\nk1 = Card"}
+{"delay":1,"text":"([TextContent"}
+{"delay":29,"text":"(\"Peak foliage\", \""}
+{"delay":0,"text":"small\"), TextContent(\"Mid"}
+{"delay":129,"text":"–late Nov\", \"large"}
+{"delay":0,"text":"-heavy\"), TextContent"}
+{"delay":0,"text":"(\"Weekdays are"}
+{"delay":1,"text":" cal"}
+{"delay":1,"text":"mer\", \"small\")])\n"}
+{"delay":0,"text":"k2 = Card([Text"}
+{"delay":0,"text":"Content(\"Pace\", \""}
+{"delay":30,"text":"small\"), TextContent(\"1"}
+{"delay":29,"text":" district/day"}
+{"delay":1,"text":"\", \"large-heavy\"), Text"}
+{"delay":0,"text":"Content(\"Dawn"}
+{"delay":1,"text":" starts"}
+{"delay":28,"text":", light"}
+{"delay":1,"text":" after"}
+{"delay":13,"text":"noons\", \"small\")"}
+{"delay":2,"text":"])\nk3 = Card(["}
+{"delay":13,"text":"TextContent(\"Daily budget"}
+{"delay":45,"text":"\", \"small\"), TextContent"}
+{"delay":1,"text":"(\"¥12–18k"}
+{"delay":101,"text":"\", \"large-heavy\"), Text"}
+{"delay":3,"text":"Content(\"T"}
+{"delay":0,"text":"emple entry"}
+{"delay":0,"text":" ¥"}
+{"delay":0,"text":"500"}
+{"delay":1,"text":"–100"}
+{"delay":25,"text":"0 each\", \"small\")"}
+{"delay":1,"text":"])\nitinerary = Stack"}
+{"delay":1,"text":"([$day"}
+{"delay":0,"text":" == \"all\" || $"}
+{"delay":1,"text":"day == \"1\" ?"}
+{"delay":56,"text":" card1 : null, $"}
+{"delay":2,"text":"day == \"all\" ||"}
+{"delay":0,"text":" $day == \"2\""}
+{"delay":1,"text":" ? card2 : null,"}
+{"delay":27,"text":" $day == \"all\""}
+{"delay":30,"text":" || $day == \"3"}
+{"delay":16,"text":"\" ? card3 : null"}
+{"delay":0,"text":"], \"column\", \"m"}
+{"delay":12,"text":"\")\ncard1 = Card(["}
+{"delay":46,"text":"CardHeader(d1.title"}
+{"delay":1,"text":", d1.day +"}
+{"delay":0,"text":" \" · \" + d1"}
+{"delay":1,"text":"."}
+{"delay":43,"text":"area), List"}
+{"delay":1,"text":"Block(items"}
+{"delay":13,"text":"1, \"number"}
+{"delay":44,"text":"\"), TextContent(d1.n"}
+{"delay":2,"text":"ote, \"small\")])\n"}
+{"delay":13,"text":"card2 = Card([Card"}
+{"delay":0,"text":"Header(d2.title, d"}
+{"delay":14,"text":"2.day + \" · \""}
+{"delay":32,"text":" + d2.area),"}
+{"delay":12,"text":" ListBlock(items2, \""}
+{"delay":1,"text":"number\"), TextContent(d2"}
+{"delay":44,"text":".note, \"small\")"}
+{"delay":1,"text":"])\ncard3 = Card(["}
+{"delay":0,"text":"CardHeader(d3.title,"}
+{"delay":2,"text":" d3.day + \" ·"}
+{"delay":58,"text":" \" + d3.area"}
+{"delay":4,"text":"), ListBlock(items3,"}
+{"delay":9,"text":" \"number\"), TextContent(d"}
+{"delay":59,"text":"3.note, \"small"}
+{"delay":1,"text":"\")])\nitems1 = @"}
+{"delay":0,"text":"Each(d1.activities,"}
+{"delay":0,"text":" \"a\", List"}
+{"delay":13,"text":"Item(a, null))\n"}
+{"delay":1,"text":"items2 = @Each(d"}
+{"delay":31,"text":"2.activities, \"a"}
+{"delay":12,"text":"\", ListItem(a, null"}
+{"delay":30,"text":"))\nitems3 = @Each"}
+{"delay":1,"text":"(d3.activities, \""}
+{"delay":31,"text":"a\", ListItem(a,"}
+{"delay":1,"text":" null))\nd1 = {"}
+{"delay":19,"text":"day: \"Day"}
+{"delay":1,"text":" 1\", area: \""}
+{"delay":6,"text":"Higashiyama\", title:"}
+{"delay":29,"text":" \"East Kyoto"}
+{"delay":1,"text":" temples\", activities"}
+{"delay":1,"text":": [\"K"}
+{"delay":43,"text":"iyomizu-dera at"}
+{"delay":1,"text":" the 6am"}
+{"delay":44,"text":" opening — terrace"}
+{"delay":1,"text":" over the valley\", \""}
+{"delay":14,"text":"Walk S"}
+{"delay":0,"text":"annenzaka &"}
+{"delay":15,"text":" Ninenzaka lanes before"}
+{"delay":19,"text":" shops open\", \"Kod"}
+{"delay":26,"text":"ai-ji temple and"}
+{"delay":30,"text":" its bamboo"}
+{"delay":0,"text":" grove\", \"L"}
+{"delay":0,"text":"unch near"}
+{"delay":1,"text":" Yas"}
+{"delay":31,"text":"aka Shrine\", \"G"}
+{"delay":3,"text":"ion and the"}
+{"delay":61,"text":" Shirakawa canal at dusk"}
+{"delay":22,"text":"; dinner"}
+{"delay":0,"text":" in Pont"}
+{"delay":31,"text":"ocho\"], note: \""}
+{"delay":0,"text":"A one-day"}
+{"delay":1,"text":" bus pass plus walking"}
+{"delay":0,"text":" between"}
+{"delay":2,"text":" Higashiyama"}
+{"delay":28,"text":" sights beats sitting"}
+{"delay":33,"text":" in traffic.\"}\nd2"}
+{"delay":60,"text":" = {day: \"Day"}
+{"delay":10,"text":" 2\", area: \""}
+{"delay":0,"text":"Arashiyama & Northwest"}
+{"delay":1,"text":"\", title: \"B"}
+{"delay":38,"text":"amboo grove and"}
+{"delay":0,"text":" golden pav"}
+{"delay":0,"text":"ilion\", activities: [\"Ar"}
+{"delay":36,"text":"ashiyama bamboo grove at"}
+{"delay":0,"text":" first light\", \"Ten"}
+{"delay":57,"text":"ryu-ji garden,"}
+{"delay":0,"text":" then the"}
+{"delay":2,"text":" Okochi Sans"}
+{"delay":1,"text":"o villa\", \"L"}
+{"delay":0,"text":"unch by T"}
+{"delay":1,"text":"ogetsukyo"}
+{"delay":73,"text":" bridge\", \"Kink"}
+{"delay":0,"text":"aku-ji (Golden"}
+{"delay":1,"text":" Pavilion) early afternoon"}
+{"delay":0,"text":"\", \"Ryo"}
+{"delay":15,"text":"an-ji rock"}
+{"delay":30,"text":" garden to close the"}
+{"delay":34,"text":" day\"], note: \"Res"}
+{"delay":2,"text":"erve the Sagano Romantic"}
+{"delay":25,"text":" Train if you want the"}
+{"delay":2,"text":" river-g"}
+{"delay":0,"text":"orge ride;"}
+{"delay":0,"text":" otherwise"}
+{"delay":58,"text":" the"}
+{"delay":2,"text":" JR"}
+{"delay":0,"text":" line"}
+{"delay":0,"text":" is faster"}
+{"delay":42,"text":".\"}\nd3 = {"}
+{"delay":1,"text":"day: \"Day 3"}
+{"delay":0,"text":"\", area: \"South &"}
+{"delay":72,"text":" East"}
+{"delay":1,"text":" hills"}
+{"delay":0,"text":"\", title: \"Tor"}
+{"delay":3,"text":"ii gates,"}
+{"delay":10,"text":" mom"}
+{"delay":16,"text":"iji, market"}
+{"delay":1,"text":" food"}
+{"delay":29,"text":"\", activities: [\"F"}
+{"delay":44,"text":"ushimi Inari torii"}
+{"delay":1,"text":" gates at dawn ("}
+{"delay":1,"text":"1–2h"}
+{"delay":0,"text":" to"}
+{"delay":28,"text":" the summit"}
+{"delay":1,"text":")\", \"Tof"}
+{"delay":58,"text":"uku-ji — arguably"}
+{"delay":1,"text":" the best"}
+{"delay":0,"text":" autumn"}
+{"delay":0,"text":" color"}
+{"delay":29,"text":" in Kyoto\", \"Nan"}
+{"delay":1,"text":"zen-ji aqu"}
+{"delay":42,"text":"educt and the Philos"}
+{"delay":34,"text":"opher's Path\", \"N"}
+{"delay":0,"text":"ishiki Market"}
+{"delay":0,"text":" food crawl downtown"}
+{"delay":1,"text":"\", \"Night"}
+{"delay":39,"text":" illumination at Eikan"}
+{"delay":16,"text":"-do\"],"}
+{"delay":0,"text":" note: \"F"}
+{"delay":14,"text":"ushimi Inari is open"}
+{"delay":45,"text":" 24h; before"}
+{"delay":60,"text":" 7am the gates are"}
+{"delay":1,"text":" nearly"}
+{"delay":1,"text":" empty"}
+{"delay":1,"text":".\"}\ntips"}
+{"delay":0,"text":" = Call"}
+{"delay":12,"text":"out(\"warning"}
+{"delay":0,"text":"\", \"Peak-season"}
+{"delay":16,"text":" reality check\", \"Mom"}
+{"delay":30,"text":"iji weekends are"}
+{"delay":0,"text":" packed: temples"}
+{"delay":0,"text":" cap entry"}
+{"delay":31,"text":" and buses queue"}
+{"delay":1,"text":". Pre"}
+{"delay":44,"text":"-book night"}
+{"delay":15,"text":" viewings and any"}
+{"delay":1,"text":" ryokan now"}
+{"delay":16,"text":", and keep after"}
+{"delay":13,"text":"noons light.\")\nbooking ="}
+{"delay":16,"text":" Card([Card"}
+{"delay":38,"text":"Header(\"Book"}
+{"delay":0,"text":" before you go\", \"2"}
+{"delay":1,"text":"–3 months out"}
+{"delay":101,"text":"\"), ListBlock"}
+{"delay":1,"text":"(books"}
+{"delay":0,"text":", \"number"}
+{"delay":2,"text":"\")"}
+{"delay":0,"text":"])\nbooks"}
+{"delay":0,"text":" = ["}
+{"delay":0,"text":"b1,"}
+{"delay":56,"text":" b2, b3]\n"}
+{"delay":0,"text":"b1 = ListItem"}
+{"delay":1,"text":"(\"Ryokan or"}
+{"delay":28,"text":" machiya stay\","}
+{"delay":29,"text":" \"Higashiyama or G"}
+{"delay":2,"text":"ion\")\nb2 ="}
+{"delay":13,"text":" ListItem(\"Kiyom"}
+{"delay":2,"text":"izu-dera"}
+{"delay":13,"text":" night illumination"}
+{"delay":47,"text":"\", \"Timed entry,"}
+{"delay":1,"text":" November only"}
+{"delay":1,"text":"\")\nb3 = ListItem"}
+{"delay":0,"text":"(\"Air"}
+{"delay":42,"text":"port transfer"}
+{"delay":0,"text":" + I"}
+{"delay":1,"text":"COCA"}
+{"delay":44,"text":" card\", \"Har"}
+{"delay":0,"text":"uka from"}
+{"delay":2,"text":" K"}
+{"delay":41,"text":"ansai\")\nactions = But"}
+{"delay":16,"text":"tons([Button(\"Add a"}
+{"delay":3,"text":" 4th day"}
+{"delay":41,"text":" in Nara\", @"}
+{"delay":1,"text":"ToAssistant(\"Add a "}
+{"delay":14,"text":"4th day trip to"}
+{"delay":2,"text":" Nara to"}
+{"delay":46,"text":" this Kyoto"}
+{"delay":0,"text":" itinerary\"), \"primary"}
+{"delay":0,"text":"\"), Button(\"Rain"}
+{"delay":1,"text":"y-day swaps"}
+{"delay":25,"text":"\", @ToAssistant(\"Give"}
+{"delay":30,"text":" rainy-day alternatives for this"}
+{"delay":15,"text":" Kyoto itinerary\")),"}
+{"delay":13,"text":" Button(\"Food picks"}
+{"delay":17,"text":" per"}
+{"delay":13,"text":" day\", @ToAssistant(\""}
+{"delay":63,"text":"Recommend specific restaurants"}
+{"delay":0,"text":" for each day"}
+{"delay":0,"text":" of this Kyoto"}
+{"delay":15,"text":" itinerary"}
+{"delay":0,"text":"\"))])"}

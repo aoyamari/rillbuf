@@ -1,0 +1,687 @@
+{"rillbuf":"stream","prompt":"Help me get version 0.4 of my Emacs package released this week","model":"deepseek-flash","recorded":"2026-12-11T05:54:18.521Z","finishReason":"stop","usage":null,"servedBy":"deepseek-v4.1-flash"}
+{"delay":888,"thinking":3}
+{"delay":110,"thinking":16}
+{"delay":1,"thinking":16}
+{"delay":0,"thinking":13}
+{"delay":40,"thinking":33}
+{"delay":3,"thinking":16}
+{"delay":38,"thinking":16}
+{"delay":36,"thinking":5}
+{"delay":19,"thinking":17}
+{"delay":2,"thinking":3}
+{"delay":38,"thinking":20}
+{"delay":2,"thinking":26}
+{"delay":17,"thinking":32}
+{"delay":40,"thinking":18}
+{"delay":1,"thinking":1}
+{"delay":1,"thinking":12}
+{"delay":39,"thinking":8}
+{"delay":0,"thinking":4}
+{"delay":39,"thinking":16}
+{"delay":0,"thinking":13}
+{"delay":55,"thinking":21}
+{"delay":15,"thinking":14}
+{"delay":29,"thinking":23}
+{"delay":0,"thinking":13}
+{"delay":1,"thinking":8}
+{"delay":60,"thinking":8}
+{"delay":0,"thinking":11}
+{"delay":0,"thinking":5}
+{"delay":21,"thinking":18}
+{"delay":111,"thinking":12}
+{"delay":3,"thinking":17}
+{"delay":0,"thinking":10}
+{"delay":1,"thinking":4}
+{"delay":95,"thinking":14}
+{"delay":2,"thinking":10}
+{"delay":0,"thinking":2}
+{"delay":0,"thinking":8}
+{"delay":0,"thinking":5}
+{"delay":46,"thinking":19}
+{"delay":1,"thinking":15}
+{"delay":0,"thinking":5}
+{"delay":59,"thinking":16}
+{"delay":2,"thinking":15}
+{"delay":0,"thinking":2}
+{"delay":0,"thinking":9}
+{"delay":38,"thinking":9}
+{"delay":4,"thinking":7}
+{"delay":80,"thinking":5}
+{"delay":1,"thinking":17}
+{"delay":51,"thinking":14}
+{"delay":1,"thinking":17}
+{"delay":0,"thinking":11}
+{"delay":80,"thinking":12}
+{"delay":1,"thinking":7}
+{"delay":0,"thinking":5}
+{"delay":0,"thinking":10}
+{"delay":38,"thinking":14}
+{"delay":65,"thinking":13}
+{"delay":1,"thinking":26}
+{"delay":1,"thinking":9}
+{"delay":20,"thinking":13}
+{"delay":41,"thinking":22}
+{"delay":32,"thinking":14}
+{"delay":1,"thinking":12}
+{"delay":0,"thinking":16}
+{"delay":0,"thinking":5}
+{"delay":81,"thinking":3}
+{"delay":0,"thinking":7}
+{"delay":1,"thinking":16}
+{"delay":0,"thinking":8}
+{"delay":37,"thinking":10}
+{"delay":1,"thinking":14}
+{"delay":62,"thinking":7}
+{"delay":1,"thinking":2}
+{"delay":0,"thinking":14}
+{"delay":36,"thinking":3}
+{"delay":2,"thinking":18}
+{"delay":40,"thinking":6}
+{"delay":0,"thinking":13}
+{"delay":39,"thinking":15}
+{"delay":1,"thinking":6}
+{"delay":38,"thinking":7}
+{"delay":0,"thinking":13}
+{"delay":94,"thinking":8}
+{"delay":1,"thinking":13}
+{"delay":1,"thinking":2}
+{"delay":1,"thinking":15}
+{"delay":44,"thinking":18}
+{"delay":0,"thinking":11}
+{"delay":0,"thinking":6}
+{"delay":39,"thinking":10}
+{"delay":1,"thinking":10}
+{"delay":39,"thinking":15}
+{"delay":0,"thinking":7}
+{"delay":81,"thinking":8}
+{"delay":0,"thinking":1}
+{"delay":0,"thinking":4}
+{"delay":1,"thinking":11}
+{"delay":97,"thinking":10}
+{"delay":1,"thinking":10}
+{"delay":43,"thinking":20}
+{"delay":19,"thinking":11}
+{"delay":38,"thinking":16}
+{"delay":0,"thinking":17}
+{"delay":1,"thinking":11}
+{"delay":61,"thinking":14}
+{"delay":0,"thinking":4}
+{"delay":0,"thinking":2}
+{"delay":81,"thinking":18}
+{"delay":1,"thinking":16}
+{"delay":0,"thinking":4}
+{"delay":0,"thinking":3}
+{"delay":48,"thinking":17}
+{"delay":0,"thinking":6}
+{"delay":43,"thinking":3}
+{"delay":0,"thinking":10}
+{"delay":77,"thinking":15}
+{"delay":22,"thinking":26}
+{"delay":1,"thinking":6}
+{"delay":19,"thinking":5}
+{"delay":1,"thinking":13}
+{"delay":38,"thinking":20}
+{"delay":1,"thinking":17}
+{"delay":1,"thinking":3}
+{"delay":110,"thinking":25}
+{"delay":0,"thinking":5}
+{"delay":0,"thinking":3}
+{"delay":1,"thinking":9}
+{"delay":55,"thinking":5}
+{"delay":2,"thinking":1}
+{"delay":0,"thinking":6}
+{"delay":98,"thinking":15}
+{"delay":2,"thinking":17}
+{"delay":1,"thinking":8}
+{"delay":0,"thinking":5}
+{"delay":0,"thinking":4}
+{"delay":56,"thinking":22}
+{"delay":0,"thinking":9}
+{"delay":0,"thinking":7}
+{"delay":58,"thinking":22}
+{"delay":0,"thinking":16}
+{"delay":1,"thinking":5}
+{"delay":77,"thinking":11}
+{"delay":1,"thinking":15}
+{"delay":0,"thinking":6}
+{"delay":0,"thinking":8}
+{"delay":58,"thinking":3}
+{"delay":2,"thinking":2}
+{"delay":0,"thinking":6}
+{"delay":56,"thinking":14}
+{"delay":2,"thinking":17}
+{"delay":0,"thinking":9}
+{"delay":65,"thinking":11}
+{"delay":0,"thinking":7}
+{"delay":1,"thinking":3}
+{"delay":72,"thinking":22}
+{"delay":0,"thinking":10}
+{"delay":0,"thinking":6}
+{"delay":0,"thinking":6}
+{"delay":59,"thinking":18}
+{"delay":0,"thinking":13}
+{"delay":0,"thinking":9}
+{"delay":38,"thinking":7}
+{"delay":1,"thinking":13}
+{"delay":58,"thinking":14}
+{"delay":0,"thinking":19}
+{"delay":1,"thinking":8}
+{"delay":64,"thinking":9}
+{"delay":3,"thinking":13}
+{"delay":52,"thinking":11}
+{"delay":0,"thinking":5}
+{"delay":0,"thinking":7}
+{"delay":0,"thinking":17}
+{"delay":56,"thinking":8}
+{"delay":0,"thinking":5}
+{"delay":0,"thinking":7}
+{"delay":57,"thinking":9}
+{"delay":1,"thinking":14}
+{"delay":1,"thinking":14}
+{"delay":77,"thinking":11}
+{"delay":0,"thinking":18}
+{"delay":0,"thinking":8}
+{"delay":0,"thinking":4}
+{"delay":65,"thinking":5}
+{"delay":0,"thinking":8}
+{"delay":19,"thinking":20}
+{"delay":20,"thinking":22}
+{"delay":65,"thinking":21}
+{"delay":1,"thinking":9}
+{"delay":0,"thinking":8}
+{"delay":0,"thinking":8}
+{"delay":66,"thinking":9}
+{"delay":0,"thinking":15}
+{"delay":0,"thinking":16}
+{"delay":60,"thinking":11}
+{"delay":2,"thinking":4}
+{"delay":2,"thinking":4}
+{"delay":149,"thinking":17}
+{"delay":1,"thinking":10}
+{"delay":1,"thinking":7}
+{"delay":0,"thinking":8}
+{"delay":37,"thinking":15}
+{"delay":5,"thinking":1}
+{"delay":35,"thinking":11}
+{"delay":0,"thinking":4}
+{"delay":59,"thinking":11}
+{"delay":0,"thinking":6}
+{"delay":1,"thinking":9}
+{"delay":40,"thinking":11}
+{"delay":19,"thinking":21}
+{"delay":59,"thinking":16}
+{"delay":0,"thinking":19}
+{"delay":1,"thinking":2}
+{"delay":0,"thinking":12}
+{"delay":81,"thinking":8}
+{"delay":0,"thinking":22}
+{"delay":1,"thinking":7}
+{"delay":0,"thinking":3}
+{"delay":40,"thinking":8}
+{"delay":0,"thinking":12}
+{"delay":58,"thinking":13}
+{"delay":40,"thinking":19}
+{"delay":0,"thinking":10}
+{"delay":0,"thinking":9}
+{"delay":1,"thinking":10}
+{"delay":77,"thinking":9}
+{"delay":1,"thinking":18}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":7}
+{"delay":60,"thinking":5}
+{"delay":0,"thinking":5}
+{"delay":0,"thinking":13}
+{"delay":85,"thinking":13}
+{"delay":38,"thinking":10}
+{"delay":0,"thinking":5}
+{"delay":1,"thinking":7}
+{"delay":0,"thinking":14}
+{"delay":0,"thinking":7}
+{"delay":97,"thinking":14}
+{"delay":0,"thinking":22}
+{"delay":0,"thinking":11}
+{"delay":0,"thinking":9}
+{"delay":1,"thinking":4}
+{"delay":94,"thinking":19}
+{"delay":1,"thinking":8}
+{"delay":1,"thinking":8}
+{"delay":0,"thinking":4}
+{"delay":0,"thinking":5}
+{"delay":43,"thinking":11}
+{"delay":0,"thinking":3}
+{"delay":58,"thinking":18}
+{"delay":0,"thinking":11}
+{"delay":0,"thinking":14}
+{"delay":64,"thinking":11}
+{"delay":0,"thinking":12}
+{"delay":26,"thinking":8}
+{"delay":1,"thinking":19}
+{"delay":1,"thinking":12}
+{"delay":77,"thinking":13}
+{"delay":38,"thinking":16}
+{"delay":1,"thinking":3}
+{"delay":39,"thinking":22}
+{"delay":0,"thinking":7}
+{"delay":40,"thinking":17}
+{"delay":19,"thinking":20}
+{"delay":26,"thinking":19}
+{"delay":53,"thinking":14}
+{"delay":1,"thinking":20}
+{"delay":21,"thinking":21}
+{"delay":0,"thinking":7}
+{"delay":37,"thinking":20}
+{"delay":0,"thinking":15}
+{"delay":0,"thinking":3}
+{"delay":57,"thinking":27}
+{"delay":1,"thinking":11}
+{"delay":0,"thinking":1}
+{"delay":85,"thinking":8}
+{"delay":1,"thinking":15}
+{"delay":0,"thinking":13}
+{"delay":0,"thinking":7}
+{"delay":67,"thinking":14}
+{"delay":1,"thinking":19}
+{"delay":0,"thinking":9}
+{"delay":37,"thinking":19}
+{"delay":1,"thinking":9}
+{"delay":1,"thinking":11}
+{"delay":57,"thinking":3}
+{"delay":1,"thinking":19}
+{"delay":0,"thinking":14}
+{"delay":38,"thinking":16}
+{"delay":0,"thinking":3}
+{"delay":45,"thinking":14}
+{"delay":1,"thinking":7}
+{"delay":76,"thinking":9}
+{"delay":1,"thinking":9}
+{"delay":0,"thinking":2}
+{"delay":0,"thinking":1}
+{"delay":37,"thinking":4}
+{"delay":0,"thinking":11}
+{"delay":43,"thinking":11}
+{"delay":87,"thinking":22}
+{"delay":1,"thinking":18}
+{"delay":0,"thinking":6}
+{"delay":0,"thinking":3}
+{"delay":0,"thinking":8}
+{"delay":56,"thinking":17}
+{"delay":1,"thinking":14}
+{"delay":0,"thinking":8}
+{"delay":39,"thinking":19}
+{"delay":21,"thinking":18}
+{"delay":38,"thinking":12}
+{"delay":19,"thinking":18}
+{"delay":1,"thinking":13}
+{"delay":19,"thinking":11}
+{"delay":39,"thinking":24}
+{"delay":1,"thinking":12}
+{"delay":2,"thinking":15}
+{"delay":37,"thinking":26}
+{"delay":18,"thinking":7}
+{"delay":20,"thinking":22}
+{"delay":39,"thinking":9}
+{"delay":1,"thinking":18}
+{"delay":0,"thinking":14}
+{"delay":37,"thinking":19}
+{"delay":19,"thinking":21}
+{"delay":20,"thinking":24}
+{"delay":20,"thinking":17}
+{"delay":38,"thinking":26}
+{"delay":0,"thinking":4}
+{"delay":1,"thinking":7}
+{"delay":56,"thinking":19}
+{"delay":1,"thinking":9}
+{"delay":0,"thinking":14}
+{"delay":37,"thinking":18}
+{"delay":0,"thinking":5}
+{"delay":86,"thinking":9}
+{"delay":1,"thinking":13}
+{"delay":0,"thinking":11}
+{"delay":1,"thinking":7}
+{"delay":38,"thinking":7}
+{"delay":0,"thinking":9}
+{"delay":37,"thinking":7}
+{"delay":1,"thinking":7}
+{"delay":38,"thinking":15}
+{"delay":1,"thinking":11}
+{"delay":57,"thinking":18}
+{"delay":0,"thinking":14}
+{"delay":0,"thinking":13}
+{"delay":78,"thinking":25}
+{"delay":0,"thinking":12}
+{"delay":1,"thinking":14}
+{"delay":0,"thinking":8}
+{"delay":77,"thinking":17}
+{"delay":2,"thinking":13}
+{"delay":3,"thinking":12}
+{"delay":1,"thinking":13}
+{"delay":32,"thinking":17}
+{"delay":121,"thinking":13}
+{"delay":0,"thinking":19}
+{"delay":0,"thinking":11}
+{"delay":1,"thinking":3}
+{"delay":52,"thinking":17}
+{"delay":0,"thinking":11}
+{"delay":0,"thinking":13}
+{"delay":84,"thinking":7}
+{"delay":1,"thinking":3}
+{"delay":1,"thinking":7}
+{"delay":0,"thinking":5}
+{"delay":38,"thinking":8}
+{"delay":0,"thinking":10}
+{"delay":41,"thinking":4}
+{"delay":0,"thinking":15}
+{"delay":97,"thinking":15}
+{"delay":0,"thinking":14}
+{"delay":92,"thinking":15}
+{"delay":2,"thinking":16}
+{"delay":57,"thinking":23}
+{"delay":0,"thinking":11}
+{"delay":0,"thinking":9}
+{"delay":196,"thinking":4}
+{"delay":0,"thinking":23}
+{"delay":1,"thinking":13}
+{"delay":0,"thinking":19}
+{"delay":0,"thinking":10}
+{"delay":0,"thinking":3}
+{"delay":0,"thinking":17}
+{"delay":1,"thinking":5}
+{"delay":46,"thinking":12}
+{"delay":2,"thinking":8}
+{"delay":1,"thinking":6}
+{"delay":0,"thinking":5}
+{"delay":0,"thinking":13}
+{"delay":54,"thinking":17}
+{"delay":0,"thinking":8}
+{"delay":1,"thinking":9}
+{"delay":55,"thinking":17}
+{"delay":1,"thinking":11}
+{"delay":19,"thinking":25}
+{"delay":55,"thinking":15}
+{"delay":2,"thinking":5}
+{"delay":2,"thinking":6}
+{"delay":0,"thinking":3}
+{"delay":33,"thinking":9}
+{"delay":1,"thinking":14}
+{"delay":37,"thinking":17}
+{"delay":1,"thinking":6}
+{"delay":36,"thinking":10}
+{"delay":57,"thinking":16}
+{"delay":0,"thinking":15}
+{"delay":0,"thinking":11}
+{"delay":0,"thinking":2}
+{"delay":37,"thinking":9}
+{"delay":0,"thinking":15}
+{"delay":74,"thinking":16}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":9}
+{"delay":0,"thinking":10}
+{"delay":42,"thinking":11}
+{"delay":0,"thinking":6}
+{"delay":56,"thinking":9}
+{"delay":3,"thinking":26}
+{"delay":1,"thinking":4}
+{"delay":32,"thinking":17}
+{"delay":19,"thinking":26}
+{"delay":30,"thinking":4}
+{"delay":0,"thinking":28}
+{"delay":40,"thinking":13}
+{"delay":1,"thinking":16}
+{"delay":35,"thinking":15}
+{"delay":55,"thinking":14}
+{"delay":1,"thinking":15}
+{"delay":0,"thinking":23}
+{"delay":0,"thinking":13}
+{"delay":37,"thinking":13}
+{"delay":0,"thinking":4}
+{"delay":37,"thinking":14}
+{"delay":37,"thinking":20}
+{"delay":2,"thinking":19}
+{"delay":0,"thinking":10}
+{"delay":41,"thinking":19}
+{"delay":20,"thinking":21}
+{"delay":38,"thinking":14}
+{"delay":0,"thinking":21}
+{"delay":1,"thinking":2}
+{"delay":39,"thinking":13}
+{"delay":0,"thinking":5}
+{"delay":43,"thinking":8}
+{"delay":1,"thinking":11}
+{"delay":57,"thinking":19}
+{"delay":19,"thinking":12}
+{"delay":1,"thinking":13}
+{"delay":17,"thinking":12}
+{"delay":126,"thinking":17}
+{"delay":1,"thinking":19}
+{"delay":0,"thinking":16}
+{"delay":36,"thinking":2}
+{"delay":0,"thinking":3}
+{"delay":38,"thinking":19}
+{"delay":0,"thinking":13}
+{"delay":110,"thinking":10}
+{"delay":3,"thinking":16}
+{"delay":0,"thinking":3}
+{"delay":0,"thinking":10}
+{"delay":0,"thinking":1}
+{"delay":0,"thinking":3}
+{"delay":52,"thinking":11}
+{"delay":1,"thinking":15}
+{"delay":0,"thinking":13}
+{"delay":41,"thinking":13}
+{"delay":51,"thinking":16}
+{"delay":0,"thinking":17}
+{"delay":0,"thinking":2}
+{"delay":1,"thinking":12}
+{"delay":57,"thinking":9}
+{"delay":37,"thinking":19}
+{"delay":0,"thinking":8}
+{"delay":1,"thinking":17}
+{"delay":0,"thinking":6}
+{"delay":72,"thinking":13}
+{"delay":1,"thinking":10}
+{"delay":0,"thinking":8}
+{"delay":0,"thinking":2}
+{"delay":53,"thinking":18}
+{"delay":1,"thinking":17}
+{"delay":0,"thinking":14}
+{"delay":56,"thinking":5}
+{"delay":0,"thinking":17}
+{"delay":0,"thinking":12}
+{"delay":92,"thinking":14}
+{"delay":3,"thinking":13}
+{"delay":5,"thinking":5}
+{"delay":0,"thinking":7}
+{"delay":2,"thinking":6}
+{"delay":46,"thinking":5}
+{"delay":1,"thinking":4}
+{"delay":0,"thinking":8}
+{"delay":37,"thinking":6}
+{"delay":1,"thinking":16}
+{"delay":40,"thinking":11}
+{"delay":0,"thinking":10}
+{"delay":35,"thinking":4}
+{"delay":1,"thinking":4}
+{"delay":43,"thinking":15}
+{"delay":0,"thinking":16}
+{"delay":61,"thinking":1}
+{"delay":1,"text":"root"}
+{"delay":1,"text":" = Stack(["}
+{"delay":9,"text":"header, k"}
+{"delay":16,"text":"pis, notice,"}
+{"delay":57,"text":" tasksCard, weekCard,"}
+{"delay":1,"text":" actions])\n\nheader = Card"}
+{"delay":2,"text":"([CardHeader"}
+{"delay":37,"text":"(\"Ship"}
+{"delay":1,"text":" 0.4"}
+{"delay":57,"text":" this week\","}
+{"delay":1,"text":" \"release"}
+{"delay":1,"text":" plan"}
+{"delay":80,"text":" for your"}
+{"delay":0,"text":" Em"}
+{"delay":0,"text":"acs package\"), TextContent(\""}
+{"delay":1,"text":"Work"}
+{"delay":68,"text":" top"}
+{"delay":1,"text":"-down: warnings"}
+{"delay":0,"text":","}
+{"delay":60,"text":" then tests, then docs"}
+{"delay":1,"text":", then tag."}
+{"delay":0,"text":" Keep"}
+{"delay":57,"text":" CI"}
+{"delay":0,"text":" green on"}
+{"delay":1,"text":" Em"}
+{"delay":58,"text":"acs 28, 29"}
+{"delay":1,"text":" and 30 before you"}
+{"delay":0,"text":" publish.\")]"}
+{"delay":60,"text":")\n\nkpis = Stack(["}
+{"delay":19,"text":"kVersion, kRem"}
+{"delay":40,"text":"aining, kTarget], \""}
+{"delay":0,"text":"row\", \"s\")\nk"}
+{"delay":39,"text":"Version = Card([Text"}
+{"delay":39,"text":"Content(\"Version\","}
+{"delay":0,"text":" \"small\"), TextContent(\""}
+{"delay":18,"text":"0.4\", \"large"}
+{"delay":20,"text":"-heavy\")])\nkRemaining"}
+{"delay":62,"text":" = Card([TextContent(\""}
+{"delay":0,"text":"Tasks left\", \"small\"),"}
+{"delay":0,"text":" TextContent(\""}
+{"delay":14,"text":"\" + remainingCount, \""}
+{"delay":20,"text":"large-heavy\")])\nkTarget"}
+{"delay":25,"text":" = Card([TextContent(\""}
+{"delay":35,"text":"Target\", \"small\"), Text"}
+{"delay":57,"text":"Content(\"Fri\", \"large"}
+{"delay":0,"text":"-heavy\")])\n\nnotice"}
+{"delay":0,"text":" = Call"}
+{"delay":0,"text":"out(\"info"}
+{"delay":0,"text":"\", \"Tag"}
+{"delay":56,"text":" only"}
+{"delay":3,"text":" when"}
+{"delay":0,"text":" CI"}
+{"delay":36,"text":" is green\", \"Byte"}
+{"delay":0,"text":"-compile"}
+{"delay":38,"text":" clean"}
+{"delay":0,"text":" and passing"}
+{"delay":60,"text":" ERT on "}
+{"delay":1,"text":"28/29/"}
+{"delay":0,"text":"30 are"}
+{"delay":74,"text":" the two gates"}
+{"delay":1,"text":" before you"}
+{"delay":17,"text":" cut"}
+{"delay":0,"text":" v0.4"}
+{"delay":19,"text":".\")\n\ntasksCard = Card(["}
+{"delay":19,"text":"CardHeader(\""}
+{"delay":25,"text":"Release checklist\", remainingCount +"}
+{"delay":90,"text":" \" still"}
+{"delay":0,"text":" open\"), List"}
+{"delay":0,"text":"Block(task"}
+{"delay":1,"text":"Items), Separ"}
+{"delay":0,"text":"ator(), tags])\ntask"}
+{"delay":0,"text":"Items = @"}
+{"delay":57,"text":"Each(releaseTasks, \""}
+{"delay":1,"text":"t\", ListItem"}
+{"delay":0,"text":"(t.title"}
+{"delay":64,"text":", t.status == \"done"}
+{"delay":1,"text":"\" ? \"Done ·"}
+{"delay":2,"text":" \" + t.sub"}
+{"delay":46,"text":"title : t.subtitle))\n"}
+{"delay":0,"text":"tags = Stack([Tag"}
+{"delay":0,"text":"(\"0.4\","}
+{"delay":57,"text":" null, \"sm\","}
+{"delay":0,"text":" \"info\"), Tag(\"M"}
+{"delay":2,"text":"ELPA\", null, \""}
+{"delay":34,"text":"sm\"), Tag(\"this"}
+{"delay":49,"text":" week\", null, \"sm"}
+{"delay":1,"text":"\", \"warning\")], \""}
+{"delay":31,"text":"row\", \"s\")\n\nweek"}
+{"delay":1,"text":"Card = Card([CardHeader"}
+{"delay":0,"text":"(\"Week plan"}
+{"delay":36,"text":"\", \"one"}
+{"delay":19,"text":" focus per day\"), ListBlock"}
+{"delay":19,"text":"(weekItems)])\nweekItems"}
+{"delay":41,"text":" = @Each(weekPlan"}
+{"delay":21,"text":", \"d\", ListItem"}
+{"delay":1,"text":"(d.day, d.f"}
+{"delay":14,"text":"ocus))\n\nactions = But"}
+{"delay":20,"text":"tons([Button(\"Fix"}
+{"delay":19,"text":" warnings first\", @"}
+{"delay":18,"text":"ToAssistant"}
+{"delay":19,"text":"(\"Help me clear"}
+{"delay":144,"text":" byte-compile warnings for"}
+{"delay":6,"text":" the 0.4 release"}
+{"delay":1,"text":" of my"}
+{"delay":1,"text":" Emacs package"}
+{"delay":2,"text":"\"), \"primary\"), Button(\""}
+{"delay":4,"text":"Tag commands"}
+{"delay":4,"text":"\", @ToAssistant(\"Give"}
+{"delay":36,"text":" me the git commands"}
+{"delay":7,"text":" to tag and push v"}
+{"delay":7,"text":"0.4\")"}
+{"delay":2,"text":"), Button(\"Draft"}
+{"delay":25,"text":" release notes\", @ToAssistant"}
+{"delay":19,"text":"(\"Draft release"}
+{"delay":24,"text":" notes for version"}
+{"delay":37,"text":" 0.4\"))])\n\n"}
+{"delay":5,"text":"remainingCount"}
+{"delay":3,"text":" = @Count"}
+{"delay":31,"text":"(@Filter(releaseTasks,"}
+{"delay":17,"text":" \"status\", \"==\","}
+{"delay":16,"text":" \"open\"))\n\nreleaseTasks ="}
+{"delay":20,"text":" [{title: \"B"}
+{"delay":19,"text":"ump version to 0."}
+{"delay":39,"text":"4\", subtitle: \"package"}
+{"delay":1,"text":" headers, Version"}
+{"delay":0,"text":":"}
+{"delay":35,"text":" and CHANGELOG\","}
+{"delay":0,"text":" status: \"done"}
+{"delay":62,"text":"\"}, {title: \"Clear"}
+{"delay":0,"text":" byte-compile warnings\", subtitle"}
+{"delay":16,"text":": \"emacs -Q"}
+{"delay":22,"text":" -batch -f batch-by"}
+{"delay":16,"text":"te-compile\", status:"}
+{"delay":58,"text":" \"open\"}, {title:"}
+{"delay":0,"text":" \"Green"}
+{"delay":0,"text":" ERT +"}
+{"delay":1,"text":" CI matrix"}
+{"delay":33,"text":"\", subtitle: \"28.x"}
+{"delay":44,"text":", 29.x, "}
+{"delay":4,"text":"30.x all"}
+{"delay":0,"text":" passing"}
+{"delay":56,"text":"\", status: \"open\"},"}
+{"delay":2,"text":" {title: \"Update READ"}
+{"delay":26,"text":"ME & docs\", subtitle:"}
+{"delay":16,"text":" \"note breaking changes and"}
+{"delay":42,"text":" new"}
+{"delay":0,"text":" commands"}
+{"delay":0,"text":"\", status: \"open\"},"}
+{"delay":39,"text":" {title: \"Tag v"}
+{"delay":38,"text":"0.4 and push\","}
+{"delay":38,"text":" subtitle: \"git tag"}
+{"delay":1,"text":" -a v0.4"}
+{"delay":0,"text":" then"}
+{"delay":0,"text":" push --"}
+{"delay":76,"text":"tags\", status: \"open"}
+{"delay":3,"text":"\"}, {title: \"M"}
+{"delay":1,"text":"ELPA /"}
+{"delay":0,"text":" ELPA check"}
+{"delay":73,"text":"\", subtitle: \"recipe"}
+{"delay":1,"text":" still"}
+{"delay":0,"text":" matches"}
+{"delay":0,"text":" file"}
+{"delay":39,"text":" layout\", status: \"open"}
+{"delay":20,"text":"\"}]\n\nweekPlan = [{"}
+{"delay":19,"text":"day: \"Mon\", focus"}
+{"delay":20,"text":": \"Changelog and"}
+{"delay":86,"text":" version bump to "}
+{"delay":26,"text":"0.4\"}, {day"}
+{"delay":0,"text":": \"Tue\", focus:"}
+{"delay":96,"text":" \"Fix byte-compile warnings"}
+{"delay":1,"text":"\"}, {day: \"Wed"}
+{"delay":0,"text":"\", focus: \"ERT green"}
+{"delay":0,"text":" on 28 /"}
+{"delay":3,"text":" 29 / 30\"},"}
+{"delay":55,"text":" {day: \"Thu\","}
+{"delay":0,"text":" focus: \"Update docs,"}
+{"delay":1,"text":" tag v0.4,"}
+{"delay":39,"text":" push\"}, {day: \""}
+{"delay":0,"text":"Fri\", focus: \"M"}
+{"delay":41,"text":"ELPA recipe and announce\""}
+{"delay":1,"text":"}]"}

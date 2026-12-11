@@ -1,0 +1,4 @@
+#!/bin/sh
+# rillbuf: an OpenUI Lang renderer for Emacs.
+# Check the DeepSeek settings and which models the key can use (prints no key).
+exec node "$(dirname "$0")/../bridge/src/deepseek-check.mjs" "$@"

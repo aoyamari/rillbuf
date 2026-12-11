@@ -121,7 +121,17 @@ export class Session {
   /** Stream a recorded answer from `path` (see replay.mjs). */
   replay(path, { speed = 1, chunkChars, delayMs } = {}) {
     const ac = this.startProducer("replay");
-    replay(path, { speed, chunkChars, delayMs, signal: ac.signal, onChunk: (t) => this.append(t) })
+    replay(path, {
+      speed,
+      chunkChars,
+      delayMs,
+      signal: ac.signal,
+      onChunk: (t) => this.append(t),
+      onThinking: (n) => this.think(n),
+      onHeader: (h) => {
+        if (typeof h.prompt === "string") this.prompt = h.prompt;
+      },
+    })
       .then(() => {
         if (this.producer !== ac) return;
         this.producer = null;
@@ -216,8 +226,9 @@ export class Session {
   // ─── Streams ───
 
   /** A new answer: a new runtime, as react-lang keys one runtime per message. */
-  startStream(source) {
+  startStream(source, extra = {}) {
     this.stopProducer();
+    this.prompt = typeof extra.prompt === "string" ? extra.prompt : null;
     this.clearTimer();
     this.unsubscribe?.();
     this.runtime?.unmount();
@@ -231,6 +242,9 @@ export class Session {
     this.errors = [];
     this.lastBody = null;
     this.sentText = 0;
+    this.thinkingChars = 0;
+    if (this.thinkingTimer) clearTimeout(this.thinkingTimer);
+    this.thinkingTimer = null;
     this.runtime = createRendererRuntime({
       library: this.lib.library,
       toolProvider: () => this.toolProvider,
@@ -242,12 +256,12 @@ export class Session {
       }),
     });
     this.unsubscribe = this.runtime.subscribe(() => this.onRuntimeChange());
-    this.send({ type: "stream", stream: this.streamId, status: "start", source });
+    this.send({ type: "stream", stream: this.streamId, status: "start", source, ...extra });
   }
 
   /** A producer (replay, model) streams into this session until it is stopped. */
-  startProducer(source) {
-    this.startStream(source);
+  startProducer(source, extra) {
+    this.startStream(source, extra);
     const ac = new AbortController();
     this.producer = ac;
     return ac;
@@ -256,6 +270,24 @@ export class Session {
   append(text) {
     this.text += text;
     this.schedule();
+  }
+
+  /** The model reasons before answering: report how much, at most every 200 ms. */
+  think(chars) {
+    if (!this.streaming) return;
+    this.thinkingChars += chars;
+    if (this.thinkingTimer) return;
+    const stream = this.streamId;
+    let sent = this.thinkingChars;
+    this.send({ type: "thinking", stream, chars: sent });
+    const tick = () => {
+      this.thinkingTimer = null;
+      if (!this.streaming || this.streamId !== stream || this.thinkingChars === sent) return;
+      sent = this.thinkingChars;
+      this.send({ type: "thinking", stream, chars: sent });
+      this.thinkingTimer = setTimeout(tick, 200);
+    };
+    this.thinkingTimer = setTimeout(tick, 200);
   }
 
   /** End the stream: one final frame with `streaming: false`, then the end message. */

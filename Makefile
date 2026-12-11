@@ -11,7 +11,11 @@ BATCH = $(EMACS) -Q --batch $(LISP_DIRS) --eval '(setq load-prefer-newer t)'
 ELISP = lisp/rillbuf-render.el lisp/rillbuf-bridge.el lisp/rillbuf-source.el \
         $(wildcard lisp/rillbuf-components/*.el) lisp/rillbuf.el
 
-.PHONY: install ref spike compile clean test test-bridge test-elisp conformance library
+# Components Emacs draws: the system prompt offers the model only these.
+RENDERED = $(shell $(BATCH) -l rillbuf --eval '(princ (mapconcat (function identity) (sort (hash-table-keys rillbuf-components) (function string<)) ","))' 2>/dev/null)
+PROMPT_EXAMPLES = examples/tickets-basic.oui
+
+.PHONY: install ref spike compile clean test test-bridge test-elisp conformance library system-prompt
 
 install: ## install the sidecar's pinned dependencies (npm ci in bridge/)
 	cd bridge && $(NPM_ENV) npm ci --no-fund --no-audit
@@ -31,8 +35,11 @@ clean: ## remove compiled Elisp
 test-elisp: ## ERT: snapshots of the rendered buffer, streaming, folding, actions
 	$(BATCH) -L test -l test/rillbuf-test.el -f ert-run-tests-batch-and-exit
 
-test-bridge: ## protocol v1 tests: spawn the sidecar and talk JSON lines
-	$(NODE) --test test/bridge.test.mjs
+test-bridge: ## protocol v1 tests, and ask against a mock DeepSeek: spawn the sidecar, talk JSON lines
+	$(NODE) --test test/bridge.test.mjs test/assistant.test.mjs
+
+system-prompt: ## examples/system-prompt.txt from the LibrarySpec, narrowed to the components Emacs draws
+	$(NODE) bridge/src/system-prompt.mjs --components "$(RENDERED)" $(addprefix --example ,$(PROMPT_EXAMPLES)) --out examples/system-prompt.txt
 
 conformance: ref ## spec/fixtures/1.0 through the bridge, then the rendered coverage
 	OPENUI_REF=$(OPENUI_REF) $(NODE) test/conformance.mjs

@@ -1,0 +1,5 @@
+#!/bin/sh
+# rillbuf: an OpenUI Lang renderer for Emacs.
+# Ask DeepSeek once and record the answer for offline replay:
+#   scripts/record-answer "Show me a support ticket dashboard" examples/streams/tickets.jsonl
+exec node "$(dirname "$0")/../bridge/src/record.mjs" "$@"

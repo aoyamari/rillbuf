@@ -47,6 +47,10 @@
   "Narrowest column of a side-by-side layout before it wraps to a new row."
   :type 'integer)
 
+(defcustom rillbuf-open-url-function #'browse-url
+  "Function that opens a URL: an @OpenUrl action, or a link in text."
+  :type 'function)
+
 (defvar rillbuf-fixed-width nil
   "When non-nil, render this many columns wide, whatever the window.
 For tests and recordings.")

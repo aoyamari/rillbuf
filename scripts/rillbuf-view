@@ -1,0 +1,93 @@
+#!/bin/sh
+# rillbuf: an OpenUI Lang renderer for Emacs.
+#
+# Show OpenUI Lang in a terminal Emacs.
+#
+#   some-command | rillbuf-view [--name NAME]     draw what the command prints, as it arrives
+#   rillbuf-view FILE.jsonl [--speed N]           replay a recorded answer with its timing
+#   rillbuf-view FILE.oui [--speed N]             stream a program in small chunks
+#   rillbuf-view --render FILE.oui                show a program at once
+#
+# Options: --init loads your Emacs init file (by default Emacs starts with -Q).
+#          EMACS names the Emacs to run (default: emacs).
+#
+# `cmd | emacs -nw` cannot work: Emacs needs the terminal on its standard input
+# ("standard input is not a tty"). So a piped program goes through a named pipe
+# that Emacs reads while the terminal stays its input.
+set -eu
+
+here=$(cd "$(dirname "$0")" && pwd)
+lisp="$here/../lisp"
+emacs=${EMACS:-emacs}
+init=-Q
+mode=""
+file=""
+name=""
+speed=""
+
+usage() {
+  sed -n '4,14p' "$0" | sed 's/^# \{0,1\}//'
+  exit "${1:-0}"
+}
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --render) mode=render ;;
+    --speed) [ $# -ge 2 ] || usage 2; speed=$2; shift ;;
+    --name) [ $# -ge 2 ] || usage 2; name=$2; shift ;;
+    --init) init="" ;;
+    -h|--help) usage 0 ;;
+    -*) echo "rillbuf-view: unknown option $1" >&2; usage 2 ;;
+    *) file=$1 ;;
+  esac
+  shift
+done
+
+if [ ! -e /dev/tty ] || ! : </dev/tty 2>/dev/null; then
+  echo "rillbuf-view: needs a terminal" >&2
+  exit 1
+fi
+
+run_emacs() {
+  # Paths and names reach Elisp through the environment, never spliced into code.
+  # shellcheck disable=SC2086
+  "$emacs" -nw $init -L "$lisp" -l rillbuf --eval "$1" </dev/tty >/dev/tty
+}
+
+if [ -n "$file" ]; then
+  [ -r "$file" ] || { echo "rillbuf-view: cannot read $file" >&2; exit 1; }
+  RILLBUF_VIEW_FILE=$file RILLBUF_VIEW_SPEED=${speed:-1}
+  export RILLBUF_VIEW_FILE RILLBUF_VIEW_SPEED
+  if [ "$mode" = render ]; then
+    run_emacs '(rillbuf-render-file (getenv "RILLBUF_VIEW_FILE"))'
+  else
+    run_emacs '(rillbuf-replay-file (getenv "RILLBUF_VIEW_FILE") (string-to-number (getenv "RILLBUF_VIEW_SPEED")))'
+  fi
+  exit
+fi
+
+if [ -t 0 ]; then
+  echo "rillbuf-view: give a file, or pipe OpenUI Lang in" >&2
+  usage 2
+fi
+
+dir=$(mktemp -d "${TMPDIR:-/tmp}/rillbuf-view.XXXXXX")
+fifo="$dir/answer"
+mkfifo "$fifo"
+writer=""
+cleanup() {
+  [ -n "$writer" ] && kill "$writer" 2>/dev/null || true
+  rm -rf "$dir"
+}
+trap cleanup EXIT INT TERM
+
+# Copy our standard input into the pipe in the background. An explicit redirection
+# keeps the piped input (a background job would otherwise read /dev/null).
+exec 3<&0
+cat <&3 >"$fifo" &
+writer=$!
+exec 3<&-
+
+RILLBUF_VIEW_FILE=$fifo RILLBUF_VIEW_NAME=${name:-stdin}
+export RILLBUF_VIEW_FILE RILLBUF_VIEW_NAME
+run_emacs '(rillbuf-stream-file (getenv "RILLBUF_VIEW_FILE") (getenv "RILLBUF_VIEW_NAME"))'

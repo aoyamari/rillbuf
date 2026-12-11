@@ -1,0 +1,6 @@
+Some bold, some italic, code with **stars**, and a link.
+Heading
+• first item
+• second item
+Plain line with a * star and 2 * 3.
+Small bold note

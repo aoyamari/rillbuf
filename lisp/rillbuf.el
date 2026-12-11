@@ -25,8 +25,10 @@
 ;; tools that queries call (`rillbuf-define-tool').
 ;;
 ;; Commands:
+;;   M-x rillbuf-ask           ask the model; in an answer buffer, a follow-up
 ;;   M-x rillbuf-replay-file   stream a recorded answer (.jsonl) or program (.oui)
 ;;   M-x rillbuf-render-file   show a program at once
+;;   M-x rillbuf-stream-file   draw what is written to a named pipe
 ;;
 ;; In an answer buffer, C-h m lists the keys.
 
@@ -46,21 +48,26 @@
 (require 'rillbuf-layout)
 (require 'rillbuf-content)
 (require 'rillbuf-buttons)
+(require 'rillbuf-markdown)
 
 (defcustom rillbuf-examples-directory (expand-file-name "examples/" rillbuf--root)
   "Where `rillbuf-replay-file' starts looking."
   :type 'directory
   :group 'rillbuf)
 
-(defcustom rillbuf-open-url-function #'browse-url
-  "Function that opens the URL of an @OpenUrl action."
+(defcustom rillbuf-continue-conversation-function #'rillbuf-follow-up
+  "Function called with the event of an @ToAssistant action: a follow-up.
+The event is an alist of humanFriendlyMessage, params (context), formState.
+The default asks the model in the same buffer; `rillbuf-show-follow-up' only
+shows the message."
   :type 'function
   :group 'rillbuf)
 
-(defcustom rillbuf-continue-conversation-function #'rillbuf-show-follow-up
-  "Function called with the event of an @ToAssistant action: a follow-up.
-The event is an alist of humanFriendlyMessage, params (context), formState."
-  :type 'function
+(defcustom rillbuf-record-directory nil
+  "When non-nil, every answer from the model is also saved in this directory.
+The files are recorded streams (.jsonl) that `rillbuf-replay-file' plays back
+with their timing."
+  :type '(choice (const :tag "Don't record" nil) directory)
   :group 'rillbuf)
 
 (defcustom rillbuf-action-functions nil
@@ -118,6 +125,9 @@ nil is null, and a list that is not an alist is an array."
 (defvar-local rillbuf--title nil "What this answer is: a file name or a prompt.")
 (defvar-local rillbuf--source-buffer nil "The raw source buffer of this answer.")
 (defvar-local rillbuf--drawn-width nil "The width the buffer was last drawn at.")
+(defvar-local rillbuf--pipe nil "The process reading a pipe into this answer.")
+
+(defvar rillbuf-ask-history nil "Questions asked with `rillbuf-ask'.")
 
 ;;;; Talking to the sidecar
 
@@ -138,6 +148,8 @@ nil is null, and a list that is not an alist is an array."
       (pcase (alist-get 'type m)
         ("frame" (setq frame m))
         ("text" (rillbuf--on-text m))
+        ("thinking" (setq rillbuf--status
+                          (plist-put rillbuf--status :thinking (alist-get 'chars m))))
         ("stream" (rillbuf--on-stream m))
         ("event" (rillbuf--on-event (alist-get 'event m)))
         ("tool_call" (rillbuf--on-tool-call m))
@@ -159,11 +171,15 @@ nil is null, and a list that is not an alist is an array."
     ("start"
      (rillbuf-clear-folds)
      (rillbuf-source-reset (rillbuf--source))
-     (setq rillbuf--status (list :state 'streaming :source (alist-get 'source m) :chars 0)))
+     (setq rillbuf--status (list :state 'streaming :source (alist-get 'source m) :chars 0
+                                 :model (alist-get 'model m))))
     ("end"
      (rillbuf-source-set (rillbuf--source) (or (alist-get 'program m) ""))
-     (setq rillbuf--status (plist-put rillbuf--status :state
-                                      (if (alist-get 'cancelled m) 'cancelled 'done))))
+     (setq rillbuf--status
+           (plist-put rillbuf--status :state
+                      (cond ((alist-get 'cancelled m) 'cancelled)
+                            ((alist-get 'failed m) 'failed)
+                            (t 'done)))))
     ("error"
      (setq rillbuf--status (plist-put rillbuf--status :message (alist-get 'message m)))
      (message "rillbuf: %s" (alist-get 'message m)))))
@@ -211,6 +227,31 @@ nil is null, and a list that is not an alist is an array."
 (defun rillbuf-show-follow-up (event)
   "Show the follow-up message of EVENT in the echo area."
   (message "rillbuf: follow-up for the assistant: %s" (alist-get 'humanFriendlyMessage event)))
+
+(defun rillbuf-follow-up (event)
+  "Ask the model the follow-up of @ToAssistant EVENT, in this buffer.
+The action's context and form state go with the message."
+  (let ((prompt (alist-get 'humanFriendlyMessage event)))
+    (setq rillbuf--title prompt)
+    (rillbuf--send (rillbuf--ask-message prompt
+                                         (alist-get 'context (alist-get 'params event))
+                                         (alist-get 'formState event)))))
+
+(defun rillbuf--ask-message (prompt &optional context form-state)
+  "The ask message for PROMPT, with CONTEXT and FORM-STATE when present."
+  (append (list :type "ask" :prompt prompt)
+          (when context (list :context (rillbuf--json-value context)))
+          (when form-state (list :formState (rillbuf--json-value form-state)))
+          (when rillbuf-record-directory
+            (list :record (expand-file-name
+                           (format "%s-%s.jsonl" (format-time-string "%Y%m%d-%H%M%S")
+                                   (rillbuf--slug prompt))
+                           rillbuf-record-directory)))))
+
+(defun rillbuf--slug (text)
+  "TEXT as a short file-name part."
+  (let ((slug (replace-regexp-in-string "[^a-z0-9]+" "-" (downcase text))))
+    (string-trim (truncate-string-to-width slug 40) "-" "-")))
 
 ;;;; Drawing
 
@@ -267,14 +308,20 @@ nil is null, and a list that is not an alist is an array."
     ('streaming " ⟳")
     ('done (let ((n (rillbuf--problem-count))) (if (> n 0) (format " ✓ %d⚠" n) " ✓")))
     ('cancelled " ⏹")
-    ('exited " ✗")
+    ((or 'failed 'exited) " ✗")
     (_ "")))
 
 (defun rillbuf--status-text ()
   "Where the answer is, in words, for the header line."
   (let ((chars (or (plist-get rillbuf--status :chars) 0)))
     (pcase (plist-get rillbuf--status :state)
-      ('streaming (format "streaming… %d chars" chars))
+      ('streaming (let ((thinking (plist-get rillbuf--status :thinking))
+                        (model (plist-get rillbuf--status :model)))
+                    (cond ((> chars 0) (format "streaming… %d chars" chars))
+                          (thinking (format "thinking… %d chars" thinking))
+                          (model (format "asking %s…" model))
+                          (t "waiting…"))))
+      ('failed (format "failed: %s" (or (plist-get rillbuf--status :message) "?")))
       ('done (let ((n (rillbuf--problem-count)))
                (if (> n 0) (format "done, %d problem%s (e)" n (if (= n 1) "" "s")) "done")))
       ('cancelled "cancelled")
@@ -357,6 +404,7 @@ Outside any card, move to the next button."
 (defun rillbuf-cancel ()
   "Stop the answer that is streaming; what arrived stays."
   (interactive)
+  (when (process-live-p rillbuf--pipe) (delete-process rillbuf--pipe))
   (rillbuf--send (list :type "cancel")))
 
 (defvar rillbuf-mode-map
@@ -371,6 +419,7 @@ Outside any card, move to the next button."
     (define-key map (kbd "e") #'rillbuf-show-problems)
     (define-key map (kbd "g") #'rillbuf-redraw)
     (define-key map (kbd "C-c C-k") #'rillbuf-cancel)
+    (define-key map (kbd "a") #'rillbuf-ask)
     (define-key map (kbd "q") #'quit-window)
     map)
   "Keymap of `rillbuf-mode'.")
@@ -397,13 +446,16 @@ and forth as between any two buffers.
 
 (defun rillbuf--on-kill ()
   "Stop the sidecar and drop the source buffer with the answer."
+  (when (process-live-p rillbuf--pipe) (delete-process rillbuf--pipe))
   (rillbuf-bridge-stop rillbuf--process)
   (when (buffer-live-p rillbuf--source-buffer)
     (kill-buffer rillbuf--source-buffer)))
 
-(defun rillbuf--answer-buffer (name)
-  "The answer buffer called *rillbuf: NAME*, in `rillbuf-mode'."
-  (let ((buffer (get-buffer-create (format "*rillbuf: %s*" name))))
+(defun rillbuf--answer-buffer (name &optional new)
+  "The answer buffer called *rillbuf: NAME*, in `rillbuf-mode'.
+With NEW, a new buffer even when one has that name."
+  (let* ((full (format "*rillbuf: %s*" name))
+         (buffer (if new (generate-new-buffer full) (get-buffer-create full))))
     (with-current-buffer buffer
       (unless (derived-mode-p 'rillbuf-mode) (rillbuf-mode))
       (setq rillbuf--title name))
@@ -441,6 +493,55 @@ program (.oui), sent in small chunks.  With a prefix argument, ask for SPEED
                             (insert-file-contents file)
                             (buffer-string))
                           (file-name-nondirectory file))))
+
+;;;###autoload
+(defun rillbuf-ask (prompt &optional new)
+  "Ask the model PROMPT and draw its answer as it streams in.
+In an answer buffer this is a follow-up in the same conversation; elsewhere,
+or with a prefix argument (NEW), it starts a new conversation in a new buffer.
+The model is DeepSeek's, set up as docs/deepseek.md says."
+  (interactive
+   (let ((follow-up (and (derived-mode-p 'rillbuf-mode) (not current-prefix-arg))))
+     (list (read-string (if follow-up "Follow-up: " "Ask (OpenUI): ") nil 'rillbuf-ask-history)
+           (not follow-up))))
+  (when (string-blank-p prompt) (user-error "Nothing to ask"))
+  (let ((buffer (if (or new (not (derived-mode-p 'rillbuf-mode)))
+                    (rillbuf--answer-buffer (truncate-string-to-width prompt 40 nil nil "…") t)
+                  (current-buffer))))
+    (with-current-buffer buffer
+      (setq rillbuf--title prompt)
+      (rillbuf--send (rillbuf--ask-message prompt)))
+    (pop-to-buffer-same-window buffer)
+    buffer))
+
+;;;###autoload
+(defun rillbuf-stream-file (file &optional name)
+  "Draw the OpenUI Lang written to FILE, such as a named pipe, as it arrives.
+The answer ends when the writer closes it.  scripts/rillbuf-view uses this to
+show what another program prints.  NAME names the buffer."
+  (interactive (list (read-file-name "Stream OpenUI from: " nil nil t)))
+  (let ((buffer (rillbuf--answer-buffer (or name (file-name-nondirectory file)))))
+    (with-current-buffer buffer
+      (when (process-live-p rillbuf--pipe) (delete-process rillbuf--pipe))
+      (setq rillbuf--pipe
+            (make-process
+             :name "rillbuf-pipe"
+             :command (list "cat" (expand-file-name file))
+             :connection-type 'pipe
+             :coding 'utf-8-unix
+             :noquery t
+             :stderr (get-buffer-create rillbuf-bridge-log-buffer)
+             :filter (lambda (_proc text)
+                       (when (buffer-live-p buffer)
+                         (with-current-buffer buffer
+                           (rillbuf--send (list :type "chunk" :text text)))))
+             :sentinel (lambda (proc _event)
+                         (when (and (memq (process-status proc) '(exit signal))
+                                    (buffer-live-p buffer))
+                           (with-current-buffer buffer
+                             (rillbuf--send (list :type "end"))))))))
+    (pop-to-buffer-same-window buffer)
+    buffer))
 
 (provide 'rillbuf)
 ;;; rillbuf.el ends here

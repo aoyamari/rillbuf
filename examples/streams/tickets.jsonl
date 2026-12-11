@@ -1,0 +1,173 @@
+{"rillbuf":"stream","prompt":"Show me a support ticket dashboard for today","model":"deepseek-flash","recorded":"2026-12-11T05:53:54.854Z","finishReason":"stop","usage":null,"servedBy":"deepseek-v4.1-flash"}
+{"delay":3246,"thinking":3}
+{"delay":70,"thinking":20}
+{"delay":52,"thinking":18}
+{"delay":0,"thinking":13}
+{"delay":1,"thinking":10}
+{"delay":0,"thinking":8}
+{"delay":48,"thinking":25}
+{"delay":31,"thinking":9}
+{"delay":40,"thinking":13}
+{"delay":1,"thinking":19}
+{"delay":1,"thinking":9}
+{"delay":0,"thinking":18}
+{"delay":0,"thinking":7}
+{"delay":58,"text":"root"}
+{"delay":1,"text":" = Stack(["}
+{"delay":0,"text":"header, k"}
+{"delay":65,"text":"pis, notice, queue"}
+{"delay":3,"text":", filters"}
+{"delay":1,"text":", actions])\nheader ="}
+{"delay":21,"text":" Card([Card"}
+{"delay":106,"text":"Header(\"Support ticket dashboard"}
+{"delay":1,"text":"\", \"Today ·"}
+{"delay":0,"text":" all"}
+{"delay":50,"text":" channels\"), Text"}
+{"delay":14,"text":"Content(\"**"}
+{"delay":31,"text":"3 tickets need"}
+{"delay":18,"text":" a reply before noon"}
+{"delay":1,"text":".** The"}
+{"delay":0,"text":" login bug"}
+{"delay":23,"text":" blocks two"}
+{"delay":0,"text":" customers,"}
+{"delay":69,"text":" so it goes"}
+{"delay":0,"text":" first.\")])\nk"}
+{"delay":0,"text":"pis = Stack([open"}
+{"delay":1,"text":"K"}
+{"delay":30,"text":"pi, urgent"}
+{"delay":0,"text":"Kpi, sla"}
+{"delay":80,"text":"Kpi, resolved"}
+{"delay":0,"text":"Kpi], \"row\","}
+{"delay":0,"text":" \"m"}
+{"delay":1,"text":"\", \""}
+{"delay":0,"text":"stretch\","}
+{"delay":31,"text":" \"start\", true"}
+{"delay":30,"text":")\nopenKpi = Card"}
+{"delay":1,"text":"([TextContent"}
+{"delay":1,"text":"(\"Open\","}
+{"delay":35,"text":" \"small\"), TextContent(\""}
+{"delay":45,"text":"12\", \"large-heavy"}
+{"delay":1,"text":"\"), TextContent(\""}
+{"delay":0,"text":"+3"}
+{"delay":0,"text":" since"}
+{"delay":31,"text":" yesterday\", \"small\")])\n"}
+{"delay":15,"text":"urgentKpi = Card"}
+{"delay":17,"text":"([TextContent(\"Urgent"}
+{"delay":14,"text":"\", \"small\"), TextContent"}
+{"delay":47,"text":"(\"3\", \"large-heavy"}
+{"delay":2,"text":"\"), TextContent(\"1"}
+{"delay":0,"text":" breach"}
+{"delay":1,"text":" risk"}
+{"delay":44,"text":"\", \"small\")])\ns"}
+{"delay":1,"text":"laKpi = Card(["}
+{"delay":47,"text":"TextContent(\"Avg first"}
+{"delay":0,"text":" reply\", \"small\"), Text"}
+{"delay":14,"text":"Content(\"1"}
+{"delay":2,"text":"h 48"}
+{"delay":31,"text":"m\", \"large-heavy"}
+{"delay":0,"text":"\"), TextContent(\""}
+{"delay":1,"text":"target "}
+{"delay":62,"text":"4h\", \"small\")"}
+{"delay":0,"text":"])\nresolvedKpi ="}
+{"delay":14,"text":" Card([TextContent(\"Res"}
+{"delay":1,"text":"olved\","}
+{"delay":37,"text":" \"small\"), TextContent(\""}
+{"delay":21,"text":"8\", \"large-heavy\"),"}
+{"delay":133,"text":" TextContent(\"today so"}
+{"delay":1,"text":" far\", \"small\")])\n"}
+{"delay":13,"text":"notice = Call"}
+{"delay":2,"text":"out(\"warning\", \""}
+{"delay":0,"text":"SLA at risk\", \""}
+{"delay":25,"text":"Two tickets are past"}
+{"delay":13,"text":" the 4-hour first-re"}
+{"delay":1,"text":"ply target and need"}
+{"delay":0,"text":" attention now"}
+{"delay":0,"text":".\")\nqueue = Card([Card"}
+{"delay":1,"text":"Header(\"Needs a"}
+{"delay":45,"text":" reply\", \"3"}
+{"delay":2,"text":" tickets · oldest"}
+{"delay":0,"text":" first\"), List"}
+{"delay":1,"text":"Block(["}
+{"delay":0,"text":"t1, t2,"}
+{"delay":1,"text":" t3]), Separ"}
+{"delay":554,"text":"ator(), tags])\n"}
+{"delay":0,"text":"t1 = List"}
+{"delay":1,"text":"Item(\"Login fails"}
+{"delay":0,"text":" with SSO\", \"Ac"}
+{"delay":0,"text":"me Corp · opened"}
+{"delay":1,"text":" 2h ago · urgent"}
+{"delay":0,"text":"\", null"}
+{"delay":0,"text":", \"Open"}
+{"delay":0,"text":"\", @Open"}
+{"delay":0,"text":"Url(\"https://example"}
+{"delay":0,"text":".com/tickets/"}
+{"delay":0,"text":"1\"))\nt2 = List"}
+{"delay":1,"text":"Item(\"Invoice shows"}
+{"delay":0,"text":" the wrong VAT rate\", \""}
+{"delay":0,"text":"Globex · opened "}
+{"delay":1,"text":"5h ago · billing"}
+{"delay":0,"text":"\", null, \"Open\","}
+{"delay":0,"text":" @OpenUrl(\"https://"}
+{"delay":1,"text":"example.com/tickets/2"}
+{"delay":0,"text":"\"))\nt3 = ListItem"}
+{"delay":0,"text":"(\"Export to CSV times"}
+{"delay":0,"text":" out\", \"Initech"}
+{"delay":0,"text":" · opened 1d ago"}
+{"delay":0,"text":" · bug"}
+{"delay":1,"text":"\")\n"}
+{"delay":0,"text":"tags = Stack"}
+{"delay":0,"text":"([Tag(\"open"}
+{"delay":1,"text":"\", null"}
+{"delay":0,"text":", \"sm\", \"success"}
+{"delay":0,"text":"\"), Tag(\"urg"}
+{"delay":0,"text":"ent\", null, \"sm"}
+{"delay":20,"text":"\", \"danger\"), Tag(\""}
+{"delay":32,"text":"billing\", null, \""}
+{"delay":17,"text":"sm\", \"info\"), Tag"}
+{"delay":0,"text":"(\"bug"}
+{"delay":32,"text":"\", null, \"sm\","}
+{"delay":30,"text":" \"warning\"), Tag"}
+{"delay":1,"text":"(\"sso\", null,"}
+{"delay":0,"text":" \"sm\")], \""}
+{"delay":0,"text":"row\", \"s"}
+{"delay":30,"text":"\", \"start"}
+{"delay":0,"text":"\", \""}
+{"delay":49,"text":"start\", true)\nfilters"}
+{"delay":0,"text":" = Card"}
+{"delay":28,"text":"([InlineHeader(\""}
+{"delay":30,"text":"Filter by channel"}
+{"delay":1,"text":"\", \"Tap"}
+{"delay":1,"text":" to"}
+{"delay":0,"text":" narrow the"}
+{"delay":28,"text":" queue\"), channel"}
+{"delay":1,"text":"Tags"}
+{"delay":50,"text":"])\nchannel"}
+{"delay":1,"text":"Tags = Stack([Tag(\""}
+{"delay":0,"text":"email\", null, \"md"}
+{"delay":62,"text":"\", \"info\"),"}
+{"delay":1,"text":" Tag(\"chat\", null,"}
+{"delay":0,"text":" \"md\", \"neutral\"),"}
+{"delay":0,"text":" Tag(\"phone"}
+{"delay":29,"text":"\", null, \"md\","}
+{"delay":31,"text":" \"neutral\"), Tag(\"social"}
+{"delay":1,"text":"\", null, \"md\","}
+{"delay":0,"text":" \"neutral"}
+{"delay":51,"text":"\")], \"row\", \""}
+{"delay":1,"text":"s\", \"start\", \""}
+{"delay":12,"text":"start\", true)\nactions ="}
+{"delay":31,"text":" Buttons([Button(\"D"}
+{"delay":18,"text":"raft replies\", @"}
+{"delay":2,"text":"To"}
+{"delay":12,"text":"Assistant(\"Draft replies"}
+{"delay":46,"text":" for the three tickets"}
+{"delay":0,"text":" that need a response"}
+{"delay":0,"text":"\"), \"primary\"),"}
+{"delay":0,"text":" Button(\"Show"}
+{"delay":47,"text":" urgent only"}
+{"delay":0,"text":"\", @ToAssistant"}
+{"delay":0,"text":"(\"Show"}
+{"delay":29,"text":" only the urgent tickets"}
+{"delay":32,"text":"\")),"}
+{"delay":46,"text":" Button(\"Open docs\","}
+{"delay":0,"text":" @OpenUrl(\"https://"}
+{"delay":1,"text":"www.openui.com\"))])"}

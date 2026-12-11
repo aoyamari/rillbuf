@@ -6,6 +6,10 @@
 // stdout carries protocol lines only; every log line goes to stderr.
 //
 //   node bridge/src/index.mjs [--library LIB.json] [--coalesce-ms 40] [--functions MOD.mjs]
+//                             [--system-prompt FILE]
+//
+// --system-prompt is the model's system prompt for `ask` (default examples/system-prompt.txt,
+// made by `make system-prompt`). The model is DeepSeek's: see deepseek.mjs for its settings.
 //
 // --functions names an ES module whose default export maps custom function names
 // (`@Name(...)` in the library) to implementations taking a named-args object.
@@ -13,6 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { createAssistant } from "./assistant.mjs";
 import { loadLibrary } from "./library.mjs";
 import { PROTOCOL, Session } from "./session.mjs";
 
@@ -29,14 +34,18 @@ function parseArgs(argv) {
     library: path.join(here, "../library/rillbuf.json"),
     coalesceMs: 40,
     functions: null,
+    systemPrompt: path.join(here, "../../examples/system-prompt.txt"),
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--library") opts.library = argv[++i];
     else if (a === "--coalesce-ms") opts.coalesceMs = Number(argv[++i]);
     else if (a === "--functions") opts.functions = argv[++i];
+    else if (a === "--system-prompt") opts.systemPrompt = argv[++i];
     else if (a === "--help" || a === "-h") {
-      process.stderr.write("usage: index.mjs [--library LIB.json] [--coalesce-ms N] [--functions MOD.mjs]\n");
+      process.stderr.write(
+        "usage: index.mjs [--library LIB.json] [--coalesce-ms N] [--functions MOD.mjs] [--system-prompt FILE]\n",
+      );
       process.exit(0);
     } else {
       log(`unknown argument ${a}`);
@@ -61,7 +70,15 @@ async function main() {
     ? (await import(pathToFileURL(path.resolve(opts.functions)).href)).default
     : {};
   const lib = loadLibrary(opts.library, { functions });
-  const session = new Session({ lib, send, log, coalesceMs: opts.coalesceMs });
+  const systemPrompt = () => {
+    try {
+      return fs.readFileSync(opts.systemPrompt, "utf8");
+    } catch {
+      throw new Error(`no system prompt at ${opts.systemPrompt}: run make system-prompt`);
+    }
+  };
+  const ask = createAssistant({ systemPrompt, log });
+  const session = new Session({ lib, send, log, coalesceMs: opts.coalesceMs, ask });
 
   process.on("unhandledRejection", (e) => log(`unhandled rejection: ${e?.stack ?? e}`));
   process.on("SIGTERM", () => {

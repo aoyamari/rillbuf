@@ -15,11 +15,12 @@
 ;;; Code:
 
 (require 'rillbuf-buttons)
+(require 'rillbuf-markdown)
 (require 'rillbuf-render)
 (require 'seq)
 
 (rillbuf-define-component "TextContent" (node ctx)
-  "Text filled to the width.
+  "Text filled to the width, with its Markdown drawn (see `rillbuf-markdown').
 Size \"small\" is dimmed, the \"heavy\" sizes are bold, and the \"large\" sizes
 are taller in graphical frames."
   (let ((face (pcase (rillbuf-prop node 'size)
@@ -29,7 +30,8 @@ are taller in graphical frames."
                 (_ nil)))
         (text (rillbuf-text (rillbuf-prop node 'text))))
     (list (rillbuf-block (rillbuf-node-key node)
-                         (rillbuf-wrap (if face (propertize text 'face face) text)
+                         (rillbuf-wrap (rillbuf-markdown
+                                        (if face (propertize text 'face face) text))
                                        (rillbuf-ctx-width ctx))
                          ctx))))
 

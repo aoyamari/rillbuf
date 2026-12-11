@@ -1,0 +1,4 @@
+root = Stack([a, b, c])
+a = TextContent("Some **bold**, some *italic*, `code with **stars**`, and a [link](https://example.com/docs).")
+b = TextContent("# Heading\n- first item\n- second *item*\nPlain line with a * star and 2 * 3.")
+c = TextContent("**Small bold** note", "small")

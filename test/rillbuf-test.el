@@ -52,7 +52,7 @@
 
 (defun rillbuf-test-done-p ()
   "Non-nil when the current answer has finished."
-  (memq (plist-get rillbuf--status :state) '(done cancelled exited)))
+  (memq (plist-get rillbuf--status :state) '(done cancelled failed exited)))
 
 (defmacro rillbuf-test-with-answer (spec &rest body)
   "Run BODY in a fresh answer buffer that shows a program.
@@ -318,6 +318,199 @@ After every frame, CHECK runs in the answer buffer with the frame."
     (let ((source (rillbuf--source)))
       (should (equal (with-current-buffer source (buffer-string)) "root = TextContent(\"hello\")\n"))
       (should (eq (with-current-buffer source major-mode) 'rillbuf-source-mode)))))
+
+;;;; Markdown in text
+
+(ert-deftest rillbuf-markdown-link-opens-its-url ()
+  "A Markdown link in TextContent is a button that opens its URL."
+  (let* ((opened nil)
+         (rillbuf-open-url-function (lambda (url) (setq opened url))))
+    (rillbuf-test-with-answer ("root = TextContent(\"See [the docs](https://example.com/d) now\")\n")
+      (should (equal (rillbuf-test-text) "See the docs now\n"))
+      (goto-char (point-min))
+      (search-forward "the docs")
+      (push-button (1- (point)))
+      (should (equal opened "https://example.com/d"))
+      (should (eq (button-type (button-at (1- (point)))) 'rillbuf-link))
+      (should-not (button-at (point-min))))))
+
+;;;; The model: rillbuf-ask against a local mock of DeepSeek
+
+(defun rillbuf-test-start-mock (programs &optional thinking)
+  "Start test/mock-deepseek.mjs serving PROGRAMS (strings) in turn.
+With THINKING, each answer starts with that many pieces of reasoning.
+Returns a plist: :process, :url, :key, and :requests, a function returning
+the request bodies so far."
+  (let* ((dir (make-temp-file "rillbuf-mock" t))
+         (output "")
+         (args (cl-loop for program in programs
+                        for i from 0
+                        for file = (expand-file-name (format "p%d.oui" i) dir)
+                        do (with-temp-file file (insert program))
+                        append (list "--program" file)))
+         (proc (make-process
+                :name "rillbuf-mock" :noquery t :connection-type 'pipe
+                :command (append (list rillbuf-node-program
+                                       (expand-file-name "mock-deepseek.mjs" rillbuf-test-dir))
+                                 args
+                                 (when thinking (list "--thinking" (number-to-string thinking))))
+                :filter (lambda (_p text) (setq output (concat output text))))))
+    (let ((deadline (+ (float-time) 10)))
+      (while (and (not (string-match-p "\n" output)) (< (float-time) deadline))
+        (accept-process-output proc 0.05)))
+    (let ((hello (json-parse-string (car (split-string output "\n")) :object-type 'alist)))
+      (list :process proc :dir dir
+            :url (alist-get 'url hello) :key (alist-get 'key hello)
+            :requests (lambda ()
+                        (accept-process-output proc 0.05)
+                        (delq nil (mapcar (lambda (line)
+                                            (alist-get 'request
+                                                       (ignore-errors
+                                                         (json-parse-string line :object-type 'alist
+                                                                            :array-type 'list))))
+                                          (split-string output "\n" t))))))))
+
+(defmacro rillbuf-test-with-mock (spec &rest body)
+  "Run BODY with VAR bound to a mock DeepSeek serving PROGRAMS.
+SPEC is (VAR PROGRAMS [THINKING]).  Sidecars started in BODY use the mock's
+key file."
+  (declare (indent 1))
+  (let ((var (car spec)))
+    `(let* ((,var (rillbuf-test-start-mock ,(cadr spec) ,(caddr spec)))
+            (env-file (expand-file-name "deepseek.env" (plist-get ,var :dir))))
+       (with-temp-file env-file
+         (insert (format "DEEPSEEK_API_KEY=%s\nDEEPSEEK_MODEL=mock-chat\nDEEPSEEK_BASE_URL=%s\n"
+                         (plist-get ,var :key) (plist-get ,var :url))))
+       (set-file-modes env-file #o600)
+       (let ((process-environment (append (list (concat "RILLBUF_DEEPSEEK_ENV=" env-file)
+                                                "DEEPSEEK_API_KEY=" "DEEPSEEK_MODEL="
+                                                "DEEPSEEK_BASE_URL=")
+                                          process-environment)))
+         (unwind-protect (progn ,@body)
+           (delete-process (plist-get ,var :process))
+           (delete-directory (plist-get ,var :dir) t))))))
+
+(ert-deftest rillbuf-ask-streams-and-follows-up ()
+  "M-x rillbuf-ask streams an answer; its @ToAssistant button asks a follow-up."
+  (rillbuf-test-with-mock
+      (mock (list "root = Stack([title, more])\ntitle = TextContent(\"First answer\")\nmore = Buttons([Button(\"More\", @ToAssistant(\"Tell me more\", {id: 7}))])\n"
+                  "root = Stack([TextContent(\"Second answer\")])\n"))
+    (let* ((rillbuf-fixed-width 60)
+           (buf (rillbuf-ask "Show me something" t)))
+      (unwind-protect
+          (with-current-buffer buf
+            (rillbuf-test-wait #'rillbuf-test-done-p)
+            (should (eq (plist-get rillbuf--status :state) 'done))
+            (should (string-match-p "First answer" (rillbuf-test-text)))
+            (should (equal rillbuf--title "Show me something"))
+            (goto-char (point-min))
+            (search-forward "More")
+            (push-button (1- (point)))
+            (rillbuf-test-wait (lambda () (and (rillbuf-test-done-p)
+                                               (string-match-p "Second answer" (rillbuf-test-text)))))
+            (should (equal rillbuf--title "Tell me more"))
+            (let* ((requests (funcall (plist-get mock :requests)))
+                   (second (alist-get 'messages (nth 1 requests))))
+              (should (= (length requests) 2))
+              (should (equal (mapcar (lambda (m) (alist-get 'role m)) second)
+                             '("system" "user" "assistant" "user")))
+              (should (equal (alist-get 'content (nth 3 second))
+                             "Tell me more\n\nContext: {\"id\":7}"))))
+        (kill-buffer buf)))))
+
+(ert-deftest rillbuf-ask-shows-thinking ()
+  "While a reasoning model thinks, the header line says so."
+  (rillbuf-test-with-mock (mock (list "root = TextContent(\"Done thinking\")\n") 4)
+    (let* ((seen nil)
+           (buf (rillbuf-ask "Think first" t)))
+      (unwind-protect
+          (with-current-buffer buf
+            (rillbuf-test-wait (lambda ()
+                                 (when (string-prefix-p "thinking… " (rillbuf--status-text))
+                                   (setq seen (rillbuf--status-text)))
+                                 (rillbuf-test-done-p)))
+            (should seen)
+            (should (string-match-p "Done thinking" (rillbuf-test-text))))
+        (kill-buffer buf)))))
+
+(ert-deftest rillbuf-ask-failure-shows-in-the-header ()
+  "A failed answer says why in the header line and marks the mode line."
+  (let ((process-environment (append (list "RILLBUF_DEEPSEEK_ENV=/nonexistent/deepseek.env"
+                                           "DEEPSEEK_API_KEY=")
+                                     process-environment)))
+    (let ((buf (rillbuf-ask "Anything" t)))
+      (unwind-protect
+          (with-current-buffer buf
+            (rillbuf-test-wait #'rillbuf-test-done-p)
+            (should (eq (plist-get rillbuf--status :state) 'failed))
+            (should (string-match-p "failed: no DeepSeek key" (rillbuf--status-text)))
+            (should (equal (rillbuf--mode-line) " ✗")))
+        (kill-buffer buf)))))
+
+;;;; Recorded examples
+
+(ert-deftest rillbuf-recorded-examples-replay-cleanly ()
+  "Every examples/streams/*.jsonl replays to an answer without problems."
+  (let ((files (directory-files (expand-file-name "examples/streams" rillbuf--root) t "\\.jsonl\\'")))
+    (should files)
+    (dolist (file files)
+      (let* ((rillbuf-fixed-width 80)
+             (buf (rillbuf-replay-file file 50)))
+        (unwind-protect
+            (with-current-buffer buf
+              (rillbuf-test-wait #'rillbuf-test-done-p 30)
+              (rillbuf-test-settle)
+              (rillbuf-check-blocks)
+              (should (equal (list file 'done) (list file (plist-get rillbuf--status :state))))
+              (should (equal (list file nil) (list file (append (alist-get 'errors rillbuf--frame) nil))))
+              (should-not (string-match-p "\\[unsupported:\\|failed to render" (rillbuf-test-text))))
+          (kill-buffer buf))))))
+
+;;;; Pipes
+
+(ert-deftest rillbuf-stream-file-follows-a-pipe ()
+  "Text written to a named pipe streams in, and the answer ends when it closes."
+  (let* ((rillbuf-fixed-width 60)
+         (dir (make-temp-file "rillbuf-fifo" t))
+         (fifo (expand-file-name "in" dir)))
+    (unwind-protect
+        (progn
+          (should (zerop (call-process "mkfifo" nil nil nil fifo)))
+          (let ((buf (rillbuf-stream-file fifo "fifo-test"))
+                (seen-streaming nil))
+            (unwind-protect
+                (with-current-buffer buf
+                  (make-process :name "rillbuf-writer" :noquery t
+                                :command (list "sh" "-c" "exec 3>\"$1\"; printf 'root = Stack([a, b])\\na = TextContent(\"first\")\\n' >&3; sleep 0.4; printf 'b = TextContent(\"from a pipe\")\\n' >&3; exec 3>&-" "sh" fifo))
+                  (rillbuf-test-wait (lambda ()
+                                       (when (and (eq (plist-get rillbuf--status :state) 'streaming)
+                                                  (string-match-p "first" (rillbuf-test-text)))
+                                         (setq seen-streaming t))
+                                       (rillbuf-test-done-p)))
+                  (should seen-streaming)
+                  (should (equal (rillbuf-test-text) "first\nfrom a pipe\n")))
+              (kill-buffer buf))))
+      (delete-directory dir t))))
+
+;;;; The system prompt
+
+(ert-deftest rillbuf-system-prompt-is-current ()
+  "examples/system-prompt.txt offers exactly the components Emacs draws.
+After adding a renderer, run make system-prompt."
+  (let* ((makefile (rillbuf-test-read (expand-file-name "Makefile" rillbuf--root)))
+         (examples (and (string-match "^PROMPT_EXAMPLES = \\(.*\\)$" makefile)
+                        (split-string (match-string 1 makefile))))
+         (components (mapconcat #'identity (sort (hash-table-keys rillbuf-components) #'string<) ","))
+         (out (make-temp-file "rillbuf-prompt")))
+    (unwind-protect
+        (let ((default-directory rillbuf--root))
+          (should (zerop (apply #'call-process rillbuf-node-program nil nil nil
+                                "bridge/src/system-prompt.mjs" "--components" components "--out" out
+                                (mapcan (lambda (e) (list "--example" e)) examples))))
+          (should (equal (rillbuf-test-read out)
+                         (rillbuf-test-read (expand-file-name "examples/system-prompt.txt"
+                                                              rillbuf--root)))))
+      (delete-file out))))
 
 (provide 'rillbuf-test)
 ;;; rillbuf-test.el ends here

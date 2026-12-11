@@ -6,6 +6,7 @@ Emacs starts one sidecar per rillbuf buffer:
 
 ```sh
 node bridge/src/index.mjs [--library bridge/library/rillbuf.json] [--coalesce-ms 40] [--functions MOD.mjs]
+                          [--system-prompt examples/system-prompt.txt]
 ```
 
 The sidecar runs the official OpenUI runtime (`createRendererRuntime` from
@@ -23,14 +24,16 @@ and mutations call.
 | --- | --- |
 | `ready` | once, first: protocol version, lang-core version, library name, root and components |
 | `frame` | the evaluated tree. While streaming, at most one every `--coalesce-ms` (40 ms by default), then one final frame with `streaming: false`. Also sent after a state, query or tool change. A frame equal to the previous one is not sent. |
-| `stream` | `status`: `start` (with `source`), `end` (with `program`, the whole answer as received, and `cancelled: true` after a cancel), or `error` (with `message`) |
+| `stream` | `status`: `start` (with `source`: `chunk`, `load`, `replay` or `ask`; an ask adds `model` and `prompt`), `end` (with `program`, the whole answer as received; `cancelled: true` after a cancel, `failed: true` after an error; an ask adds `model`, `finishReason` and `usage`), or `error` (with `message`, safe to show: it never holds the API key) |
 | `text` | the answer's new text since the last `text` (for a live source view). It comes before the frame it belongs to. |
+| `thinking` | a reasoning model is thinking before it answers: `chars`, the reasoning received so far. Never its text. At most one every 200 ms. |
 | `event` | a host event from an action: `open_url`, `continue_conversation`, or a custom action's name |
 | `tool_call` | a query or mutation calls a tool that Emacs implements. Answer with `tool_result`. |
 
 ```json
 {"type":"ready","protocol":1,"langCore":"1.3.0","library":"rillbuf","root":"Stack","components":["Stack","Card","CardHeader","Button"]}
 {"type":"stream","stream":3,"status":"start","source":"replay"}
+{"type":"thinking","stream":3,"chars":412}
 {"type":"text","stream":3,"text":"root = Stack([search, go])\nsearch = Inp"}
 {"type":"frame","seq":12,"stream":3,"streaming":true,"root":{"$component":"Stack","key":"root","id":"root","partial":true,"props":{"children":[{"$component":"Input","key":"root/search","id":"search","partial":false,"props":{"name":"search","placeholder":"Search","value":{"$binding":"$q","value":"hi"}},"field":{"name":"search","form":null,"binding":"$q","value":"hi"}},{"$component":"Button","key":"root/go","id":"go","partial":false,"props":{"label":"Docs","action":{"$action":[{"action":"OpenUrl","args":["https://www.openui.com"]}]}}}]}},"meta":{"incomplete":true,"unresolved":["closed"],"orphans":[]},"queryLoading":false,"errors":[]}
 {"type":"stream","stream":3,"status":"end","program":"root = Stack([search, go])\n..."}
@@ -68,7 +71,8 @@ and mutations call.
 {"type":"end"}
 {"type":"load","text":"root = Stack([...])\n","streaming":false}
 {"type":"replay","path":"examples/streams/tickets.jsonl","speed":1.0}
-{"type":"ask","prompt":"Show me a support ticket dashboard","edit":true}
+{"type":"ask","prompt":"Show me a support ticket dashboard","record":"/tmp/tickets.jsonl"}
+{"type":"ask","prompt":"Draft replies","context":{"ids":[1,2]},"formState":{}}
 {"type":"cancel"}
 {"type":"action","key":"root/actions/docs","prop":"action"}
 {"type":"input","key":"root/search","value":"late"}
@@ -81,8 +85,8 @@ and mutations call.
 | `chunk` | appends text to the answer. The first chunk after an end starts a new answer. |
 | `end` | the host ends the stream (language.md section 4, rule 7). |
 | `load` | replaces the answer with `text`, finished unless `streaming` is true. |
-| `replay` | streams a file. For `*.jsonl`, each line is `{"delay": ms, "text": "chunk"}` (lines without `text` are skipped). Any other file is cut into `chunkChars` characters (default 24) every `delayMs` ms (default 30). Timing is divided by `speed`. |
-| `ask` | the sidecar asks the model and streams its answer (milestone M3). |
+| `replay` | streams a file. For `*.jsonl`, each line is `{"delay": ms, "text": "chunk"}`, or `{"delay": ms, "thinking": chars}` while the model reasoned, after a header line `{"rillbuf": "stream", "prompt", "model", "recorded", ...}`. A header's `prompt` becomes the conversation's first question if `ask` follows. Any other file is cut into `chunkChars` characters (default 24) every `delayMs` ms (default 30). Timing is divided by `speed`. |
+| `ask` | asks the model `prompt` and streams its answer. The sidecar keeps the conversation: the system prompt, then each question and the program that came back (the last 8 turns). A replayed or loaded answer before the first ask counts as the first turn. `context` and `formState` (from an @ToAssistant action) go with the question as labelled JSON. With `record`, the answer is also written to that path as a replayable `.jsonl`. The model's settings are in [deepseek.md](deepseek.md). |
 | `cancel` | stops the running answer and keeps what arrived. |
 | `action` | runs the action prop `prop` (default `action`) of node `key`, as react-lang's Button does: `triggerAction(label, formName, action)`. Ignored while streaming. |
 | `input` | sets the field of node `key`: its bound `$variable`, or its form field, with `componentType` set to the lower-case component name. Ignored while streaming. |
