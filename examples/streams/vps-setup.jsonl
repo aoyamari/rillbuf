@@ -1,0 +1,588 @@
+{"rillbuf":"stream","prompt":"Help my small dev team pick and set up a VPS: a table comparing three plans, tabs with a monthly price chart and the setup commands as a bash code block, and a form to choose a plan and a region.","model":"deepseek-flash","recorded":"2026-12-11T07:02:25.591Z","finishReason":"stop","usage":null,"servedBy":"deepseek-v4.1-flash"}
+{"delay":1159,"thinking":3}
+{"delay":59,"thinking":13}
+{"delay":1,"thinking":5}
+{"delay":1,"thinking":4}
+{"delay":40,"thinking":21}
+{"delay":4,"thinking":1}
+{"delay":67,"thinking":24}
+{"delay":0,"thinking":10}
+{"delay":29,"thinking":22}
+{"delay":4,"thinking":33}
+{"delay":0,"thinking":21}
+{"delay":31,"thinking":27}
+{"delay":1,"thinking":19}
+{"delay":64,"thinking":8}
+{"delay":2,"thinking":14}
+{"delay":3,"thinking":7}
+{"delay":0,"thinking":14}
+{"delay":1,"thinking":4}
+{"delay":100,"thinking":8}
+{"delay":2,"thinking":9}
+{"delay":0,"thinking":13}
+{"delay":5,"thinking":6}
+{"delay":2,"thinking":2}
+{"delay":1,"thinking":4}
+{"delay":51,"thinking":2}
+{"delay":0,"thinking":10}
+{"delay":1,"thinking":7}
+{"delay":0,"thinking":1}
+{"delay":81,"thinking":5}
+{"delay":1,"thinking":2}
+{"delay":15,"thinking":15}
+{"delay":7,"thinking":9}
+{"delay":0,"thinking":9}
+{"delay":26,"thinking":8}
+{"delay":33,"thinking":14}
+{"delay":1,"thinking":7}
+{"delay":33,"thinking":16}
+{"delay":1,"thinking":11}
+{"delay":35,"thinking":10}
+{"delay":61,"thinking":3}
+{"delay":20,"thinking":15}
+{"delay":8,"thinking":6}
+{"delay":61,"thinking":18}
+{"delay":1,"thinking":8}
+{"delay":1,"thinking":11}
+{"delay":0,"thinking":4}
+{"delay":0,"thinking":4}
+{"delay":47,"thinking":9}
+{"delay":0,"thinking":4}
+{"delay":0,"thinking":10}
+{"delay":1,"thinking":1}
+{"delay":51,"thinking":14}
+{"delay":17,"thinking":9}
+{"delay":1,"thinking":10}
+{"delay":82,"thinking":15}
+{"delay":1,"thinking":9}
+{"delay":0,"thinking":9}
+{"delay":18,"thinking":10}
+{"delay":9,"thinking":16}
+{"delay":51,"thinking":10}
+{"delay":2,"thinking":15}
+{"delay":0,"thinking":6}
+{"delay":0,"thinking":10}
+{"delay":79,"thinking":9}
+{"delay":2,"thinking":3}
+{"delay":0,"thinking":15}
+{"delay":572,"thinking":4}
+{"delay":2,"thinking":7}
+{"delay":5,"thinking":13}
+{"delay":0,"thinking":14}
+{"delay":0,"thinking":15}
+{"delay":2,"thinking":7}
+{"delay":0,"thinking":2}
+{"delay":0,"thinking":16}
+{"delay":0,"thinking":16}
+{"delay":59,"thinking":8}
+{"delay":0,"thinking":13}
+{"delay":3,"thinking":15}
+{"delay":2,"thinking":5}
+{"delay":0,"thinking":6}
+{"delay":1,"thinking":6}
+{"delay":0,"thinking":8}
+{"delay":2,"thinking":4}
+{"delay":1,"thinking":13}
+{"delay":0,"thinking":23}
+{"delay":6,"thinking":6}
+{"delay":25,"thinking":9}
+{"delay":1,"thinking":10}
+{"delay":17,"thinking":9}
+{"delay":3,"thinking":4}
+{"delay":0,"thinking":12}
+{"delay":8,"thinking":18}
+{"delay":1,"thinking":4}
+{"delay":1,"thinking":12}
+{"delay":23,"thinking":19}
+{"delay":5,"thinking":8}
+{"delay":0,"thinking":4}
+{"delay":1,"thinking":8}
+{"delay":0,"thinking":15}
+{"delay":4,"thinking":12}
+{"delay":0,"thinking":8}
+{"delay":11,"thinking":17}
+{"delay":57,"thinking":24}
+{"delay":4,"thinking":8}
+{"delay":2,"thinking":6}
+{"delay":0,"thinking":13}
+{"delay":0,"thinking":12}
+{"delay":6,"thinking":9}
+{"delay":2,"thinking":7}
+{"delay":0,"thinking":27}
+{"delay":57,"thinking":17}
+{"delay":47,"thinking":17}
+{"delay":0,"thinking":11}
+{"delay":1,"thinking":8}
+{"delay":0,"thinking":9}
+{"delay":0,"thinking":14}
+{"delay":1,"thinking":28}
+{"delay":0,"thinking":25}
+{"delay":34,"thinking":16}
+{"delay":0,"thinking":17}
+{"delay":44,"thinking":8}
+{"delay":1,"thinking":11}
+{"delay":0,"thinking":18}
+{"delay":0,"thinking":9}
+{"delay":8,"thinking":24}
+{"delay":1,"thinking":2}
+{"delay":0,"thinking":23}
+{"delay":22,"thinking":16}
+{"delay":18,"thinking":23}
+{"delay":3,"thinking":16}
+{"delay":49,"thinking":15}
+{"delay":3,"thinking":7}
+{"delay":2,"thinking":16}
+{"delay":1,"thinking":1}
+{"delay":1,"thinking":7}
+{"delay":1,"thinking":18}
+{"delay":1,"thinking":14}
+{"delay":1,"thinking":16}
+{"delay":1,"thinking":8}
+{"delay":1,"thinking":9}
+{"delay":70,"thinking":5}
+{"delay":2,"thinking":8}
+{"delay":1,"thinking":18}
+{"delay":0,"thinking":3}
+{"delay":1,"thinking":6}
+{"delay":47,"thinking":12}
+{"delay":2,"thinking":7}
+{"delay":30,"thinking":29}
+{"delay":80,"thinking":6}
+{"delay":0,"thinking":21}
+{"delay":1,"thinking":10}
+{"delay":1,"thinking":11}
+{"delay":0,"thinking":5}
+{"delay":61,"thinking":16}
+{"delay":1,"thinking":11}
+{"delay":17,"thinking":18}
+{"delay":2,"thinking":7}
+{"delay":30,"thinking":17}
+{"delay":24,"thinking":20}
+{"delay":0,"thinking":25}
+{"delay":17,"thinking":20}
+{"delay":24,"thinking":21}
+{"delay":2,"thinking":15}
+{"delay":0,"thinking":7}
+{"delay":49,"thinking":9}
+{"delay":74,"thinking":16}
+{"delay":1,"thinking":11}
+{"delay":38,"thinking":14}
+{"delay":1,"thinking":13}
+{"delay":31,"thinking":12}
+{"delay":1,"thinking":11}
+{"delay":0,"thinking":20}
+{"delay":0,"thinking":7}
+{"delay":0,"thinking":10}
+{"delay":2,"thinking":11}
+{"delay":1,"thinking":10}
+{"delay":49,"thinking":15}
+{"delay":0,"thinking":4}
+{"delay":46,"thinking":18}
+{"delay":1,"thinking":18}
+{"delay":32,"thinking":14}
+{"delay":1,"thinking":7}
+{"delay":47,"thinking":5}
+{"delay":1,"thinking":15}
+{"delay":1,"thinking":9}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":9}
+{"delay":52,"thinking":12}
+{"delay":0,"thinking":1}
+{"delay":1,"thinking":6}
+{"delay":60,"thinking":13}
+{"delay":2,"thinking":11}
+{"delay":0,"thinking":8}
+{"delay":1,"thinking":9}
+{"delay":82,"thinking":10}
+{"delay":1,"thinking":19}
+{"delay":0,"thinking":5}
+{"delay":9,"thinking":14}
+{"delay":49,"thinking":21}
+{"delay":0,"thinking":20}
+{"delay":33,"thinking":16}
+{"delay":3,"thinking":7}
+{"delay":0,"thinking":17}
+{"delay":7,"thinking":6}
+{"delay":54,"thinking":8}
+{"delay":1,"thinking":17}
+{"delay":2,"thinking":1}
+{"delay":48,"thinking":8}
+{"delay":35,"thinking":17}
+{"delay":0,"thinking":8}
+{"delay":0,"thinking":7}
+{"delay":15,"thinking":6}
+{"delay":1,"thinking":11}
+{"delay":49,"thinking":11}
+{"delay":1,"thinking":13}
+{"delay":0,"thinking":8}
+{"delay":2,"thinking":7}
+{"delay":47,"thinking":17}
+{"delay":0,"thinking":11}
+{"delay":0,"thinking":15}
+{"delay":39,"thinking":12}
+{"delay":3,"thinking":9}
+{"delay":77,"thinking":9}
+{"delay":2,"thinking":10}
+{"delay":29,"thinking":7}
+{"delay":0,"thinking":2}
+{"delay":0,"thinking":7}
+{"delay":47,"thinking":13}
+{"delay":7,"thinking":12}
+{"delay":0,"thinking":9}
+{"delay":0,"thinking":1}
+{"delay":0,"thinking":5}
+{"delay":50,"thinking":6}
+{"delay":16,"thinking":14}
+{"delay":1,"thinking":5}
+{"delay":41,"thinking":11}
+{"delay":1,"thinking":8}
+{"delay":6,"thinking":3}
+{"delay":1,"thinking":7}
+{"delay":57,"thinking":16}
+{"delay":1,"thinking":9}
+{"delay":1,"thinking":4}
+{"delay":82,"thinking":7}
+{"delay":0,"thinking":8}
+{"delay":1,"thinking":7}
+{"delay":66,"thinking":9}
+{"delay":1,"thinking":5}
+{"delay":2,"thinking":8}
+{"delay":0,"thinking":6}
+{"delay":0,"thinking":1}
+{"delay":0,"thinking":10}
+{"delay":64,"thinking":16}
+{"delay":0,"thinking":5}
+{"delay":1,"thinking":11}
+{"delay":0,"thinking":3}
+{"delay":80,"thinking":10}
+{"delay":2,"thinking":18}
+{"delay":1,"thinking":11}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":2}
+{"delay":29,"thinking":2}
+{"delay":2,"thinking":7}
+{"delay":48,"thinking":20}
+{"delay":1,"thinking":6}
+{"delay":49,"thinking":12}
+{"delay":2,"thinking":17}
+{"delay":2,"thinking":5}
+{"delay":0,"thinking":11}
+{"delay":63,"thinking":5}
+{"delay":0,"thinking":15}
+{"delay":0,"thinking":11}
+{"delay":0,"thinking":6}
+{"delay":49,"thinking":12}
+{"delay":1,"thinking":6}
+{"delay":32,"thinking":17}
+{"delay":1,"thinking":11}
+{"delay":0,"thinking":8}
+{"delay":67,"thinking":20}
+{"delay":0,"thinking":18}
+{"delay":20,"thinking":17}
+{"delay":2,"thinking":2}
+{"delay":18,"thinking":17}
+{"delay":20,"thinking":19}
+{"delay":36,"thinking":29}
+{"delay":49,"thinking":17}
+{"delay":2,"thinking":10}
+{"delay":0,"thinking":3}
+{"delay":0,"thinking":11}
+{"delay":0,"thinking":3}
+{"delay":30,"thinking":6}
+{"delay":1,"thinking":10}
+{"delay":65,"thinking":16}
+{"delay":5,"thinking":9}
+{"delay":0,"thinking":6}
+{"delay":1,"thinking":14}
+{"delay":27,"thinking":12}
+{"delay":50,"thinking":25}
+{"delay":1,"thinking":7}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":7}
+{"delay":63,"thinking":12}
+{"delay":1,"thinking":13}
+{"delay":1,"thinking":8}
+{"delay":0,"thinking":5}
+{"delay":32,"thinking":13}
+{"delay":0,"thinking":11}
+{"delay":32,"thinking":6}
+{"delay":1,"thinking":1}
+{"delay":52,"thinking":20}
+{"delay":2,"thinking":5}
+{"delay":0,"thinking":7}
+{"delay":29,"thinking":12}
+{"delay":0,"thinking":13}
+{"delay":52,"thinking":16}
+{"delay":59,"thinking":16}
+{"delay":1,"thinking":6}
+{"delay":62,"thinking":1}
+{"delay":0,"thinking":8}
+{"delay":0,"thinking":20}
+{"delay":0,"thinking":11}
+{"delay":1,"thinking":6}
+{"delay":1,"thinking":9}
+{"delay":31,"thinking":14}
+{"delay":1,"thinking":8}
+{"delay":96,"thinking":17}
+{"delay":0,"thinking":12}
+{"delay":0,"thinking":5}
+{"delay":1,"thinking":10}
+{"delay":12,"thinking":12}
+{"delay":39,"thinking":21}
+{"delay":3,"thinking":21}
+{"delay":0,"thinking":13}
+{"delay":0,"thinking":12}
+{"delay":46,"thinking":5}
+{"delay":2,"thinking":16}
+{"delay":32,"thinking":5}
+{"delay":0,"thinking":22}
+{"delay":0,"thinking":4}
+{"delay":48,"thinking":13}
+{"delay":1,"thinking":11}
+{"delay":1,"thinking":5}
+{"delay":32,"thinking":4}
+{"delay":1,"thinking":11}
+{"delay":48,"thinking":7}
+{"delay":1,"thinking":9}
+{"delay":0,"thinking":9}
+{"delay":65,"thinking":4}
+{"delay":0,"thinking":9}
+{"delay":34,"thinking":15}
+{"delay":0,"thinking":8}
+{"delay":1,"thinking":6}
+{"delay":1,"thinking":10}
+{"delay":70,"thinking":1}
+{"delay":1,"text":"root"}
+{"delay":5,"text":" = Stack([header, plan"}
+{"delay":0,"text":"Table, tabs, form])\n"}
+{"delay":0,"text":"$plan = \""}
+{"delay":21,"text":"standard\"\n$region = \""}
+{"delay":33,"text":"us-east\"\nheader = Card"}
+{"delay":1,"text":"([CardHeader(\"Pick"}
+{"delay":49,"text":" a VPS for the"}
+{"delay":49,"text":" team\", \"Three plans"}
+{"delay":1,"text":", one setup"}
+{"delay":0,"text":" script"}
+{"delay":15,"text":"\"), TextContent"}
+{"delay":5,"text":"(\"Standard"}
+{"delay":1,"text":" fits"}
+{"delay":73,"text":" most small"}
+{"delay":1,"text":" teams: enough"}
+{"delay":1,"text":" RAM"}
+{"delay":0,"text":" for a"}
+{"delay":1,"text":" build"}
+{"delay":53,"text":" plus"}
+{"delay":1,"text":" a database"}
+{"delay":0,"text":","}
+{"delay":0,"text":" at"}
+{"delay":32,"text":" a"}
+{"delay":6,"text":" price that"}
+{"delay":44,"text":" stays sane"}
+{"delay":1,"text":". Compare"}
+{"delay":0,"text":" below"}
+{"delay":66,"text":", then confirm"}
+{"delay":1,"text":" the plan and"}
+{"delay":0,"text":" region.\")])\nplan"}
+{"delay":1,"text":"Table = Card"}
+{"delay":33,"text":"([Inline"}
+{"delay":0,"text":"Header(\"Plan"}
+{"delay":64,"text":" comparison\", \"Prices"}
+{"delay":2,"text":" are"}
+{"delay":30,"text":" monthly"}
+{"delay":1,"text":", billed"}
+{"delay":0,"text":" on demand"}
+{"delay":1,"text":"\"), Table([plan"}
+{"delay":49,"text":"Name, plan"}
+{"delay":1,"text":"C"}
+{"delay":48,"text":"pu, planRam, plan"}
+{"delay":2,"text":"Disk, planPrice])"}
+{"delay":0,"text":"])\nplanName = Col"}
+{"delay":0,"text":"(\"Plan\", [\"St"}
+{"delay":64,"text":"arter\", \"Standard\", \""}
+{"delay":3,"text":"Pro\"])\nplanCpu ="}
+{"delay":0,"text":" Col(\"vCPU\", ["}
+{"delay":1,"text":"1, 2"}
+{"delay":79,"text":", 4], \"number"}
+{"delay":1,"text":"\")\nplanRam = Col(\""}
+{"delay":1,"text":"RAM ("}
+{"delay":0,"text":"GB)\", [1"}
+{"delay":1,"text":", 4, 8"}
+{"delay":64,"text":"], \"number\")\nplanDisk"}
+{"delay":2,"text":" = Col(\"Disk (GB"}
+{"delay":0,"text":")\", [25"}
+{"delay":0,"text":", 80, 160"}
+{"delay":63,"text":"], \"number\")\nplanPrice"}
+{"delay":2,"text":" = Col(\"Monthly ("}
+{"delay":31,"text":"USD)\", [6"}
+{"delay":6,"text":", 18, 36"}
+{"delay":11,"text":"], \"number\")\ntabs"}
+{"delay":3,"text":" = Tabs([price"}
+{"delay":15,"text":"Tab, setup"}
+{"delay":48,"text":"Tab])\npriceTab = Tab"}
+{"delay":1,"text":"Item(\"prices"}
+{"delay":0,"text":"\", \"P"}
+{"delay":0,"text":"ricing\", ["}
+{"delay":33,"text":"priceCard])\nprice"}
+{"delay":48,"text":"Card = Card(["}
+{"delay":0,"text":"CardHeader(\"Monthly cost"}
+{"delay":1,"text":" by"}
+{"delay":26,"text":" plan\"),"}
+{"delay":0,"text":" price"}
+{"delay":74,"text":"Chart, TextContent"}
+{"delay":2,"text":"(\"Add"}
+{"delay":1,"text":" roughly"}
+{"delay":0,"text":" $2"}
+{"delay":0,"text":"/mo for"}
+{"delay":46,"text":" backups and $"}
+{"delay":0,"text":"1/mo for"}
+{"delay":3,"text":" a"}
+{"delay":64,"text":" floating"}
+{"delay":2,"text":" IP.\")])\nprice"}
+{"delay":30,"text":"Chart = BarChart([\""}
+{"delay":0,"text":"St"}
+{"delay":33,"text":"arter\", \"Standard"}
+{"delay":0,"text":"\", \"Pro\"], [price"}
+{"delay":1,"text":"Series], \""}
+{"delay":1,"text":"grouped\", \"Plan"}
+{"delay":47,"text":"\", \"USD / month"}
+{"delay":0,"text":"\", 170"}
+{"delay":53,"text":")\nprice"}
+{"delay":0,"text":"Series = Series(\"Monthly price"}
+{"delay":0,"text":"\", [6, "}
+{"delay":2,"text":"18, 36])\nsetup"}
+{"delay":44,"text":"Tab = TabItem(\"setup"}
+{"delay":17,"text":"\", \"Setup\", [setup"}
+{"delay":1,"text":"Card])\n"}
+{"delay":49,"text":"setupCard = Card([Card"}
+{"delay":0,"text":"Header(\"First-b"}
+{"delay":34,"text":"oot checklist"}
+{"delay":1,"text":"\", \"Deb"}
+{"delay":31,"text":"ian or"}
+{"delay":0,"text":" Ubuntu, run"}
+{"delay":0,"text":" as root\"),"}
+{"delay":1,"text":" setupCmd"}
+{"delay":66,"text":"])\nsetupCmd"}
+{"delay":1,"text":" = Code"}
+{"delay":17,"text":"Block(\"bash"}
+{"delay":1,"text":"\", \"# 1."}
+{"delay":29,"text":" Point DNS at"}
+{"delay":2,"text":" the new server IP"}
+{"delay":0,"text":", then log"}
+{"delay":48,"text":" in\\nssh root@"}
+{"delay":1,"text":"YOUR_SERVER_IP"}
+{"delay":1,"text":"\\n\\n# 2."}
+{"delay":64,"text":" Create a non-root"}
+{"delay":1,"text":" user"}
+{"delay":0,"text":"\\nadduser deploy"}
+{"delay":2,"text":"\\n"}
+{"delay":30,"text":"usermod -aG"}
+{"delay":0,"text":" sudo deploy\\n\\n# "}
+{"delay":50,"text":"3. Fire"}
+{"delay":1,"text":"wall and updates"}
+{"delay":0,"text":"\\napt"}
+{"delay":49,"text":" update && apt upgrade"}
+{"delay":1,"text":" -y\\napt install -"}
+{"delay":3,"text":"y ufw\\nuf"}
+{"delay":72,"text":"w allow OpenSSH"}
+{"delay":0,"text":"\\nufw enable\\n"}
+{"delay":1,"text":"\\n# 4. Runtime"}
+{"delay":0,"text":":"}
+{"delay":31,"text":" nginx +"}
+{"delay":0,"text":" node "}
+{"delay":66,"text":"20\\napt"}
+{"delay":1,"text":" install -y git"}
+{"delay":3,"text":" curl"}
+{"delay":0,"text":" nginx\\ncurl"}
+{"delay":29,"text":" -fsSL https://deb"}
+{"delay":50,"text":".nodesource.com/setup"}
+{"delay":1,"text":"_20.x | bash -\\"}
+{"delay":49,"text":"napt install -y node"}
+{"delay":2,"text":"js\\n\\n#"}
+{"delay":0,"text":" 5. Log"}
+{"delay":0,"text":" back"}
+{"delay":0,"text":" in as the"}
+{"delay":48,"text":" deploy user\\nssh"}
+{"delay":1,"text":" deploy@Y"}
+{"delay":0,"text":"OUR_SERVER_IP\")\n"}
+{"delay":58,"text":"form = Card"}
+{"delay":0,"text":"([Card"}
+{"delay":40,"text":"Header(\"Confirm"}
+{"delay":1,"text":" the choice"}
+{"delay":1,"text":"\"), Text"}
+{"delay":1,"text":"Content"}
+{"delay":80,"text":"(\"Pick the"}
+{"delay":0,"text":" closest region"}
+{"delay":2,"text":" to your"}
+{"delay":0,"text":" users"}
+{"delay":0,"text":" — it"}
+{"delay":47,"text":" matters"}
+{"delay":0,"text":" more than CPU"}
+{"delay":1,"text":" for perceived"}
+{"delay":66,"text":" speed"}
+{"delay":1,"text":".\"), Form"}
+{"delay":0,"text":"(\"v"}
+{"delay":0,"text":"ps\","}
+{"delay":48,"text":" form"}
+{"delay":33,"text":"Buttons, [planField,"}
+{"delay":2,"text":" regionField,"}
+{"delay":15,"text":" note"}
+{"delay":2,"text":"Field])])\nplan"}
+{"delay":32,"text":"Field = Form"}
+{"delay":32,"text":"Control(\"Plan\", Select"}
+{"delay":1,"text":"(\"plan\","}
+{"delay":0,"text":" plan"}
+{"delay":1,"text":"Items, \"Choose"}
+{"delay":47,"text":" a plan\", null, $"}
+{"delay":1,"text":"plan))\n"}
+{"delay":52,"text":"plan"}
+{"delay":15,"text":"Items = [SelectItem(\""}
+{"delay":0,"text":"starter\", \"Starter —"}
+{"delay":1,"text":" $6"}
+{"delay":31,"text":"/mo\"), SelectItem(\""}
+{"delay":0,"text":"standard\", \"Standard — $"}
+{"delay":32,"text":"18/mo\"), SelectItem"}
+{"delay":16,"text":"(\"pro\", \"Pro —"}
+{"delay":17,"text":" $36/mo\")]\nregion"}
+{"delay":0,"text":"Field = FormControl(\"Region"}
+{"delay":50,"text":"\", Select(\"region\", region"}
+{"delay":3,"text":"Items, \"Choose a region"}
+{"delay":0,"text":"\", null, $region),"}
+{"delay":0,"text":" \"Lat"}
+{"delay":31,"text":"ency is"}
+{"delay":0,"text":" dominated"}
+{"delay":64,"text":" by distance"}
+{"delay":1,"text":".\")\nregionItems"}
+{"delay":0,"text":" = [SelectItem(\"us"}
+{"delay":103,"text":"-east\", \"US East ("}
+{"delay":0,"text":"Virginia)\"), SelectItem(\""}
+{"delay":1,"text":"eu-west\", \"EU West"}
+{"delay":1,"text":" (Amsterdam)\"), Select"}
+{"delay":0,"text":"Item(\"ap-south\","}
+{"delay":8,"text":" \"Asia Pacific (Singapore)"}
+{"delay":17,"text":"\")]\nnoteField = FormControl"}
+{"delay":52,"text":"(\"Host"}
+{"delay":0,"text":"name\", Input"}
+{"delay":1,"text":"(\"hostname\", \"e"}
+{"delay":1,"text":".g. build"}
+{"delay":2,"text":"-"}
+{"delay":43,"text":"01\", \"text"}
+{"delay":0,"text":"\"))\n"}
+{"delay":66,"text":"formButtons = But"}
+{"delay":3,"text":"tons([Button(\"Set up"}
+{"delay":1,"text":" this VPS\", @"}
+{"delay":1,"text":"ToAssistant"}
+{"delay":0,"text":"(\"Set"}
+{"delay":65,"text":" up the VPS with"}
+{"delay":0,"text":" the chosen plan and region"}
+{"delay":29,"text":"\","}
+{"delay":1,"text":" {plan: $"}
+{"delay":35,"text":"plan, region: $region"}
+{"delay":32,"text":"}), \"primary\"), Button"}
+{"delay":0,"text":"(\"Compare"}
+{"delay":0,"text":" again"}
+{"delay":34,"text":"\", @ToAssistant"}
+{"delay":1,"text":"(\"Walk me"}
+{"delay":0,"text":" through the trade"}
+{"delay":0,"text":"offs"}
+{"delay":73,"text":" between the Starter and"}
+{"delay":1,"text":" Standard plans\"))])"}

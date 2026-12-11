@@ -5,7 +5,7 @@
 
 ;; Author: aoyamari
 ;; Version: 0.1.0
-;; Package-Requires: ((emacs "27.1"))
+;; Package-Requires: ((emacs "29.1"))
 ;; Keywords: hypermedia, tools, convenience
 
 ;; This file is part of rillbuf: an OpenUI Lang renderer for Emacs.

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Emacs for the demo recording: the demo's look (init.el) after the caller's
+# options.  Batch runs (make conformance) are left as they are.
+case " $* " in *" --batch "*) exec emacs "$@" ;; esac
+exec emacs "$@" -l "$(dirname "$0")/init.el"

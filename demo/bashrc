@@ -1,0 +1,6 @@
+# The shell of the demo recording (scripts/record-demo.sh): a short prompt,
+# no history, and rillbuf-view with the demo's look.
+PS1='\[\e[1;36m\]rillbuf\[\e[0m\] $ '
+HISTFILE=/dev/null
+export EMACS="$PWD/demo/emacs"
+clear

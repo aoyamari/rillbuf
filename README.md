@@ -7,15 +7,53 @@ Emacs buffers: cards, tables, tabs, forms, charts, code and buttons drawn with t
 markers and button.el, updated in place while the answer arrives. It is an Emacs package
 (`rillbuf-mode`, `M-x rillbuf-ask`, `M-x rillbuf-replay-file`), not a terminal UI.
 
-Status: work in progress. M4 done: all 43 components of the library are drawn, forms are
-filled in the minibuffer, and the 12 interaction cases of the spec pass from Emacs itself.
-Answers stream live from DeepSeek (`M-x rillbuf-ask`), follow-up buttons continue the
-conversation in the same buffer, and recorded answers replay offline.
+![A recorded DeepSeek answer drawn by rillbuf in emacs -nw: a card, a table, tabs and a bar chart](docs/screenshot.png)
 
-## Try it
+All 43 components of the library are drawn, forms are filled in the minibuffer, and the 12
+interaction cases of the spec pass from Emacs itself. Answers stream live from DeepSeek
+(`M-x rillbuf-ask`), follow-up buttons continue the conversation in the same buffer, and
+recorded answers replay offline.
+
+## Quickstart (offline, no API key)
+
+Needs Emacs 29.1 or later (tested with 29.3), Node 20 or later (tested with 22), git and make.
+The network is used twice, for `make install` (npm) and `make ref` (the spec's fixtures);
+after that everything here runs offline.
 
 ```sh
-make install
+cd rillbuf
+make install                   # npm ci in bridge/ (lang-core 1.3.0, pinned)
+make test                      # node tests, ERT, conformance
+make ref && make conformance   # Parse: 59/59 ... Rendered: 43/43 components, 12/12 interactions
+make try                       # replay a recorded answer in emacs -nw; C-x C-c quits
+```
+
+- `make try` runs `emacs -nw -Q -L lisp -l rillbuf --eval '(rillbuf-replay-file
+  "examples/streams/vps-plans.jsonl")'`: a recorded DeepSeek answer, replayed with its real
+  timing. `make try STREAM=examples/streams/vps-setup.jsonl` replays another one.
+- `make ref` clones [thesysdev/openui](https://github.com/thesysdev/openui) at a pinned commit
+  into `/tmp/openui-ref`, once. `make test` and `make conformance` run it themselves when the
+  fixtures are missing, and say what to do if the clone fails. To use a checkout you already
+  have: `make conformance OPENUI_REF=/path/to/openui`.
+- Without `make install`, `make test`, `make conformance` and `make try` stop at once with
+  "the sidecar's dependencies are missing. Run: make install".
+
+## Install in your Emacs
+
+Clone the repository, run `make install` in it once, then:
+
+```elisp
+(use-package rillbuf
+  :load-path "~/src/rillbuf/lisp"   ; the clone's lisp/ directory
+  :commands (rillbuf-ask rillbuf-replay-file rillbuf-render-file rillbuf-stream-file))
+```
+
+rillbuf finds its sidecar (`bridge/`) next to `lisp/`. For live answers, put
+`DEEPSEEK_API_KEY` in `~/.config/rillbuf/deepseek.env` (see [docs/deepseek.md](docs/deepseek.md)).
+
+## Use it
+
+```sh
 # Offline: a recorded DeepSeek answer, replayed with its timing
 emacs -nw -Q -L lisp -l rillbuf --eval '(rillbuf-replay-file "examples/streams/tickets.jsonl")'
 # Live: put DEEPSEEK_API_KEY in ~/.config/rillbuf/deepseek.env (see docs/deepseek.md), then
@@ -55,8 +93,9 @@ it arrives.
 | `scripts/record-answer` | ask once and save the stream for offline replay |
 | `scripts/deepseek-check` | which models the key can use (never prints the key) |
 
-`examples/streams/` holds four answers recorded from `deepseek-v4.1-flash`: `tickets`, `kyoto`,
-`release` and `vps-plans` (a table, tabs with a chart and steps, and a form).
+`examples/streams/` holds five answers recorded from `deepseek-v4.1-flash`: `tickets`, `kyoto`,
+`release`, `vps-plans` (a table, tabs with a chart and steps, and a form) and `vps-setup` (a
+table, tabs with a bar chart and a bash code block, and a form with two selects).
 `examples/system-prompt.txt` is the system prompt, generated from the LibrarySpec and limited
 to the components rillbuf draws.
 
@@ -77,6 +116,24 @@ rillbuf draws into an ordinary Emacs buffer and leaves the rest to Emacs:
 - `@OpenUrl` goes through `browse-url`, and `M-x customize-group rillbuf` sets the rest.
 - Query and Mutation tools are Elisp functions (`rillbuf-define-tool`).
 - `C-h m` lists every key; `scripts/rillbuf-view` puts all this behind a shell pipe.
+
+## How it works
+
+```
+ recorded .jsonl ─┐
+ DeepSeek (SSE) ──┼─▶ bridge/ (Node sidecar)  ── JSON lines ──▶ lisp/ (Emacs)
+ pipe or .oui ────┘   @openuidev/lang-core       frame, stream,   rillbuf-mode buffer:
+                      parser and runtime:        state, event,    keyed blocks at markers,
+                      tree, $variables, forms,   tool_call        button.el, folds, faces
+                      validation, actions     ◀──────────────────
+                                                 action, input,   minibuffer, Elisp tools
+                                                 tool_result
+```
+
+The sidecar runs the official runtime, so parsing, `$variables`, form state, validation and
+actions come from `@openuidev/lang-core` itself, not from a reimplementation. Emacs draws each frame as keyed blocks
+and redraws only the blocks that changed, so point, folds and the chosen tab stay where they
+are while an answer streams. The protocol is in [docs/protocol.md](docs/protocol.md).
 
 ## Components
 
@@ -132,6 +189,33 @@ Rendered: 43/43 components, 12/12 interactions
   minibuffer that a field asks with, and answers `tool_call` with Elisp tools
   (`test/rillbuf-interactions-test.el`).
 
+## Demo video
+
+A one-minute narrated recording of a real `emacs -nw` session: streaming, folds, tabs, a
+select read with `completing-read`, the source buffer, a pipe into `rillbuf-view`, and
+`make conformance`. `scripts/record-demo.sh` makes it from scratch: it replays
+`examples/streams/vps-setup.jsonl` (no API key), types the keys in tmux under asciinema, voices
+the narration with a local text-to-speech model, draws the terminal with agg and burns the
+subtitles in with ffmpeg. The video and everything else it makes go to `~/rillbuf-demo/`, not
+into the repository. The only change to the recording: the silent wait while the Emacs tests
+of `make conformance` run is shortened, and the video says so.
+
+## Limitations
+
+- The sidecar needs Node: the OpenUI runtime is JavaScript, and rillbuf uses it rather than a
+  rewrite in Elisp.
+- Live answers use DeepSeek's API only. Recorded answers, files and pipes need no model.
+- A follow-up replaces the whole answer. Patching the current view in place
+  (`mergeStatements`) is not done.
+- Charts are text: block characters to an eighth of a cell, no SVG, even in a GUI frame.
+- Fields are edited in the minibuffer or a buffer of their own, not typed into in place. They
+  wait until the answer has finished streaming.
+- An answer is laid out up to `rillbuf-max-width` (100 columns). Faces inherit standard ones,
+  so any theme colors it, but most testing was in dark terminals at that width: light themes
+  and 80x24 get less.
+- Components outside the react-ui `openuiLibrary` subset (43 components) show as
+  `[unsupported: Name]`.
+
 ## Layout
 
 ```
@@ -142,7 +226,8 @@ docs/      protocol.md: the JSON-lines protocol between Emacs and the sidecar
            deepseek.md: the model's settings, the system prompt, recordings
 examples/  system prompt, sample programs, recorded streams
 test/      ert tests and the conformance adapter
-scripts/   rillbuf-view, demo and recording scripts
+scripts/   rillbuf-view, record-answer, record-demo.sh
+demo/      the demo video: narration, the session's keys, the video build
 tools/     dev-only: library-gen derives rillbuf.json from @openuidev/react-ui
 ```
 
@@ -150,10 +235,12 @@ tools/     dev-only: library-gen derives rillbuf.json from @openuidev/react-ui
 
 ```sh
 make install       # npm ci in bridge/ (lang-core pinned to 1.3.0, telemetry off)
+make try           # offline demo: replay STREAM (default examples/streams/vps-plans.jsonl)
 make test          # protocol, ask (mock DeepSeek) and rillbuf-view tests, ERT, conformance
 make compile       # byte-compile the Elisp, warnings are errors
 make test-elisp    # ERT only; RILLBUF_UPDATE_SNAPSHOTS=1 rewrites the golden files
-make conformance   # spec/fixtures/1.0 through the bridge (clones the spec repo to /tmp/openui-ref)
+make ref           # fetch the spec's fixtures once, pinned commit, into OPENUI_REF (/tmp/openui-ref)
+make conformance   # spec/fixtures/1.0 through the bridge and Emacs (runs make ref if needed)
 make spike         # M0: streams spec Appendix A through the parser, prints the tree per chunk
 make system-prompt # regenerate examples/system-prompt.txt from the renderers Emacs has
 make library       # dev-only: regenerate bridge/library/rillbuf.json

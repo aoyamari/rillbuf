@@ -1,0 +1,38 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "gap": 0.25,
+  "scenes": [
+    {"id": "intro", "cues": [
+      {"show": "This is rillbuf: OpenUI Lang, rendered natively in Emacs, in a terminal.",
+       "say": "This is rill-buff: Open U-I Lang, rendered natively in Emacs, in a terminal."},
+      {"show": "A recorded DeepSeek answer replays with its real timing. First, the model thinks.",
+       "say": "A recorded DeepSeek answer replays with its real timing. First, the model thinks."}]},
+    {"id": "stream", "cues": [
+      {"show": "Then the answer streams in place. I can scroll while it arrives, and nothing jumps.",
+       "say": "Then the answer streams in place. I can scroll while it arrives, and nothing jumps."}]},
+    {"id": "emacs", "cues": [
+      {"show": "It's a real Emacs buffer: TAB folds a card, like an Org heading.",
+       "say": "It's a real Emacs buffer. Tab folds a card, like an Org heading."},
+      {"show": "Brackets switch tabs, and Emacs's own shell mode highlights the code.",
+       "say": "Brackets switch tabs, and Emacs's own shell mode highlights the code."}]},
+    {"id": "form", "cues": [
+      {"show": "Form fields use the minibuffer: this select is plain completing-read,",
+       "say": "Form fields use the minibuffer. This select is plain completing-read,"},
+      {"show": "and the value goes straight back to the OpenUI runtime.",
+       "say": "and the value goes straight back to the Open U-I runtime."}]},
+    {"id": "source", "cues": [
+      {"show": "s shows the raw OpenUI Lang source;",
+       "say": "S shows the raw source,"},
+      {"show": "C-x b takes me back.",
+       "say": "and Control-X, B, takes me back."}]},
+    {"id": "pipe", "cues": [
+      {"show": "Any program can pipe OpenUI Lang into rillbuf-view, straight from the shell.",
+       "say": "Any program can pipe Open U-I Lang into rill-buff view, straight from the shell."}]},
+    {"id": "conformance", "cues": [
+      {"show": "make conformance runs the official spec fixtures:",
+       "say": "Make conformance runs the official spec fixtures."},
+      {"show": "59 of 59 parse. All 43 components render, and all 12 interactions pass, from Emacs itself.",
+       "say": "Fifty-nine of fifty-nine parse. All forty-three components render, and all twelve interactions pass, from Emacs itself."}]}
+  ]
+}
