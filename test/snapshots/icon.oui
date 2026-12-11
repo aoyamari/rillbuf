@@ -1,0 +1,2 @@
+// width: 50
+root = Stack([Stack([Icon("circle-check"), TextContent("Deployed")], "row", "s"), Stack([Icon("triangle-alert"), TextContent("2 warnings")], "row", "s"), Stack([Icon("no-such-icon"), TextContent("Unknown icons are bullets")], "row", "s"), Tag("Fast", Icon("zap"))])

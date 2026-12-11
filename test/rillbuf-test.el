@@ -16,6 +16,7 @@
 ;;; Code:
 
 (require 'ert)
+(require 'ert-x)
 (require 'rillbuf)
 
 (defconst rillbuf-test-dir
@@ -491,6 +492,170 @@ key file."
                   (should (equal (rillbuf-test-text) "first\nfrom a pipe\n")))
               (kill-buffer buf))))
       (delete-directory dir t))))
+
+;;;; Forms, tabs, accordions and code (M4)
+
+(defun rillbuf-test-quiet ()
+  "Read the sidecar's output until it has been quiet for a moment."
+  (let ((deadline (+ (float-time) 5)))
+    (while (and (accept-process-output rillbuf--process 0.2)
+                (< (float-time) deadline)))))
+
+(defun rillbuf-test-push (text &optional keys)
+  "Push the first button at or after TEXT, typing KEYS into what it asks.
+Then read what the sidecar sends back."
+  (goto-char (point-min))
+  (search-forward text)
+  (let* ((pos (match-beginning 0))
+         (button (or (button-at pos) (next-button pos))))
+    (should button)
+    (if keys
+        (ert-simulate-keys (kbd keys) (push-button (button-start button)))
+      (push-button (button-start button))))
+  (rillbuf-test-quiet))
+
+(defun rillbuf-test-snapshot-program (name)
+  "The program of snapshot NAME."
+  (rillbuf-test-read (expand-file-name (concat name ".oui") rillbuf-test-snapshot-dir)))
+
+(ert-deftest rillbuf-form-fields-are-set-the-emacs-way ()
+  "Each kind of field is set the Emacs way; a form button sends them all."
+  (let* ((sent nil)
+         (rillbuf-continue-conversation-function (lambda (event) (setq sent event))))
+    (rillbuf-test-with-answer ((rillbuf-test-snapshot-program "forms") :width 60)
+      (let ((answer (current-buffer)))
+        (rillbuf-test-push "Your full name" "Ana SPC Lima RET")
+        (rillbuf-test-push "ana@example.com" "C-a C-k bo@example.com RET")
+        (rillbuf-test-push "From your invite" "s 3 c r e t RET")
+        (rillbuf-test-push "Pick one" "11 TAB RET")
+        ;; A TextArea opens a buffer of its own; C-c C-c sets the field.
+        (rillbuf-test-push "Anything we should know?")
+        (should rillbuf-edit-mode)
+        (insert "Needs SSO")
+        (funcall (key-binding (kbd "C-c C-c")))
+        (set-buffer answer)
+        (rillbuf-test-quiet)
+        (rillbuf-test-push "Starter")
+        (rillbuf-test-push "Newsletter")
+        (rillbuf-test-push "Onboarding call")
+        (let ((text (rillbuf-test-text)))
+          (dolist (shown '("[Ana Lima " "[bo@example.com " "[•••••• " "[11–50 people "
+                           "[ Needs SSO " "(•) Starter" "( ) Pro" "[ ] Onboarding call"
+                           "[x] Newsletter"))
+            (should (equal (list shown t) (list shown (and (string-search shown text) t))))))
+        (should-not (string-search "s3cret" (rillbuf-test-text)))
+        (rillbuf-test-push "[Send]")
+        (rillbuf-test-wait (lambda () sent))
+        (let* ((state (alist-get 'formState sent))
+               (form (alist-get 'demo state))
+               (value (lambda (name) (alist-get 'value (alist-get name form)))))
+          (should (equal (alist-get 'formName sent) "demo"))
+          ;; A bound field lives in its $variable, not in the form (lang-core's
+          ;; getFormPayload sends only the form when it has fields).
+          (should-not (alist-get '$email state))
+          (should (equal (funcall value 'name) "Ana Lima"))
+          (should (equal (funcall value 'code) "s3cret"))
+          (should (equal (funcall value 'team) "m"))
+          (should (equal (funcall value 'notes) "Needs SSO"))
+          (should (equal (funcall value 'plan) "starter"))
+          (should (equal (funcall value 'extras) '((call) (news . t))))
+          (should (equal (alist-get 'componentType (alist-get 'team form)) "select")))
+        ;; v shows the $variables.
+        (rillbuf-show-state)
+        (rillbuf-test-wait (lambda () (not rillbuf--show-state)))
+        (with-current-buffer (format "*rillbuf state: %s*" rillbuf--title)
+          (should (string-match-p "^\\$email +\"bo@example.com\"" (buffer-string))))))))
+
+(ert-deftest rillbuf-form-rules-hold-the-send-button ()
+  "A form button waits until the fields keep their rules; errors show under them."
+  (let* ((sent nil)
+         (rillbuf-continue-conversation-function (lambda (event) (setq sent event))))
+    (rillbuf-test-with-answer ((rillbuf-test-snapshot-program "forms") :width 60)
+      ;; No error shows before the reader touches anything.
+      (should-not (string-search "⚠" (rillbuf-test-text)))
+      (rillbuf-test-push "[Send]")
+      (should-not sent)
+      (should (string-search "[Your full name" (thing-at-point 'line)))
+      (should (string-search "⚠ This field is required" (rillbuf-test-text)))
+      (rillbuf-test-push "ana@example.com" "C-a C-k nope RET")
+      (should (string-match-p "⚠ .*email" (rillbuf-test-text)))
+      (rillbuf-test-push "Your full name" "Ana RET")
+      (rillbuf-test-push "nope" "C-a C-k ana@example.com RET")
+      (should-not (string-search "⚠" (rillbuf-test-text)))
+      (rillbuf-test-push "[Send]")
+      (rillbuf-test-wait (lambda () sent))
+      (should (equal (alist-get 'value (alist-get 'name (alist-get 'demo (alist-get 'formState sent))))
+                     "Ana")))))
+
+(ert-deftest rillbuf-tabs-switch-with-keys-and-buttons ()
+  "] and [ show the next and previous tab; a tab's name shows it."
+  (rillbuf-test-with-answer ((rillbuf-test-snapshot-program "tabs") :width 60)
+    (let ((shown (lambda ()
+                   (let ((text (rillbuf-test-text)))
+                     (cl-remove-if-not (lambda (s) (string-search s text))
+                                       '("Faster sync" "Twice as fast" "CSV only"))))))
+      (should (equal (funcall shown) '("Faster sync")))
+      (goto-char (point-min))
+      (call-interactively (key-binding "]"))
+      (should (equal (funcall shown) '("Twice as fast")))
+      (should (string-search "[Changes]" (thing-at-point 'line)))
+      (call-interactively (key-binding "]"))
+      (call-interactively (key-binding "]"))
+      (should (equal (funcall shown) '("Faster sync")))
+      (call-interactively (key-binding "["))
+      (should (equal (funcall shown) '("CSV only")))
+      (rillbuf-test-push " Changes ")
+      (should (equal (funcall shown) '("Twice as fast")))
+      (rillbuf-check-blocks))))
+
+(ert-deftest rillbuf-accordion-sections-fold ()
+  "RET or TAB on a section's title folds it, as a card."
+  (rillbuf-test-with-answer ((rillbuf-test-snapshot-program "accordion") :width 60)
+    (let ((hidden (lambda (text)
+                    (goto-char (point-min))
+                    (search-forward text)
+                    (invisible-p (match-beginning 0)))))
+      (should-not (funcall hidden "$12 per seat"))
+      (rillbuf-test-push "How much does it cost?")
+      (should (funcall hidden "$12 per seat"))
+      (should-not (funcall hidden "Yes, 14 days"))
+      (should (string-search "▸ How much does it cost? ⋯" (rillbuf-test-text)))
+      (goto-char (point-min))
+      (search-forward "How much")
+      (call-interactively (key-binding (kbd "TAB")))
+      (should-not (funcall hidden "$12 per seat")))))
+
+(ert-deftest rillbuf-code-is-fontified-and-copied ()
+  "A CodeBlock gets its language's faces, and copy puts it in the kill ring."
+  (rillbuf-test-with-answer ((rillbuf-test-snapshot-program "codeblock") :width 60)
+    (goto-char (point-min))
+    (search-forward "def greet")
+    (should (memq 'font-lock-keyword-face
+                  (ensure-list (get-text-property (match-beginning 0) 'face))))
+    (let ((kill-ring nil))
+      (rillbuf-test-push "copy")
+      (should (equal (current-kill 0)
+                     "def greet(name):\n    \"\"\"Say hello.\"\"\"\n    return f\"Hello, {name}!\"\n")))))
+
+(ert-deftest rillbuf-fields-wait-for-the-end-of-the-answer ()
+  "While the answer streams, fields are drawn inactive, as buttons are."
+  (let ((rillbuf-fixed-width 60)
+        (buf (generate-new-buffer "*rillbuf: test*")))
+    (unwind-protect
+        (with-current-buffer buf
+          (rillbuf-mode)
+          (rillbuf--send (list :type "chunk" :text "root = Stack([Input(\"q\", \"Query\")])\n"))
+          (rillbuf-test-wait (lambda () (string-search "Query" (rillbuf-test-text))))
+          (goto-char (point-min))
+          (search-forward "Query")
+          (should-not (button-at (match-beginning 0)))
+          (rillbuf--send (list :type "end"))
+          (rillbuf-test-wait #'rillbuf-test-done-p)
+          (rillbuf-test-settle)
+          (goto-char (point-min))
+          (search-forward "Query")
+          (should (button-at (match-beginning 0))))
+      (kill-buffer buf))))
 
 ;;;; The system prompt
 

@@ -3,14 +3,32 @@
 // Turn the runtime's evaluated tree into the wire form of protocol v1 (docs/protocol.md):
 //
 //   node     {"$component": "Card", "key": "root/kpis", "id": "kpis", "partial": false,
-//             "props": {...}, "field"?: {"name", "form", "binding", "value"}}
+//             "props": {...}, "field"?: {"name", "form", "binding", "value", "error"?}}
 //   action   {"$action": [{"action": "OpenUrl", "args": ["https://..."]}]}
 //   binding  {"$binding": "$query", "value": "current value"}
 //
 // Props that are null or absent are left out; array elements are kept as they are, nulls
 // included. Actions use the summary of the conformance fixtures (spec/fixtures/1.0/README.md),
 // so the wire tree is the canonical tree plus rendering data (key, id, partial, field, value).
-import { evaluate, isElementNode, isReactiveAssign, resolveStateField } from "@openuidev/lang-core";
+import {
+  builtInValidators,
+  evaluate,
+  isElementNode,
+  isReactiveAssign,
+  parseRules,
+  parseStructuredRules,
+  resolveStateField,
+  validate,
+} from "@openuidev/lang-core";
+
+/** What is wrong with `value` under a field's `rules` prop (object or string list), or null. */
+export function fieldError(value, rules) {
+  if (rules == null) return null;
+  const parsed = (Array.isArray(rules) ? parseRules(rules) : parseStructuredRules(rules)).filter(
+    (r) => r.type in builtInValidators,
+  );
+  return (parsed.length && validate(value, parsed)) || null;
+}
 
 /** The component that scopes form fields, as in react-lang and the reference test renderers. */
 const FORM = "Form";
@@ -112,12 +130,17 @@ export function toWire(root, ctx) {
       (name) => view.getFieldValue(formName, name),
       () => {},
     );
-    return {
+    const out = {
       name: n.props.name,
       form: formName ?? null,
       binding: isReactiveAssign(bound) ? bound.target : null,
       value: plain(f.value),
     };
+    // lang-core's validators, as react-lang runs them; Emacs shows the message once the
+    // reader has set the field or tried to send the form.
+    const error = fieldError(f.value, n.props.rules);
+    if (error) out.error = error;
+    return out;
   }
 
   return { root: root ? node(root, null, null, undefined) : null, index };

@@ -1,0 +1,3 @@
+// width: 50
+$alerts = {email: true}
+root = Stack([Label("Notifications"), SwitchGroup("alerts", [SwitchItem("Email", "A digest each morning", "email"), SwitchItem("SMS", "", "sms", true), SwitchItem("", "Unnamed switch", "other")], "card", $alerts), Separator(), Label("Items on their own"), SelectItem("x", "An option"), CheckBoxItem("Checked", "", "c", true), RadioItem("A radio", "", "r"), SwitchItem("A switch", "", "s"), Input("bare", "A field outside a form"), TextArea("long", "", 3, {}, "A text that is long enough to wrap over more than one line of the box.")])

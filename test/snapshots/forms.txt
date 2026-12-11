@@ -1,0 +1,32 @@
+╭▾─────────────────────────────────────────────────────────╮
+│ Book a demo                               Takes a minute │
+│ Name *                                                   │
+│ [Your full name                                ]         │
+│                                                          │
+│ Work email *                                             │
+│ [ana@example.com                               ]         │
+│ We reply within a day                                    │
+│                                                          │
+│ Access code                                              │
+│ [From your invite                              ]         │
+│                                                          │
+│ Team size                                                │
+│ [Pick one                                    ] ▾         │
+│                                                          │
+│ Notes                                                    │
+│ [ Anything we should know?                     ]         │
+│ [                                              ]         │
+│                                                          │
+│ Plan                                                     │
+│ ( ) Starter                                              │
+│     For small teams                                      │
+│ (•) Pro                                                  │
+│     SSO and audit logs                                   │
+│                                                          │
+│ Extras                                                   │
+│ [x] Onboarding call                                      │
+│     30 minutes with an engineer                          │
+│ [ ] Newsletter                                           │
+│                                                          │
+│ [Send]  [Cancel]                                         │
+╰──────────────────────────────────────────────────────────╯

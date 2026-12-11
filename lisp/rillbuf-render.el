@@ -59,6 +59,10 @@ For tests and recordings.")
   "Function called with (KEY PROP) when a rendered button is pushed.
 KEY is the node key from the bridge and PROP the action prop's name.")
 
+(defvar-local rillbuf-input-function #'ignore
+  "Function called with (KEY VALUE) when the user sets a form field.
+KEY is the field node's key; VALUE is JSON-ready (see `rillbuf--json-value').")
+
 ;;;; Faces
 
 (defface rillbuf-heading '((t :inherit bold))
@@ -446,9 +450,12 @@ SEP (default one space) separates items on a line."
     (when line (push line lines))
     (nreverse lines)))
 
-(defvar rillbuf-spaced-types '("Callout" "TextCallout")
+(defvar rillbuf-spaced-types '("Callout" "TextCallout" "Table" "CodeBlock" "BarChart"
+                                "HorizontalBarChart" "LineChart" "PieChart" "Steps"
+                                "Accordion" "Tabs" "Form")
   "Components that get a blank line when one follows another in a column.
-Their left bars would otherwise run together into one.")
+The left bars of callouts would otherwise run together into one, and tables,
+charts and code would read as one block.")
 
 (defun rillbuf--spaced-p (value)
   "Non-nil when VALUE is a node of `rillbuf-spaced-types'."
@@ -481,6 +488,12 @@ KEY names the gap blocks."
 (defvar-local rillbuf--folded nil
   "Hash table of the section keys folded in this buffer.")
 
+(defvar-local rillbuf--picked nil
+  "Hash table from the key of a Tabs node to the value of the tab shown.")
+
+(defvar-local rillbuf--touched nil
+  "Hash table of the keys of the fields the reader has set or tried to send.")
+
 (defun rillbuf-fold-symbol (key)
   "The `invisible' symbol that hides the body of section KEY."
   (intern (concat "fold:" key) rillbuf--fold-obarray))
@@ -499,11 +512,53 @@ KEY names the gap blocks."
       (remove-from-invisibility-spec sym))))
 
 (defun rillbuf-clear-folds ()
-  "Unfold every section."
+  "Unfold every section, and forget which tabs were picked."
   (when rillbuf--folded
     (maphash (lambda (key _) (remove-from-invisibility-spec (rillbuf-fold-symbol key)))
              rillbuf--folded)
-    (clrhash rillbuf--folded)))
+    (clrhash rillbuf--folded))
+  (when rillbuf--picked (clrhash rillbuf--picked))
+  (when rillbuf--touched (clrhash rillbuf--touched)))
+
+;;;; View state: what the reader picked, kept by Emacs (not the runtime)
+
+(defun rillbuf-picked (key)
+  "The value picked in the Tabs of KEY, or nil."
+  (and rillbuf--picked (gethash key rillbuf--picked)))
+
+(defun rillbuf-pick (key value)
+  "Show tab VALUE in the Tabs of KEY."
+  (unless rillbuf--picked (setq rillbuf--picked (make-hash-table :test #'equal)))
+  (puthash key value rillbuf--picked))
+
+(defun rillbuf-touched-p (key)
+  "Non-nil when the reader has set the field of KEY or tried to send its form."
+  (and rillbuf--touched (gethash key rillbuf--touched)))
+
+(defun rillbuf-touch (key)
+  "Note that the reader has set the field of KEY or tried to send its form."
+  (unless rillbuf--touched (setq rillbuf--touched (make-hash-table :test #'equal)))
+  (puthash key t rillbuf--touched))
+
+(defun rillbuf-walk-nodes (value fn)
+  "Call FN on each node in wire VALUE, parents before their children."
+  (cond ((rillbuf-node-p value)
+         (funcall fn value)
+         (dolist (cell (alist-get 'props value)) (rillbuf-walk-nodes (cdr cell) fn)))
+        ((vectorp value) (mapc (lambda (v) (rillbuf-walk-nodes v fn)) value))
+        ((and (consp value) (consp (car value)))
+         (dolist (cell value) (rillbuf-walk-nodes (cdr cell) fn)))))
+
+(defun rillbuf-mark-blocks (blocks prop value)
+  "Put text property PROP with VALUE on BLOCKS where PROP is not set yet.
+So an inner component's mark wins over the one around it."
+  (dolist (b blocks blocks)
+    (let ((text (cdr b)) (pos 0))
+      (while (< pos (length text))
+        (let ((next (next-single-property-change pos prop text (length text))))
+          (unless (get-text-property pos prop text)
+            (put-text-property pos next prop value text))
+          (setq pos next))))))
 
 ;;;; Buttons
 
@@ -516,7 +571,10 @@ KEY names the gap blocks."
 (defun rillbuf-button (label key &rest props)
   "LABEL as a button that runs the action of node KEY.
 PROPS: :face, :prop (the action prop, default \"action\"), :help (the
-help-echo text), :disabled (draw LABEL as inactive text)."
+help-echo text), :disabled (draw LABEL as inactive text), :action (a function
+of the button to call instead of running the node's action), :data (kept as
+the button's `rillbuf-data' property for that function), :keymap (instead of
+`button-map')."
   (let ((face (or (plist-get props :face) 'rillbuf-button)))
     (if (plist-get props :disabled)
         (propertize label 'face 'rillbuf-button-disabled
@@ -525,10 +583,11 @@ help-echo text), :disabled (draw LABEL as inactive text)."
                   'face face
                   'button t
                   'category 'rillbuf-button
-                  'action #'rillbuf--push-button
+                  'action (or (plist-get props :action) #'rillbuf--push-button)
+                  'rillbuf-data (plist-get props :data)
                   'follow-link t
                   'mouse-face 'highlight
-                  'keymap button-map
+                  'keymap (or (plist-get props :keymap) button-map)
                   'help-echo (or (plist-get props :help) "RET or mouse-1: run")
                   'rillbuf-key key
                   'rillbuf-prop (or (plist-get props :prop) "action")))))

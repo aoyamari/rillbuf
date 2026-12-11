@@ -25,15 +25,20 @@ const OUTSIDE_NAMES = [
 ];
 
 /** Notes about Query and Mutation data, dropped while the prompt offers no tools. */
-const TOOL_NOTE = /\bdata\.rows\b|\bQuery\(|\bMutation\(|\bresult\.(status|error)\b/;
+const TOOL_NOTE = /\bdata\.rows\b|\bQuery\b|\bMutation\(|\bresult\.(status|error)\b/;
+
+/** Notes about react-ui components outside rillbuf.json that do not name them. */
+const OUTSIDE_NOTE = /Save Changes|\{ id, values \}/;
 
 /** Rules for drawing in a text terminal, after lang-core's own. */
 export const TERMINAL_RULES = [
   "Use only the components listed under Component Signatures; any other component shows up as unsupported.",
-  "In TextContent, Markdown is limited to **bold**, *italic*, `code`, [links](https://...), # headings and - bullets.",
-  "The UI is drawn as text in an Emacs buffer, often in a terminal: 80 to 100 monospace columns, no images, no icons, no colors beyond a few faces.",
+  "In TextContent, Markdown is limited to **bold**, *italic*, `code`, [links](https://...), # headings and - bullets; MarkDownRenderer also draws fenced code blocks.",
+  "The UI is drawn as text in an Emacs buffer, often in a terminal: 80 to 100 monospace columns, no images, no colors beyond a few faces. An Icon is drawn as one character.",
   "Keep rows narrow: at most 3 Cards side by side in a Stack with direction \"row\"; prefer a column for anything longer.",
   "Keep labels and texts short; a sentence or two per TextContent.",
+  "Tables: at most 5 columns; long cell texts wrap. Charts are drawn with block characters: at most 12 labels and 3 series.",
+  "Forms work: the reader fills in each field in Emacs, and a Button in the Form's buttons sends the values with @ToAssistant.",
 ];
 
 const wordRe = (name) => new RegExp(`\\b${name}\\b`);
@@ -66,7 +71,10 @@ export function narrowSpec(spec, keep, { toolCalls = false } = {}) {
       ...g,
       components: g.components.filter((name) => kept.has(name)),
       notes: (g.notes ?? []).filter(
-        (note) => !unknown.some((re) => re.test(note)) && (toolCalls || !TOOL_NOTE.test(note)),
+        (note) =>
+          !unknown.some((re) => re.test(note)) &&
+          !OUTSIDE_NOTE.test(note) &&
+          (toolCalls || !TOOL_NOTE.test(note)),
       ),
     }))
     .filter((g) => g.components.length);
@@ -76,7 +84,9 @@ export function narrowSpec(spec, keep, { toolCalls = false } = {}) {
 
 /** Component names a program calls that are not in `keep` (Action is a built-in). */
 export function foreignComponents(program, keep) {
-  const names = new Set([...program.matchAll(/(?<![@\w$.])([A-Z][A-Za-z0-9]*)\s*\(/g)].map((m) => m[1]));
+  // Text in strings is not code: "Time (s)" calls nothing.
+  const code = program.replace(/"(?:[^"\\\n]|\\.)*"/g, '""');
+  const names = new Set([...code.matchAll(/(?<![@\w$.])([A-Z][A-Za-z0-9]*)\s*\(/g)].map((m) => m[1]));
   return [...names].filter((name) => name !== "Action" && !keep.includes(name));
 }
 

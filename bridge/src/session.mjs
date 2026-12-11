@@ -83,6 +83,8 @@ export class Session {
           return this.ask(msg);
         case "cancel":
           return this.cancel();
+        case "state":
+          return this.sendState();
         case "action":
           return await this.action(msg.key, msg.prop ?? "action");
         case "input":
@@ -195,6 +197,12 @@ export class Session {
     );
     if (field.isReactive) field.setValue(value);
     else view.setFieldValue(formName, componentType, name, value);
+  }
+
+  /** Send the state store: every $variable's value (for inspection and tests). */
+  sendState() {
+    const state = this.out?.view.store.getSnapshot() ?? null;
+    this.send({ type: "state", stream: this.streamId, state: state && JSON.parse(JSON.stringify(state)) });
   }
 
   /** The tools Emacs implements; queries and mutations call them through `tool_call`. */

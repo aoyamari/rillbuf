@@ -1,0 +1,2 @@
+// width: 50
+root = Stack([TabItem("a", "A tab on its own", [TextContent("Its content follows its name.")])])

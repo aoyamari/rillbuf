@@ -1,0 +1,4 @@
+✓ Deployed
+⚠ 2 warnings
+• Unknown icons are bullets
+ ϟ Fast 

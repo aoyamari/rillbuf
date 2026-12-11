@@ -1,0 +1,325 @@
+{"rillbuf":"stream","prompt":"Compare three VPS plans for a small dev team: a table of price, CPU, RAM and disk, tabs for a price chart and the setup steps, and a short form to pick a plan and region.","model":"deepseek-flash","recorded":"2026-12-11T06:43:21.168Z","finishReason":"stop","usage":null,"servedBy":"deepseek-v4.1-flash"}
+{"delay":1667,"thinking":3}
+{"delay":88,"thinking":14}
+{"delay":2,"thinking":10}
+{"delay":40,"thinking":16}
+{"delay":1,"thinking":6}
+{"delay":63,"thinking":25}
+{"delay":0,"thinking":17}
+{"delay":41,"thinking":8}
+{"delay":21,"thinking":29}
+{"delay":1,"thinking":13}
+{"delay":42,"thinking":18}
+{"delay":1,"thinking":27}
+{"delay":0,"thinking":6}
+{"delay":41,"thinking":6}
+{"delay":0,"thinking":2}
+{"delay":68,"thinking":18}
+{"delay":2,"thinking":9}
+{"delay":4,"thinking":5}
+{"delay":108,"thinking":1}
+{"delay":1,"thinking":13}
+{"delay":0,"thinking":3}
+{"delay":1,"thinking":1}
+{"delay":0,"thinking":1}
+{"delay":116,"thinking":4}
+{"delay":10,"thinking":15}
+{"delay":5,"thinking":6}
+{"delay":5,"thinking":2}
+{"delay":0,"thinking":4}
+{"delay":135,"thinking":12}
+{"delay":1,"thinking":3}
+{"delay":0,"thinking":2}
+{"delay":2,"thinking":6}
+{"delay":1,"thinking":11}
+{"delay":0,"thinking":9}
+{"delay":36,"thinking":9}
+{"delay":0,"thinking":16}
+{"delay":41,"thinking":13}
+{"delay":0,"thinking":8}
+{"delay":65,"thinking":13}
+{"delay":0,"thinking":13}
+{"delay":1,"thinking":2}
+{"delay":41,"thinking":14}
+{"delay":1,"thinking":16}
+{"delay":62,"thinking":20}
+{"delay":0,"thinking":10}
+{"delay":0,"thinking":4}
+{"delay":42,"thinking":13}
+{"delay":0,"thinking":8}
+{"delay":48,"thinking":13}
+{"delay":3,"thinking":6}
+{"delay":56,"thinking":15}
+{"delay":7,"thinking":6}
+{"delay":0,"thinking":7}
+{"delay":33,"thinking":8}
+{"delay":0,"thinking":12}
+{"delay":64,"thinking":8}
+{"delay":0,"thinking":3}
+{"delay":0,"thinking":10}
+{"delay":62,"thinking":18}
+{"delay":0,"thinking":7}
+{"delay":0,"thinking":8}
+{"delay":64,"thinking":8}
+{"delay":1,"thinking":6}
+{"delay":0,"thinking":12}
+{"delay":42,"thinking":20}
+{"delay":66,"thinking":12}
+{"delay":1,"thinking":10}
+{"delay":0,"thinking":5}
+{"delay":1,"thinking":10}
+{"delay":61,"thinking":12}
+{"delay":0,"thinking":16}
+{"delay":1,"thinking":13}
+{"delay":61,"thinking":18}
+{"delay":0,"thinking":12}
+{"delay":0,"thinking":1}
+{"delay":42,"thinking":23}
+{"delay":63,"thinking":26}
+{"delay":0,"thinking":5}
+{"delay":0,"thinking":8}
+{"delay":1,"thinking":10}
+{"delay":43,"thinking":6}
+{"delay":0,"thinking":12}
+{"delay":40,"thinking":7}
+{"delay":1,"thinking":9}
+{"delay":42,"thinking":14}
+{"delay":43,"thinking":25}
+{"delay":0,"thinking":17}
+{"delay":1,"thinking":9}
+{"delay":39,"thinking":10}
+{"delay":0,"thinking":10}
+{"delay":106,"thinking":15}
+{"delay":1,"thinking":7}
+{"delay":0,"thinking":2}
+{"delay":1,"thinking":4}
+{"delay":0,"thinking":9}
+{"delay":68,"thinking":6}
+{"delay":10,"thinking":7}
+{"delay":2,"thinking":11}
+{"delay":33,"thinking":24}
+{"delay":62,"thinking":15}
+{"delay":0,"thinking":11}
+{"delay":1,"thinking":16}
+{"delay":0,"thinking":7}
+{"delay":44,"thinking":8}
+{"delay":2,"thinking":8}
+{"delay":37,"thinking":20}
+{"delay":1,"thinking":8}
+{"delay":62,"thinking":8}
+{"delay":0,"thinking":21}
+{"delay":0,"thinking":12}
+{"delay":20,"thinking":16}
+{"delay":42,"thinking":15}
+{"delay":2,"thinking":9}
+{"delay":116,"thinking":15}
+{"delay":0,"thinking":8}
+{"delay":1,"thinking":5}
+{"delay":0,"thinking":7}
+{"delay":0,"thinking":6}
+{"delay":53,"thinking":15}
+{"delay":4,"thinking":10}
+{"delay":1,"thinking":11}
+{"delay":34,"thinking":8}
+{"delay":0,"thinking":4}
+{"delay":62,"thinking":29}
+{"delay":1,"thinking":17}
+{"delay":40,"thinking":14}
+{"delay":2,"thinking":15}
+{"delay":0,"thinking":1}
+{"delay":1,"text":"root"}
+{"delay":39,"text":" = Stack(["}
+{"delay":1,"text":"header, plans"}
+{"delay":63,"text":"Card"}
+{"delay":2,"text":", tabs"}
+{"delay":0,"text":", form"}
+{"delay":39,"text":"Card])\nheader = Card"}
+{"delay":0,"text":"([Card"}
+{"delay":42,"text":"Header(\"V"}
+{"delay":0,"text":"PS plans"}
+{"delay":82,"text":" for a small dev"}
+{"delay":0,"text":" team\", \"Three tiers"}
+{"delay":41,"text":" compared"}
+{"delay":1,"text":"\"), Text"}
+{"delay":21,"text":"Content(\"Pick the"}
+{"delay":0,"text":" smallest"}
+{"delay":66,"text":" tier that fits"}
+{"delay":5,"text":" your builds"}
+{"delay":5,"text":"."}
+{"delay":1,"text":" Prices"}
+{"delay":51,"text":" are monthly"}
+{"delay":0,"text":", billed"}
+{"delay":0,"text":" hourly"}
+{"delay":41,"text":".\")])\n"}
+{"delay":0,"text":"plansCard = Card"}
+{"delay":21,"text":"([CardHeader"}
+{"delay":78,"text":"(\"Comparison"}
+{"delay":1,"text":"\", \"St"}
+{"delay":1,"text":"arter ·"}
+{"delay":55,"text":" Standard · Pro\"), plan"}
+{"delay":37,"text":"Table,"}
+{"delay":0,"text":" note])\nplan"}
+{"delay":1,"text":"Table = Table([plan"}
+{"delay":20,"text":"Col, price"}
+{"delay":43,"text":"Col, cpuCol, ram"}
+{"delay":0,"text":"Col, diskCol])\nplan"}
+{"delay":1,"text":"Col = Col(\"Plan\","}
+{"delay":40,"text":" [\"Starter\", \"Standard"}
+{"delay":68,"text":"\", \"Pro\"])\npriceCol"}
+{"delay":77,"text":" = Col(\"Price / mo"}
+{"delay":12,"text":"\", [6"}
+{"delay":6,"text":", 12, 24"}
+{"delay":6,"text":"], \"number\")\ncpu"}
+{"delay":0,"text":"Col = Col(\"v"}
+{"delay":55,"text":"CPU\", [1"}
+{"delay":1,"text":", 2, 4"}
+{"delay":2,"text":"], \"number\")\nramCol"}
+{"delay":1,"text":" = Col(\"RAM ("}
+{"delay":0,"text":"GB)\", [1, "}
+{"delay":62,"text":"2, 4], \""}
+{"delay":0,"text":"number\")\ndiskCol = Col"}
+{"delay":0,"text":"(\"Disk (GB)\", ["}
+{"delay":63,"text":"25, 60, "}
+{"delay":1,"text":"120], \"number\")\nnote"}
+{"delay":0,"text":" = Text"}
+{"delay":92,"text":"Content(\"Standard fits"}
+{"delay":1,"text":" most"}
+{"delay":0,"text":" teams:"}
+{"delay":1,"text":" 2 v"}
+{"delay":67,"text":"CPU handles"}
+{"delay":0,"text":" CI and"}
+{"delay":0,"text":" a"}
+{"delay":37,"text":" small staging"}
+{"delay":1,"text":" stack"}
+{"delay":63,"text":".\")\ntabs"}
+{"delay":1,"text":" = T"}
+{"delay":0,"text":"abs([TabItem"}
+{"delay":43,"text":"(\"price\","}
+{"delay":2,"text":" \"Price\", ["}
+{"delay":19,"text":"priceCard]), TabItem(\""}
+{"delay":42,"text":"setup\", \"Setup\", ["}
+{"delay":22,"text":"setupCard])])\npriceCard"}
+{"delay":21,"text":" = Card(["}
+{"delay":69,"text":"CardHeader(\"Monthly price"}
+{"delay":0,"text":"\", \"USD"}
+{"delay":1,"text":"\"),"}
+{"delay":0,"text":" priceChart])\n"}
+{"delay":37,"text":"priceChart = Bar"}
+{"delay":0,"text":"Chart([\"St"}
+{"delay":43,"text":"arter\", \"Standard\", \""}
+{"delay":0,"text":"Pro\"], [price"}
+{"delay":45,"text":"Series], \""}
+{"delay":1,"text":"grouped\", \""}
+{"delay":57,"text":"Plan\", \"USD /"}
+{"delay":0,"text":" month"}
+{"delay":66,"text":"\", 180"}
+{"delay":1,"text":")\nprice"}
+{"delay":0,"text":"Series = Series(\"Price"}
+{"delay":1,"text":" per"}
+{"delay":42,"text":" month\", [6, "}
+{"delay":42,"text":"12, 24])\nsetup"}
+{"delay":0,"text":"Card = Card([CardHeader"}
+{"delay":0,"text":"(\"Getting"}
+{"delay":40,"text":" started\","}
+{"delay":1,"text":" \"About"}
+{"delay":42,"text":" 10 minutes\"), setup"}
+{"delay":43,"text":"Steps])\nsetupSteps = Steps"}
+{"delay":1,"text":"([setup"}
+{"delay":0,"text":"Step1,"}
+{"delay":41,"text":" setupStep2, setupStep"}
+{"delay":42,"text":"3, setupStep4])\n"}
+{"delay":0,"text":"setupStep1 = Steps"}
+{"delay":1,"text":"Item(\"Create"}
+{"delay":84,"text":" the server"}
+{"delay":21,"text":"\", \"Choose"}
+{"delay":2,"text":" plan"}
+{"delay":1,"text":" and region,"}
+{"delay":40,"text":" then wait"}
+{"delay":1,"text":" for provisioning"}
+{"delay":1,"text":".\")\n"}
+{"delay":54,"text":"setupStep2 = StepsItem"}
+{"delay":6,"text":"(\"Add"}
+{"delay":34,"text":" your"}
+{"delay":0,"text":" SSH key\", \"P"}
+{"delay":42,"text":"aste your"}
+{"delay":1,"text":" public key so"}
+{"delay":112,"text":" you"}
+{"delay":1,"text":" can"}
+{"delay":0,"text":" log in without"}
+{"delay":0,"text":" a"}
+{"delay":15,"text":" password.\")\nsetupStep3 ="}
+{"delay":42,"text":" StepsItem(\"Harden access"}
+{"delay":1,"text":"\", \"Create"}
+{"delay":0,"text":" a non"}
+{"delay":44,"text":"-root user, enable"}
+{"delay":0,"text":" the"}
+{"delay":41,"text":" firewall, disable"}
+{"delay":0,"text":" root"}
+{"delay":44,"text":" login.\")\nsetupStep4"}
+{"delay":19,"text":" = StepsItem(\"Install your"}
+{"delay":64,"text":" stack\", \"D"}
+{"delay":1,"text":"ocker, runtime"}
+{"delay":0,"text":" and"}
+{"delay":1,"text":" reverse"}
+{"delay":64,"text":" proxy,"}
+{"delay":0,"text":" then point"}
+{"delay":0,"text":" DNS"}
+{"delay":40,"text":" at the IP"}
+{"delay":46,"text":".\")\nformCard = Card(["}
+{"delay":0,"text":"CardHeader(\"Choose your"}
+{"delay":1,"text":" plan\","}
+{"delay":101,"text":" \"One"}
+{"delay":1,"text":" form,"}
+{"delay":0,"text":" we"}
+{"delay":0,"text":" set"}
+{"delay":1,"text":" it"}
+{"delay":41,"text":" up\"), Form"}
+{"delay":0,"text":"(\"v"}
+{"delay":48,"text":"ps-choice"}
+{"delay":0,"text":"\", formButtons"}
+{"delay":42,"text":", [planField, region"}
+{"delay":20,"text":"Field])])\nplan"}
+{"delay":41,"text":"Field = Form"}
+{"delay":1,"text":"Control(\"Plan\", Select"}
+{"delay":0,"text":"(\"plan\","}
+{"delay":42,"text":" [planSt"}
+{"delay":1,"text":"arter, planStandard"}
+{"delay":66,"text":", planPro], \""}
+{"delay":1,"text":"Standard\"))\nplan"}
+{"delay":89,"text":"Starter = SelectItem(\""}
+{"delay":5,"text":"starter\", \"Starter —"}
+{"delay":0,"text":" $"}
+{"delay":0,"text":"6\")\nplanStandard"}
+{"delay":25,"text":" = SelectItem(\"standard\","}
+{"delay":7,"text":" \"Standard — $12\")\n"}
+{"delay":22,"text":"planPro = SelectItem(\""}
+{"delay":23,"text":"pro\", \"Pro — $"}
+{"delay":21,"text":"24\")\nregionField = Form"}
+{"delay":22,"text":"Control(\"Region\", Select(\""}
+{"delay":45,"text":"region\", [regionEu"}
+{"delay":0,"text":", regionUs"}
+{"delay":0,"text":", regionAp"}
+{"delay":64,"text":"], \"Frank"}
+{"delay":2,"text":"furt\"),"}
+{"delay":0,"text":" \"Cl"}
+{"delay":40,"text":"osest to your"}
+{"delay":87,"text":" team\")\nregionEu"}
+{"delay":0,"text":" = SelectItem(\"eu"}
+{"delay":2,"text":"\", \"Frankfurt ("}
+{"delay":0,"text":"EU"}
+{"delay":42,"text":")\")\nregionUs = SelectItem"}
+{"delay":1,"text":"(\"us\", \"Ash"}
+{"delay":21,"text":"burn (US)\")\nregionAp"}
+{"delay":23,"text":" = SelectItem(\"ap\","}
+{"delay":20,"text":" \"Singapore (APAC"}
+{"delay":22,"text":")\")\nformButtons = But"}
+{"delay":65,"text":"tons([Button(\"Prov"}
+{"delay":1,"text":"ision this plan"}
+{"delay":1,"text":"\", @"}
+{"delay":0,"text":"ToAssistant"}
+{"delay":68,"text":"(\"Set"}
+{"delay":1,"text":" up my VPS"}
+{"delay":0,"text":" with"}
+{"delay":101,"text":" this"}
+{"delay":0,"text":" plan and region\"), \"primary"}
+{"delay":12,"text":"\")])"}

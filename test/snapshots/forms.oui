@@ -1,0 +1,12 @@
+// width: 60
+$email = "ana@example.com"
+root = Card([CardHeader("Book a demo", "Takes a minute"), form])
+form = Form("demo", btns, [name, email, secret, team, notes, plan, extras])
+name = FormControl("Name", Input("name", "Your full name", "text", {required: true}))
+email = FormControl("Work email", Input("email", "you@company.com", "email", {required: true, email: true}, $email), "We reply within a day")
+secret = FormControl("Access code", Input("code", "From your invite", "password"))
+team = FormControl("Team size", Select("team", [SelectItem("s", "1–10 people"), SelectItem("m", "11–50 people"), SelectItem("l", "51 or more")], "Pick one"))
+notes = FormControl("Notes", TextArea("notes", "Anything we should know?", 2))
+plan = FormControl("Plan", RadioGroup("plan", [RadioItem("Starter", "For small teams", "starter"), RadioItem("Pro", "SSO and audit logs", "pro")], "pro"))
+extras = FormControl("Extras", CheckBoxGroup("extras", [CheckBoxItem("Onboarding call", "30 minutes with an engineer", "call", true), CheckBoxItem("Newsletter", "", "news")]))
+btns = Buttons([Button("Send", @ToAssistant("Book the demo"), "primary"), Button("Cancel", @ToAssistant("Cancel"), "secondary")])

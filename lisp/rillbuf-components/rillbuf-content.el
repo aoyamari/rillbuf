@@ -15,6 +15,7 @@
 ;;; Code:
 
 (require 'rillbuf-buttons)
+(require 'rillbuf-display)
 (require 'rillbuf-markdown)
 (require 'rillbuf-render)
 (require 'seq)
@@ -108,11 +109,20 @@ Its variants include \"danger\"."
                       (_ 'rillbuf-tag))))
 
 (rillbuf-define-component "Tag" (node ctx)
-  "A colored chip; the variant (success, warning, danger, info) picks it."
-  (list (rillbuf-block (rillbuf-node-key node)
-                       (list (rillbuf-tag-string (rillbuf-text (rillbuf-prop node 'text))
-                                                 (rillbuf-prop node 'variant)))
-                       ctx)))
+  "A colored chip; the variant (success, warning, danger, info) picks it.
+An Icon in the tag comes before its text."
+  (let ((icon (rillbuf-prop node 'icon))
+        (text (rillbuf-text (rillbuf-prop node 'text))))
+    (list (rillbuf-block (rillbuf-node-key node)
+                         (list (rillbuf-tag-string
+                                (if (and (rillbuf-node-p icon)
+                                         (equal (rillbuf-node-type icon) "Icon"))
+                                    (concat (rillbuf-icon-string
+                                             (rillbuf-text (rillbuf-prop icon 'name)))
+                                            " " text)
+                                  text)
+                                (rillbuf-prop node 'variant)))
+                         ctx))))
 
 (rillbuf-define-component "TagBlock" (node ctx)
   "Neutral tags in a row, wrapped to the width."

@@ -1,0 +1,2 @@
+// width: 50
+root = Stack([Steps([StepsItem("Install", "Run `npm install -g rill` in a terminal"), StepsItem("Log in", "Use the token from your account page; it is shown once, so keep it somewhere safe"), StepsItem("Deploy", "")]), StepsItem("A step on its own", "With its details")])

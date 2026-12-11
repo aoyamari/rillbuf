@@ -1,0 +1,15 @@
+Notifications
+[on ] Email
+    A digest each morning
+[on ] SMS
+[off] Unnamed switch
+──────────────────────────────────────────────────
+Items on their own
+• An option
+[x] Checked
+( ) A radio
+[off] A switch
+[A field outside a form                        ]
+[ A text that is long enough to wrap over more ]
+[ than one line of the box.                    ]
+[                                              ]

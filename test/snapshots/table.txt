@@ -1,0 +1,11 @@
+Order │ Customer │ Total │ Status
+──────┼──────────┼───────┼────────
+#1042 │ Ana Lima │ 120.5 │  paid
+#1043 │ Bo Chen  │     8 │  late
+#1044 │          │  1999 │ pending
+
+Feature      │ Notes                                 │ Since
+─────────────┼───────────────────────────────────────┼──────
+Offline sync │ Works on every plan, including the    │ 2.1
+             │ free one, with no limit on devices    │
+Audit log    │ Enterprise                            │ 2.4

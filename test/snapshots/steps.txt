@@ -1,0 +1,8 @@
+1  Install
+│  Run npm install -g rill in a terminal
+2  Log in
+│  Use the token from your account page; it is
+│  shown once, so keep it somewhere safe
+3  Deploy
+•  A step on its own
+   With its details

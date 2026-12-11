@@ -49,6 +49,9 @@
 (require 'rillbuf-content)
 (require 'rillbuf-buttons)
 (require 'rillbuf-markdown)
+(require 'rillbuf-forms)
+(require 'rillbuf-display)
+(require 'rillbuf-charts)
 
 (defcustom rillbuf-examples-directory (expand-file-name "examples/" rillbuf--root)
   "Where `rillbuf-replay-file' starts looking."
@@ -153,6 +156,7 @@ nil is null, and a list that is not an alist is an array."
         ("stream" (rillbuf--on-stream m))
         ("event" (rillbuf--on-event (alist-get 'event m)))
         ("tool_call" (rillbuf--on-tool-call m))
+        ("state" (rillbuf--on-state m))
         ("exit" (rillbuf--on-exit m))))
     (when frame
       (setq rillbuf--frame frame)
@@ -218,11 +222,65 @@ nil is null, and a list that is not an alist is an array."
   (message "rillbuf: the sidecar stopped (%s); it restarts with the next command"
            (alist-get 'message m)))
 
-(defun rillbuf--run-action (key prop)
-  "Ask the sidecar to run action PROP of node KEY."
+(defun rillbuf--set-input (key value)
+  "Set the form field of node KEY to VALUE in the runtime."
   (if (alist-get 'streaming rillbuf--frame)
-      (message "rillbuf: actions run once the answer has finished")
-    (rillbuf--send (list :type "action" :key key :prop prop))))
+      (message "rillbuf: fields can be set once the answer has finished")
+    (rillbuf--send (list :type "input" :key key :value (rillbuf--json-value value)))))
+
+(defvar-local rillbuf--state nil
+  "The state store the sidecar last sent: (STATE), STATE an alist of $variables.")
+
+(defvar-local rillbuf--show-state nil
+  "Non-nil when the next state from the sidecar is to be shown.")
+
+(defun rillbuf--on-state (m)
+  "Keep the state store M carries, and show it when it was asked for."
+  (setq rillbuf--state (list (alist-get 'state m)))
+  (when rillbuf--show-state
+    (setq rillbuf--show-state nil)
+    (let ((state (car rillbuf--state))
+          (title rillbuf--title))
+      (with-help-window (format "*rillbuf state: %s*" title)
+        (if (null state)
+            (princ "No $variables.\n")
+          (dolist (cell state)
+            (princ (format "%-16s %s\n" (car cell)
+                           (string-trim (pp-to-string (cdr cell)))))))))))
+
+(defun rillbuf-show-state ()
+  "Show the $variables of this answer and their values."
+  (interactive)
+  (setq rillbuf--show-state t)
+  (rillbuf--send (list :type "state")))
+
+(defun rillbuf--form-errors (key)
+  "Keys of the fields with an error in the forms around node KEY."
+  (let (forms fields)
+    (rillbuf-walk-nodes (alist-get 'root rillbuf--frame)
+                        (lambda (node)
+                          (when (and (equal (rillbuf-node-type node) "Form")
+                                     (string-prefix-p (concat (rillbuf-node-key node) "/") key))
+                            (push node forms))))
+    (dolist (form forms)
+      (rillbuf-walk-nodes form (lambda (node)
+                                 (when (alist-get 'error (rillbuf-node-field node))
+                                   (cl-pushnew (rillbuf-node-key node) fields :test #'equal)))))
+    (nreverse fields)))
+
+(defun rillbuf--run-action (key prop)
+  "Ask the sidecar to run action PROP of node KEY.
+A button in a form waits until no field of the form has an error."
+  (let ((errors (rillbuf--form-errors key)))
+    (cond ((alist-get 'streaming rillbuf--frame)
+           (message "rillbuf: actions run once the answer has finished"))
+          (errors
+           (mapc #'rillbuf-touch errors)
+           (rillbuf-redraw)
+           (goto-char (cadr (gethash (car errors) rillbuf--block-table)))
+           (message "rillbuf: %d field%s to fix first" (length errors)
+                    (if (cdr errors) "s" "")))
+          (t (rillbuf--send (list :type "action" :key key :prop prop))))))
 
 (defun rillbuf-show-follow-up (event)
   "Show the follow-up message of EVENT in the echo area."
@@ -337,7 +395,7 @@ The action's context and form state go with the message."
 ;;;; Commands
 
 (defun rillbuf-cycle ()
-  "Fold or unfold the card at point, as TAB on an Org heading.
+  "Fold or unfold the card or accordion section at point, as TAB on an Org heading.
 Outside any card, move to the next button."
   (interactive)
   (let ((key (get-text-property (point) 'rillbuf-section)))
@@ -418,6 +476,9 @@ Outside any card, move to the next button."
     (define-key map (kbd "s") #'rillbuf-show-source)
     (define-key map (kbd "e") #'rillbuf-show-problems)
     (define-key map (kbd "g") #'rillbuf-redraw)
+    (define-key map (kbd "v") #'rillbuf-show-state)
+    (define-key map (kbd "]") #'rillbuf-next-tab)
+    (define-key map (kbd "[") #'rillbuf-previous-tab)
     (define-key map (kbd "C-c C-k") #'rillbuf-cancel)
     (define-key map (kbd "a") #'rillbuf-ask)
     (define-key map (kbd "q") #'quit-window)
@@ -429,8 +490,10 @@ Outside any card, move to the next button."
 
 The answer is drawn while it streams in.  Cards fold like Org headings, buttons
 are ordinary Emacs buttons (RET or mouse-1), and links open with `browse-url'.
-The raw OpenUI Lang is in a buffer of its own: `s' shows it, and C-x b goes back
-and forth as between any two buffers.
+RET on a form field edits it in the minibuffer (a text area in a buffer of its
+own, C-c C-c to set it), and ] and [ switch tabs.  The raw OpenUI Lang is in a
+buffer of its own: `s' shows it, and C-x b goes back and forth as between any
+two buffers.
 
 \\{rillbuf-mode-map}"
   (setq truncate-lines t)
@@ -441,6 +504,7 @@ and forth as between any two buffers.
   (setq-local header-line-format '(:eval (rillbuf--header-line)))
   (setq-local revert-buffer-function (lambda (&rest _) (rillbuf-redraw)))
   (setq-local rillbuf-action-function #'rillbuf--run-action)
+  (setq-local rillbuf-input-function #'rillbuf--set-input)
   (add-hook 'kill-buffer-hook #'rillbuf--on-kill nil t)
   (add-hook 'window-size-change-functions #'rillbuf--on-window-size-change nil t))
 

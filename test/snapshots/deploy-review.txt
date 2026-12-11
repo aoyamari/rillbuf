@@ -1,0 +1,27 @@
+╭▾───────────────────────────────────────────────────────────────────────────╮
+│ Deploy review                                        api v2.4 → production │
+│ All checks pass except one flaky test. Error rate fell after the canary,   │
+│ so the rollout can go on.                                                  │
+╰────────────────────────────────────────────────────────────────────────────╯
+[Checks]  Traffic  Rollout
+──────────────────────────────────────────────────────────────────────────────
+Check         │ Status  │ Time (s)
+──────────────┼─────────┼─────────
+Unit tests    │  pass   │       48
+Integration   │  pass   │      312
+Load test     │  flaky  │       95
+Security scan │  pass   │       61
+╭▾───────────────────────────────────────────────────────────────────────────╮
+│ Go or no go                                                                │
+│ Decision                                                                   │
+│ (•) Roll out                                                               │
+│     Continue to 50%                                                        │
+│ ( ) Hold                                                                   │
+│     Stay at the canary                                                     │
+│                                                                            │
+│ Note for the team                                                          │
+│ [ Optional                                     ]                           │
+│ [                                              ]                           │
+│                                                                            │
+│ [Send decision]                                                            │
+╰────────────────────────────────────────────────────────────────────────────╯

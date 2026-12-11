@@ -1,0 +1,4 @@
+// width: 60
+root = Stack([py, other, Card([CodeBlock("", "no language, a line that is much too long to fit inside the box so it is cut into pieces")])])
+py = CodeBlock("python", "def greet(name):\n    \"\"\"Say hello.\"\"\"\n    return f\"Hello, {name}!\"\n")
+other = CodeBlock("brainfuck", "++++++++[>++++<-]>.")

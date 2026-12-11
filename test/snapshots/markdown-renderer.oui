@@ -1,0 +1,2 @@
+// width: 60
+root = Stack([MarkDownRenderer("# Notes\nThe **build** is green. See [the log](https://example.com/log).\n\n- one\n- two\n\n```sh\nmake test\n```\nDone."), MarkDownRenderer("A *card* variant.", "card"), MarkDownRenderer("A sunk variant with `code`.", "sunk")])

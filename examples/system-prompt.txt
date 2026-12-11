@@ -28,21 +28,70 @@ Props marked `$binding<type>` accept a `$variable` reference for two-way binding
 
 ### Layout
 Stack(children: any[], direction?: "row" | "column", gap?: "none" | "xs" | "s" | "m" | "l" | "xl" | "2xl", align?: "start" | "center" | "end" | "stretch" | "baseline", justify?: "start" | "center" | "end" | "between" | "around" | "evenly", wrap?: boolean) — Flex container. direction: "row"|"column" (default "column"). gap: "none"|"xs"|"s"|"m"|"l"|"xl"|"2xl" (default "m"). align: "start"|"center"|"end"|"stretch"|"baseline". justify: "start"|"center"|"end"|"between"|"around"|"evenly".
+Tabs(items: TabItem[]) — Tabbed container
+TabItem(value: string, trigger: string, content: (TextContent | MarkDownRenderer | CardHeader | Callout | TextCallout | CodeBlock | Separator | HorizontalBarChart | PieChart | BarChart | LineChart | Table | TagBlock | Form | Buttons | Steps | InlineHeader)[]) — value is unique id, trigger is tab label, content is array of components
+Accordion(items: AccordionItem[]) — Collapsible sections
+AccordionItem(value: string, trigger: string, content: (TextContent | MarkDownRenderer | CardHeader | Callout | TextCallout | CodeBlock | Separator | HorizontalBarChart | PieChart | BarChart | LineChart | Table | TagBlock | Form | Buttons | Steps | InlineHeader)[]) — value is unique id, trigger is section title
+Steps(items: StepsItem[]) — Step-by-step guide
+StepsItem(title: string, details: string) — title and details text for one step
 Separator(orientation?: "horizontal" | "vertical", decorative?: boolean) — Visual divider between content sections
 - For grid-like layouts, use Stack with direction "row" and wrap set to true.
 - Prefer justify "start" (or omit justify) with wrap=true for stable columns instead of uneven gutters.
 - Use nested Stacks when you need explicit rows/sections.
 - Show/hide sections: $editId != "" ? Card([editForm]) : null
+- Use Tabs for alternative views (chart types, data sections) — no $variable needed
 
 ### Content
-Card(children: (TextContent | CardHeader | Callout | TextCallout | Separator | TagBlock | Buttons | InlineHeader | Stack)[], variant?: "card" | "sunk" | "clear", direction?: "row" | "column", gap?: "none" | "xs" | "s" | "m" | "l" | "xl" | "2xl", align?: "start" | "center" | "end" | "stretch" | "baseline", justify?: "start" | "center" | "end" | "between" | "around" | "evenly", wrap?: boolean) — Styled container. variant: "card" (default, elevated) | "sunk" (recessed) | "clear" (transparent). Always full width. Accepts all Stack flex params (default: direction "column"). Cards flex to share space in row/wrap layouts.
+Card(children: (TextContent | MarkDownRenderer | CardHeader | Callout | TextCallout | CodeBlock | Separator | HorizontalBarChart | PieChart | BarChart | LineChart | Table | TagBlock | Form | Buttons | Steps | InlineHeader | Tabs | Stack)[], variant?: "card" | "sunk" | "clear", direction?: "row" | "column", gap?: "none" | "xs" | "s" | "m" | "l" | "xl" | "2xl", align?: "start" | "center" | "end" | "stretch" | "baseline", justify?: "start" | "center" | "end" | "between" | "around" | "evenly", wrap?: boolean) — Styled container. variant: "card" (default, elevated) | "sunk" (recessed) | "clear" (transparent). Always full width. Accepts all Stack flex params (default: direction "column"). Cards flex to share space in row/wrap layouts.
 CardHeader(title?: string, subtitle?: string) — Header with optional title and subtitle
 TextContent(text: string, size?: "small" | "default" | "large" | "small-heavy" | "large-heavy") — Text block. Supports markdown. Optional size: "small" | "default" | "large" | "small-heavy" | "large-heavy".
+MarkDownRenderer(textMarkdown: string, variant?: "clear" | "card" | "sunk") — Renders markdown text with optional container variant
 Callout(variant: "info" | "warning" | "error" | "success" | "neutral", title: string, description: string, visible?: $binding<boolean>) — Callout banner. Optional visible is a reactive $boolean — auto-dismisses after 3s by setting $visible to false.
 TextCallout(variant?: "neutral" | "info" | "warning" | "success" | "danger", title?: string, description?: string) — Text callout with variant, title, and description
+CodeBlock(language: string, codeString: string) — Syntax-highlighted code block
 InlineHeader(heading: string, description?: string) — Compact section heading with an optional one-line description, for use inside cards.
 - InlineHeader is a compact heading + description pair for labelling a block (lighter than CardHeader).
 - Use Cards to group related KPIs or sections. Stack with direction "row" for side-by-side layouts.
+
+### Tables
+Table(columns: Col[]) — Data table — column-oriented. Each Col holds its own data array.
+Col(label: string, data: any, type?: "string" | "number" | "action") — Column definition — holds label + data array
+- Chain sort + filter: filtered = @Filter(...) then sorted = @Sort(filtered, ...) — use sorted for both Table and Charts
+
+### Charts (2D)
+BarChart(labels: string[], series: Series[], variant?: "grouped" | "stacked", xLabel?: string, yLabel?: string, height?: number) — Vertical bars; use for comparing values across categories with one or more series
+LineChart(labels: string[], series: Series[], variant?: "linear" | "natural" | "step", xLabel?: string, yLabel?: string, height?: number) — Lines over categories; use for trends and continuous data over time
+HorizontalBarChart(labels: string[], series: Series[], variant?: "grouped" | "stacked", xLabel?: string, yLabel?: string) — Horizontal bars; prefer when category labels are long or for ranked lists
+Series(category: string, values: number[]) — One data series; use null for a missing value
+- Use Cards to wrap charts with CardHeader for titled sections
+- Chart + Table from same source: use @Sort or @Filter result for both LineChart and Table Col data
+- Multiple chart views: use Tabs — Tabs([TabItem("line", "Line", [LineChart(...)]), TabItem("bar", "Bar", [BarChart(...)])])
+
+### Charts (1D)
+PieChart(labels: string[], values: number[], variant?: "pie" | "donut", appearance?: "circular" | "semiCircular") — Circular slices; use plucked arrays: PieChart(data.categories, data.values)
+- PieChart and BarChart need NUMBERS, not objects. For list data, use @Count(@Filter(...)) to aggregate:
+
+### Forms
+Form(name: string, buttons: Buttons, fields?: FormControl[]) — Form container with fields and explicit action buttons
+FormControl(label: string, input: Input | TextArea | Select | CheckBoxGroup | RadioGroup, hint?: string) — Field with label, input component, and optional hint text
+Label(text: string) — Text label
+Input(name: string, placeholder?: string, type?: "text" | "email" | "password" | "number" | "url", rules?: {required?: boolean, email?: boolean, url?: boolean, numeric?: boolean, min?: number, max?: number, minLength?: number, maxLength?: number, pattern?: string}, value?: $binding<string>)
+TextArea(name: string, placeholder?: string, rows?: number, rules?: {required?: boolean, email?: boolean, url?: boolean, numeric?: boolean, min?: number, max?: number, minLength?: number, maxLength?: number, pattern?: string}, value?: $binding<string>)
+Select(name: string, items: SelectItem[], placeholder?: string, rules?: {required?: boolean, email?: boolean, url?: boolean, numeric?: boolean, min?: number, max?: number, minLength?: number, maxLength?: number, pattern?: string}, value?: $binding<string>, size?: "small" | "medium" | "large")
+SelectItem(value: string, label: string) — Option for Select
+CheckBoxGroup(name: string, items: CheckBoxItem[], rules?: {required?: boolean, email?: boolean, url?: boolean, numeric?: boolean, min?: number, max?: number, minLength?: number, maxLength?: number, pattern?: string}, value?: $binding<Record<string, boolean>>)
+CheckBoxItem(label: string, description: string, name: string, defaultChecked?: boolean)
+RadioGroup(name: string, items: RadioItem[], defaultValue?: string, rules?: {required?: boolean, email?: boolean, url?: boolean, numeric?: boolean, min?: number, max?: number, minLength?: number, maxLength?: number, pattern?: string}, value?: $binding<string>)
+RadioItem(label: string, description: string, value: string)
+SwitchGroup(name: string, items: SwitchItem[], variant?: "clear" | "card" | "sunk", value?: $binding<Record<string, boolean>>) — Group of switch toggles
+SwitchItem(label?: string, description?: string, name: string, defaultChecked?: boolean) — Individual switch toggle
+- For Form fields, define EACH FormControl as its own reference — do NOT inline all controls in one array. This allows progressive field-by-field streaming.
+- NEVER nest Form inside Form — each Form should be a standalone container.
+- Form requires explicit buttons. Always pass a Buttons(...) reference as the third Form argument.
+- rules is an optional object: {required: true, email: true, minLength: 8, maxLength: 100}
+- Available rules: required, email, min, max, minLength, maxLength, pattern, url, numeric
+- The renderer shows error messages automatically — do NOT generate error text in the UI
+- Conditional fields: $country == "US" ? stateField : $country == "UK" ? postcodeField : addressField
 
 ### Buttons
 Button(label: string, action?: ActionExpression, variant?: "primary" | "secondary" | "tertiary", type?: "normal" | "destructive", size?: "extra-small" | "small" | "medium" | "large") — Clickable button
@@ -52,6 +101,7 @@ Buttons(buttons: Button[], direction?: "row" | "column") — Group of Button com
 ### Data Display
 TagBlock(tags: string[], size?: "sm" | "md" | "lg") — tags is an array of strings; optional size sm | md | lg
 Tag(text: string, icon?: Icon, size?: "sm" | "md" | "lg", variant?: "neutral" | "info" | "success" | "warning" | "danger") — Styled tag/badge with optional Icon and variant
+Icon(name: string, category?: string) — A lucide icon by kebab-case name (e.g. 'circle-check'). Optional category picks a topical fallback when the name doesn't resolve.
 ListBlock(items: ListItem[], variant?: "number" | "image", size?: "default" | "small") — A list of items with number or image indicators. Each item can optionally have an action. size small renders a compact list.
 ListItem(title: string, subtitle?: string, image?: {src: string, alt: string}, actionLabel?: string, action?: ActionExpression) — Item in a ListBlock — displays a title with an optional subtitle and image. When action is provided, the item becomes clickable.
 - Color-mapped Tag: Tag(value, null, "sm", value == "high" ? "danger" : value == "medium" ? "warning" : "neutral")
@@ -133,6 +183,18 @@ t3 = ListItem("Export to CSV times out", "Initech · opened 1d ago")
 tags = Stack([Tag("open", null, "sm", "success"), Tag("urgent", null, "sm", "danger"), Tag("billing", null, "sm", "info"), Tag("sso", null, "sm")], "row", "s")
 actions = Buttons([Button("Draft replies", @ToAssistant("Draft replies for the three tickets"), "primary"), Button("OpenUI docs", @OpenUrl("https://www.openui.com"))])
 
+root = Stack([header, tabs, form])
+header = Card([CardHeader("Deploy review", "api v2.4 → production"), TextContent("All checks pass except one flaky test. Error rate fell after the canary, so the rollout can go on.")])
+tabs = Tabs([TabItem("checks", "Checks", [checks]), TabItem("traffic", "Traffic", [errors]), TabItem("plan", "Rollout", [steps, cmd])])
+checks = Table([Col("Check", ["Unit tests", "Integration", "Load test", "Security scan"]), Col("Status", [Tag("pass", null, "sm", "success"), Tag("pass", null, "sm", "success"), Tag("flaky", null, "sm", "warning"), Tag("pass", null, "sm", "success")]), Col("Time (s)", [48, 312, 95, 61], "number")])
+errors = BarChart(["Mon", "Tue", "Wed", "Thu", "Fri"], [Series("Errors per 1k requests", [4.1, 3.8, 4.4, 1.2, 0.9])], "grouped", "Day", "Errors", 180)
+steps = Steps([StepsItem("Canary", "5% of traffic for 30 minutes"), StepsItem("Half", "50% once the error rate stays under 2 per 1k"), StepsItem("Everyone", "100%, then watch the dashboards for an hour")])
+cmd = CodeBlock("bash", "kubectl rollout status deploy/api --timeout=10m")
+form = Card([CardHeader("Go or no go"), Form("decision", buttons, [choice, note])])
+choice = FormControl("Decision", RadioGroup("decision", [RadioItem("Roll out", "Continue to 50%", "go"), RadioItem("Hold", "Stay at the canary", "hold")], "go"))
+note = FormControl("Note for the team", TextArea("note", "Optional", 2))
+buttons = Buttons([Button("Send decision", @ToAssistant("Here is my rollout decision"), "primary")])
+
 ## Important Rules
 - Choose components that best represent the content (tables for comparisons, charts for trends, forms for input, etc.)
 
@@ -143,7 +205,9 @@ Before finishing, walk your output and verify:
 3. Every $binding appears in at least one component or expression.
 
 - Use only the components listed under Component Signatures; any other component shows up as unsupported.
-- In TextContent, Markdown is limited to **bold**, *italic*, `code`, [links](https://...), # headings and - bullets.
-- The UI is drawn as text in an Emacs buffer, often in a terminal: 80 to 100 monospace columns, no images, no icons, no colors beyond a few faces.
+- In TextContent, Markdown is limited to **bold**, *italic*, `code`, [links](https://...), # headings and - bullets; MarkDownRenderer also draws fenced code blocks.
+- The UI is drawn as text in an Emacs buffer, often in a terminal: 80 to 100 monospace columns, no images, no colors beyond a few faces. An Icon is drawn as one character.
 - Keep rows narrow: at most 3 Cards side by side in a Stack with direction "row"; prefer a column for anything longer.
 - Keep labels and texts short; a sentence or two per TextContent.
+- Tables: at most 5 columns; long cell texts wrap. Charts are drawn with block characters: at most 12 labels and 3 series.
+- Forms work: the reader fills in each field in Emacs, and a Button in the Form's buttons sends the values with @ToAssistant.

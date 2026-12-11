@@ -1,0 +1,4 @@
+// width: 60
+root = Stack([orders, narrow])
+orders = Table([Col("Order", ["#1042", "#1043", "#1044"]), Col("Customer", ["Ana Lima", "Bo Chen", null]), Col("Total", [120.5, 8, 1999], "number"), Col("Status", [Tag("paid", null, "sm", "success"), Tag("late", null, "sm", "danger"), "pending"])])
+narrow = Table([Col("Feature", ["Offline sync", "Audit log"]), Col("Notes", ["Works on every plan, including the free one, with no limit on devices", "Enterprise"]), Col("Since", ["2.1", "2.4"])])

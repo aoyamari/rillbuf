@@ -29,6 +29,7 @@ and mutations call.
 | `thinking` | a reasoning model is thinking before it answers: `chars`, the reasoning received so far. Never its text. At most one every 200 ms. |
 | `event` | a host event from an action: `open_url`, `continue_conversation`, or a custom action's name |
 | `tool_call` | a query or mutation calls a tool that Emacs implements. Answer with `tool_result`. |
+| `state` | the answer to `state`: `state` maps each `$variable` to its value (null before an answer). |
 
 ```json
 {"type":"ready","protocol":1,"langCore":"1.3.0","library":"rillbuf","root":"Stack","components":["Stack","Card","CardHeader","Button"]}
@@ -60,7 +61,7 @@ and mutations call.
 - `key` identifies a node for the whole answer. It is the path of component ids from the root, joined by `/`. When an id repeats under one parent (a statement referenced twice, or `@Each`), the repeats get `#2`, `#3`, and so on. Emacs keys its regions and widgets by it.
 - `id` is the component id: the statement name, or `name.n` for the nth inline call in statement `name`.
 - `partial` is true while the node's statement is still arriving.
-- `field` is present on field components: a `name` prop plus a bindable value prop (Input, TextArea, Select, CheckBoxGroup, RadioGroup, SwitchGroup). It holds `{name, form, binding, value}`, where `value` is read from the state store, so Emacs never computes state itself.
+- `field` is present on field components: a `name` prop plus a bindable value prop (Input, TextArea, Select, CheckBoxGroup, RadioGroup, SwitchGroup). It holds `{name, form, binding, value, error?}`, where `value` is read from the state store, so Emacs never computes state itself. `error` is lang-core's message for a value that breaks the field's `rules` (`validate`), present only then; Emacs shows it once the reader has set the field or tried to send its form, and a form button does not run while a field of its form has one.
 - An unknown component stays in the tree as a node. Emacs shows a diagnostic for it.
 
 ## Emacs → sidecar
@@ -74,6 +75,7 @@ and mutations call.
 {"type":"ask","prompt":"Show me a support ticket dashboard","record":"/tmp/tickets.jsonl"}
 {"type":"ask","prompt":"Draft replies","context":{"ids":[1,2]},"formState":{}}
 {"type":"cancel"}
+{"type":"state"}
 {"type":"action","key":"root/actions/docs","prop":"action"}
 {"type":"input","key":"root/search","value":"late"}
 {"type":"tool_result","id":7,"result":{"rows":[{"title":"Login bug","status":"open"}]}}
@@ -88,6 +90,7 @@ and mutations call.
 | `replay` | streams a file. For `*.jsonl`, each line is `{"delay": ms, "text": "chunk"}`, or `{"delay": ms, "thinking": chars}` while the model reasoned, after a header line `{"rillbuf": "stream", "prompt", "model", "recorded", ...}`. A header's `prompt` becomes the conversation's first question if `ask` follows. Any other file is cut into `chunkChars` characters (default 24) every `delayMs` ms (default 30). Timing is divided by `speed`. |
 | `ask` | asks the model `prompt` and streams its answer. The sidecar keeps the conversation: the system prompt, then each question and the program that came back (the last 8 turns). A replayed or loaded answer before the first ask counts as the first turn. `context` and `formState` (from an @ToAssistant action) go with the question as labelled JSON. With `record`, the answer is also written to that path as a replayable `.jsonl`. The model's settings are in [deepseek.md](deepseek.md). |
 | `cancel` | stops the running answer and keeps what arrived. |
+| `state` | asks for the state store (`M-x rillbuf-show-state`, and the interaction tests). |
 | `action` | runs the action prop `prop` (default `action`) of node `key`, as react-lang's Button does: `triggerAction(label, formName, action)`. Ignored while streaming. |
 | `input` | sets the field of node `key`: its bound `$variable`, or its form field, with `componentType` set to the lower-case component name. Ignored while streaming. |
 | `tool_result` | answers `tool_call` `id` with `result`, or with `error` (a message) to fail it. |

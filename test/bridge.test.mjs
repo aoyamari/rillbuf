@@ -12,6 +12,35 @@ import { startSidecar } from "./sidecar.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
+test("state returns the store", async () => {
+  const sc = startSidecar();
+  try {
+    sc.send({ type: "load", text: '$q = "hi"\n$n = 2\nroot = Stack([Text($q)])\n' });
+    await sc.next((m) => m.type === "stream" && m.status === "end");
+    sc.send({ type: "state" });
+    const reply = await sc.next((m) => m.type === "state");
+    assert.deepEqual(reply.state, { $q: "hi", $n: 2 });
+  } finally {
+    await sc.close();
+  }
+});
+
+test("a field that breaks its rules carries lang-core's message", async () => {
+  const sc = startSidecar();
+  try {
+    sc.send({
+      type: "load",
+      text: 'root = Stack([a, b])\na = Input("a", "", "text", {required: true})\nb = Input("b", "", "email", {email: true}, "x@y.co")\n',
+    });
+    const end = await sc.next((m) => m.type === "frame" && !m.streaming);
+    const [a, b] = end.root.props.children;
+    assert.equal(a.field.error, "This field is required");
+    assert.equal(b.field.error, undefined);
+  } finally {
+    await sc.close();
+  }
+});
+
 const isFrame = (stream) => (m) => m.type === "frame" && m.stream === stream;
 const isEnd = (stream) => (m) => m.type === "stream" && m.stream === stream && m.status === "end";
 

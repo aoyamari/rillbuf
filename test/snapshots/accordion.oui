@@ -1,0 +1,2 @@
+// width: 60
+root = Card([CardHeader("FAQ"), Accordion([AccordionItem("price", "How much does it cost?", [TextContent("**$12** per seat each month.")]), AccordionItem("trial", "Is there a trial?", [TextContent("Yes, 14 days."), Buttons([Button("Start trial", @ToAssistant("Start a trial"))])])])])

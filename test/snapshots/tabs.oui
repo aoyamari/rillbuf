@@ -1,0 +1,3 @@
+// width: 60
+root = Card([CardHeader("Release 2.4"), tabs])
+tabs = Tabs([TabItem("summary", "Summary", [TextContent("Faster sync and a new export."), TagBlock(["sync", "export"])]), TabItem("changes", "Changes", [Steps([StepsItem("Sync", "Twice as fast on large folders")])]), TabItem("risks", "Known issues", [Callout("warning", "Export", "CSV only for now")])])

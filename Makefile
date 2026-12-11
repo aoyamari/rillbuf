@@ -13,7 +13,7 @@ ELISP = lisp/rillbuf-render.el lisp/rillbuf-bridge.el lisp/rillbuf-source.el \
 
 # Components Emacs draws: the system prompt offers the model only these.
 RENDERED = $(shell $(BATCH) -l rillbuf --eval '(princ (mapconcat (function identity) (sort (hash-table-keys rillbuf-components) (function string<)) ","))' 2>/dev/null)
-PROMPT_EXAMPLES = examples/tickets-basic.oui
+PROMPT_EXAMPLES = examples/tickets-basic.oui examples/deploy-review.oui
 
 .PHONY: install ref spike compile clean test test-bridge test-elisp conformance library system-prompt
 
@@ -33,7 +33,7 @@ clean: ## remove compiled Elisp
 	rm -f lisp/*.elc lisp/rillbuf-components/*.elc
 
 test-elisp: ## ERT: snapshots of the rendered buffer, streaming, folding, actions
-	$(BATCH) -L test -l test/rillbuf-test.el -f ert-run-tests-batch-and-exit
+	$(BATCH) -L test -l test/rillbuf-test.el -l test/rillbuf-interactions-test.el -f ert-run-tests-batch-and-exit
 
 test-bridge: ## protocol v1, ask against a mock DeepSeek, rillbuf-view smoke test (real emacs in a pty)
 	$(NODE) --test test/bridge.test.mjs test/assistant.test.mjs test/view.test.mjs
