@@ -1,0 +1,15 @@
+# dependencies and build output
+bridge/node_modules/
+*.elc
+*.eln
+
+# demo recordings (the release carries them, not git)
+*.cast
+*.gif
+*.mp4
+
+# secrets: never commit keys
+.env
+*.env
+*.pem
+*.key

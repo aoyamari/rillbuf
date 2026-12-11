@@ -1,0 +1,18 @@
+{
+  "name": "openui-emacs-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Node sidecar for openui-emacs: runs the official OpenUI Lang runtime and streams evaluated trees to Emacs as JSON lines.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "spike": "node src/spike.mjs"
+  },
+  "dependencies": {
+    "@openuidev/lang-core": "1.3.0",
+    "zod": "4.6.7"
+  }
+}
