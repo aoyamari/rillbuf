@@ -191,6 +191,8 @@ Rendered: 43/43 components, 12/12 interactions
 
 ## Demo video
 
+**Watch it: [youtu.be/fs0nykq8ynY](https://youtu.be/fs0nykq8ynY)** (57 s, narrated, subtitled).
+
 A one-minute narrated recording of a real `emacs -nw` session: streaming, folds, tabs, a
 select read with `completing-read`, the source buffer, a pipe into `rillbuf-view`, and
 `make conformance`. `scripts/record-demo.sh` makes it from scratch: it replays
